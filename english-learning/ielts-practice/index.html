@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Academic Practice Studio | TUVYAN</title>
+<meta name="description" content="Free independent IELTS Academic practice: listening, reading, writing, speaking, skill-building games, model answers and progress tracking.">
+<link rel="canonical" href="https://tuvyan.github.io/english-learning/ielts-practice/">
+<style>
+:root{--navy:#1f3a5f;--navy2:#2c5282;--bg:#f4f6f9;--card:#fff;--line:#d6dde6;--ok:#1e7b45;--okbg:#e5f4ea;--bad:#b42318;--badbg:#fde8e6;--tip:#fff7e0;--muted:#5b6675;
+--L:#0f766e;--R:#1f3a5f;--W:#7c3aed;--S:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;background:var(--bg);color:#1b2430;line-height:1.55;font-size:16px}
+header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{font-size:1.15rem;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+nav button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.95rem;color:var(--navy)}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1400px;margin:0 auto;padding:18px}
+.page{display:none}.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:16px}
+h2{color:var(--navy);margin:.2em 0 .5em;font-size:1.35rem}
+h3{color:var(--navy);margin:.2em 0 .4em;font-size:1.1rem}
+.banner{border-radius:10px;padding:16px 22px;color:#fff;margin-bottom:16px}
+.banner h2{color:#fff;margin:0 0 .2em}.banner p{margin:0}
+.bL{background:var(--L)}.bR{background:var(--R)}.bW{background:var(--W)}.bS{background:var(--S)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.passage{position:sticky;top:60px;max-height:calc(100vh - 75px);overflow:auto}
+.passage p{margin:.6em 0}.passage .title{text-align:center;font-weight:700;font-size:1.1rem;color:var(--navy)}
+.instr{background:#eef3f8;border-left:4px solid var(--navy);padding:10px 14px;border-radius:6px;margin:8px 0 12px}
+.tip{background:var(--tip);border:1px solid #ecd9a0;border-radius:6px;padding:10px 14px;margin:8px 0;display:none;font-size:.95rem}
+.tip.show{display:block}
+.q{padding:10px 0;border-top:1px dashed var(--line)}
+.qn{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;background:var(--navy);color:#fff;border-radius:50%;font-weight:700;margin-right:8px;font-size:.9rem}
+.opts label{display:block;padding:5px 8px;border-radius:6px;cursor:pointer}
+.opts label:hover{background:#f0f4f8}
+.opts.inline label{display:inline-block;margin-right:6px;border:1px solid var(--line)}
+select,input[type=text]{font-size:1rem;padding:6px 8px;border:1px solid #9aa8b8;border-radius:6px;max-width:100%}
+input[type=text]{width:240px}
+textarea{width:100%;font-family:inherit;font-size:1rem;padding:10px;border:1px solid #9aa8b8;border-radius:6px;line-height:1.6}
+.fb{margin-top:6px;padding:8px 12px;border-radius:6px;display:none;font-size:.95rem}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.fb .ex{color:#1b2430;display:block;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.btn{background:var(--navy);color:#fff;border:none;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:.95rem}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:hover:not(:disabled){opacity:.9}
+.score{font-weight:700;color:var(--navy);margin-left:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.box{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:#fafbfc;margin:8px 0;font-size:.95rem}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--navy);text-align:center;font-weight:700;color:var(--navy)}
+.big{font-size:2.2rem;font-weight:800;color:var(--navy)}
+.bar{height:12px;background:#e6ebf1;border-radius:6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--navy2)}
+small.muted,.muted{color:var(--muted)}
+.player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px 12px;margin:8px 0}
+.player .status{font-size:.9rem;color:var(--L)}
+.transcript{display:none;background:#fafbfc;border:1px dashed var(--line);border-radius:6px;padding:10px 14px;margin-top:10px;font-size:.95rem}
+.transcript.show{display:block}.transcript b{color:var(--L)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pad-meta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:6px 0;font-size:.95rem}
+.wc{font-weight:700}.wc.low{color:var(--bad)}.wc.okc{color:var(--ok)}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem;color:var(--navy)}
+.check label{display:block;padding:3px 0}
+.cue{border:2px solid var(--S);border-radius:10px;padding:14px 18px;background:#fff7ed}
+.cue h3{color:var(--S)}
+.phase{font-weight:700;color:var(--S)}
+.chip{display:inline-block;padding:3px 10px;border-radius:12px;background:#eef3f8;margin:2px;font-size:.9rem}
+/* games */
+.ghub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;transition:transform .12s,box-shadow .12s}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(31,58,95,.15)}
+.gcard p{flex:1;font-size:.95rem;margin:.3em 0 .6em}.gcard .btn{align-self:flex-start}
+.gtag{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff;align-self:flex-start;margin-bottom:4px}
+.gicon{font-size:2rem}.gmeta{font-size:.85rem;color:var(--muted);margin-bottom:8px}.gmeta b{color:var(--navy)}
+.gplay{max-width:820px;margin:0 auto}
+.gtop{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.95rem;margin-bottom:8px}
+.streak{color:#c2410c;font-weight:700;min-width:60px;text-align:right}
+.tbar{height:8px;background:#e6ebf1;border-radius:4px;overflow:hidden;margin-bottom:14px}.tbar span{display:block;height:100%;background:var(--navy2);transition:width .1s linear}
+.gprompt{font-size:1.15rem;margin:6px 0 14px}.gword{display:inline-block;font-size:1.5rem;font-weight:800;color:var(--navy);margin-top:6px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gopt{text-align:left;font-size:1.05rem;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:#1b2430}
+.gopt:hover:not(:disabled){border-color:var(--navy);background:#f0f4f8}
+.gopt .key{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#e6ebf1;color:var(--navy);font-size:.8rem;font-weight:700;margin-right:10px}
+.gopt.right{border-color:var(--ok);background:var(--okbg)}.gopt.wrong{border-color:var(--bad);background:var(--badbg)}
+.seg{display:inline-block;border-bottom:2px solid var(--navy);margin:0 3px;padding:0 2px}
+.seg sup{color:var(--navy);font-weight:700}
+.gend{text-align:center;max-width:820px;margin:0 auto}.gend table{text-align:left}
+.stars{font-size:2.4rem;color:#e0a800;letter-spacing:4px}
+@media (max-width:900px){.split,.grid2{grid-template-columns:1fr}.passage{position:static;max-height:none}}
+@media (max-width:600px){.gopts{grid-template-columns:1fr}}
+
+/* TUVYAN learning studio */
+:root{--navy:#103e31;--navy2:#24634f;--bg:#f7f5ef;--line:#d3ddd4;--L:#0f766e;--R:#28567e;--W:#7047a9;--S:#a54420}
+header{padding:16px 24px;gap:14px}header a{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600}header h1{font-family:Georgia,serif;font-size:clamp(1.3rem,3vw,1.8rem)}
+nav{gap:7px;justify-content:center;box-shadow:0 2px 8px #103e3110}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b88120;outline-offset:3px}
+main{max-width:1280px}.card{box-shadow:0 2px 9px #173b2810}.intro-title{font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15}.skill-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.skill-map button{text-align:left;padding:16px;border-radius:11px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:#26382b;border-left:6px solid var(--accent);min-height:110px}.skill-map button strong{display:block;font-size:1.18rem;margin-bottom:4px;color:var(--accent)}.skill-map button:hover{background:#f0f7f3}.flowmap{display:flex;align-items:stretch;gap:12px;margin:12px 0;flex-wrap:wrap}.flowmap div{flex:1 1 150px;border:1px solid var(--line);border-radius:9px;background:#f2f8f4;padding:13px}.flowmap b{display:block;color:var(--navy)}.flowmap .arr{align-self:center;color:#577464;font-weight:bold}.strategy{background:#fffdf3;border-left:4px solid #a16d20;padding:12px;border-radius:6px}.comparisons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.comparisons>div{background:#f3f7f2;border-radius:8px;padding:12px}.table-wrap{overflow-x:auto}.source-note{font-size:.88rem;color:#52665b}.extra-passage{margin-top:20px}.toplinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem}.section-label{font-weight:650;color:#53695e;font-size:.85rem}.q input[type=text]{width:min(100%,270px)}.gopt{overflow-wrap:anywhere}.card .score{color:#103e31}.q .fb{overflow-wrap:anywhere}.page:not(.active){display:none}svg{max-width:100%;height:auto}footer{max-width:1280px;margin:0 auto;padding:20px;font-size:.85rem;color:#53695e} @media(max-width:600px){main{padding:12px}.card{padding:14px}.skill-map,.comparisons{grid-template-columns:1fr}.flowmap .arr{display:none}.flowmap div{flex-basis:100%}header{padding:12px}nav{position:static;padding:8px}nav button{font-size:.85rem;padding:7px 10px}table{font-size:.88rem}th,td{padding:6px}.passage{position:static;max-height:none;overflow:visible}textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><h1>IELTS Academic Practice Studio</h1><span style="font-size:.9rem;color:#d9e7df">TUVYAN · ELOQUVIA Educational Resources</span></div><div class="toplinks"><a href="https://tuvyan.github.io/english-learning/">Learning Hub</a><a href="https://tuvyan.github.io/english-learning/reviewers/process-maps.html">Free process &amp; maps reviewer</a></div></header>
+<nav id="nav">
+  <button data-p="start" class="active">Start here</button>
+  <button data-p="listening">🎧 Listening</button>
+  <button data-p="reading">📖 Reading</button>
+  <button data-p="writing">✍️ Writing</button>
+  <button data-p="speaking">🗣️ Speaking</button>
+  <button data-p="games">🎮 Games</button>
+  <button data-p="progress">📊 My progress</button>
+</nav>
+<main>
+
+<!-- ===================== START ===================== -->
+<section class="page active" id="start">
+  <div class="card">
+    <h2 class="intro-title">Practise one skill at a time.</h2><p>Independent practice for IELTS Academic. Short guided exercises build skills; they are not complete IELTS papers, official questions or band predictions.</p><div class="skill-map"><button data-p="listening" style="--accent:var(--L)"><strong>Listening</strong>Predict → listen → check. 28 questions, transcripts and audio practice.</button><button data-p="reading" style="--accent:var(--R)"><strong>Reading</strong>Find evidence → compare meaning → answer. Two passages, 22 questions.</button><button data-p="writing" style="--accent:var(--W)"><strong>Writing</strong>Analyse → plan → write → revise. Models, charts and 21 skill questions.</button><button data-p="speaking" style="--accent:var(--S)"><strong>Speaking</strong>Respond → extend → reflect. Cue cards, timers and self-recording.</button></div>
+    <p>This reviewer covers <strong>all four papers</strong> of the IELTS Academic test. Use the tabs above to practise each skill, then play the games to build the vocabulary, grammar and pronunciation that every paper depends on.</p>
+    <ul>
+      <li><strong>🎧 Listening:</strong> four short practice recordings and two additional mini-dialogues, using your browser’s speech synthesis. Offline audio depends on installed local English voices; transcripts work without audio. Turn your sound on or use headphones.</li>
+      <li><strong>📖 Reading:</strong> two original practice passages with answer explanations and different question types.</li>
+      <li><strong>✍️ Writing:</strong> Task 1 and Task 2 practice, a timed writing pad that saves your work, checklists and model answers.</li>
+      <li><strong>🗣️ Speaking:</strong> Part 1 questions, Part 2 cue cards with timers, Part 3 discussion questions, and optional recording so you can hear yourself.</li>
+      <li><strong>🎮 Games:</strong> ten games including a spelling practice game on dictation, describing trends, essay types, grammar errors, formal style, word stress, topic vocabulary and paraphrasing.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>The IELTS Academic test at a glance</h2>
+    <table>
+      <tr><th>Paper</th><th>Time</th><th>Format</th><th>Key facts</th></tr>
+      <tr><td>🎧 Listening</td><td>about 30 minutes</td><td>4 parts · 40 questions</td><td>You hear each recording <strong>once only</strong>. Computer-delivered tests include a short final check. Confirm local delivery arrangements when booking.</td></tr>
+      <tr><td>📖 Reading</td><td>60 minutes</td><td>3 passages · 40 questions</td><td>No extra transfer time. Manage your own time across passages; spelling and word limits matter.</td></tr>
+      <tr><td>✍️ Writing</td><td>60 minutes</td><td>Task 1 (at least 150 words) · Task 2 (at least 250 words)</td><td>Spend about 20 minutes on Task 1 and 40 on Task 2. Task 2 is worth <strong>twice as much</strong> as Task 1.</td></tr>
+      <tr><td>🗣️ Speaking</td><td>11–14 minutes</td><td>3 parts, with an examiner</td><td>Part 1 is questions about you, Part 2 is a 1–2 minute talk with 1 minute to prepare, and Part 3 is a discussion.</td></tr>
+    </table>
+    <p><strong>Your overall band</strong> is the average of the four scores, rounded to the nearest half band. For example, scores of 6.5, 6.5, 5.5 and 6.0 average 6.125, which rounds to an overall <strong>6.0</strong>. An average of 6.25 rounds <em>up</em> to 6.5, and 6.75 rounds up to 7.0.</p>
+  </div>
+  <div class="card"><h2>Academic or General Training?</h2><div class="comparisons"><div><h3>Academic</h3><p>Designed for academic study and professional registration. Reading uses longer academic-style texts; Writing Task 1 describes visual information such as a graph, process or maps.</p></div><div><h3>General Training</h3><p>Focuses on everyday, workplace and general-interest reading. Writing Task 1 is a letter responding to a given situation.</p></div></div><p>Both versions share Listening and Speaking, and both require a Task 2 essay. Check the requirements of your institution or immigration authority.</p><p class="source-note">Official references: <a href="https://ielts.org/take-a-test/test-types/ielts-academic-test">IELTS Academic format</a> · <a href="https://ielts.org/take-a-test/test-types/ielts-general-training-test">General Training</a> · <a href="https://ielts.org/news-and-insights/updates-to-ielts-test-delivery">2026 delivery changes</a>. IELTS announced a move to computer delivery from mid-2026, with timelines varying by market.</p></div><div class="card">
+    <h2>Suggested study route</h2>
+    <ol>
+      <li>Do the <strong>Listening</strong> recordings once each, under test conditions (play once only).</li>
+      <li>Complete each <strong>Reading</strong> passage in about 15–20 minutes, then review your evidence.</li>
+      <li>Write one <strong>Writing</strong> task with the timer on, then compare it with the model answer.</li>
+      <li>Practise one <strong>Speaking</strong> cue card and record yourself.</li>
+      <li>Finish with a <strong>🎮 Mixed Challenge</strong> game.</li>
+    </ol>
+    <div class="btns"><button class="btn" data-p="listening">Start with Listening →</button></div>
+  </div>
+</section>
+
+<!-- ===================== LISTENING ===================== -->
+<section class="page" id="listening">
+  <div class="banner bL"><h2>🎧 Listening</h2><p>4 parts · 40 questions · about 30 minutes. In the real test, you hear each recording once only.</p></div>
+  <div class="card">
+    <h3>The four parts</h3>
+    <table>
+      <tr><th>Part</th><th>Situation</th><th>Typical questions</th></tr>
+      <tr><td>1</td><td>Conversation between two people in an everyday situation (e.g. booking, enquiring)</td><td>Form, note and table completion: names, numbers, dates, spellings</td></tr>
+      <tr><td>2</td><td>One person speaking about an everyday topic (e.g. a tour, a facility)</td><td>Map or plan labelling, multiple choice</td></tr>
+      <tr><td>3</td><td>Conversation between up to four people in an educational setting (e.g. students and a tutor)</td><td>Multiple choice, matching: following opinions and decisions</td></tr>
+      <tr><td>4</td><td>A lecture on an academic subject</td><td>Note, summary or sentence completion</td></tr>
+    </table>
+    <div class="instr"><strong>Top tips:</strong> Read the questions before the recording starts and predict the answer type (a number? a name? a noun?). Speakers often <strong>change their mind</strong> or mention a wrong option first, so wait for the final answer. Answers come <strong>in order</strong>. Check spelling and singular/plural, and keep to the word limit.</div>
+    <div class="flowmap"><div><b>1. Predict</b>Read the gap and identify its grammar: noun, date, number or name.</div><span class="arr">→</span><div><b>2. Listen for changes</b>Notice corrections: “actually”, “instead”, “rather than”.</div><span class="arr">→</span><div><b>3. Verify</b>Check plural forms, spelling and the required number of words.</div></div><div class="strategy"><b>Worked example:</b> “The tour was planned for Tuesday, but we moved it to Friday.” For the question “New day of tour: ___”, Tuesday is the distractor; Friday is the answer.</div><div class="box" id="ttsInfo"></div>
+    <label><input type="checkbox" id="replayMode"> Practice mode: allow me to replay recordings <small class="muted">(leave unticked to practise under real test conditions)</small></label>
+  </div>
+  <div id="listenSets"></div>
+</section>
+
+<!-- ===================== READING ===================== -->
+<section class="page" id="reading">
+  <div class="banner bR"><h2>📖 Reading</h2><p>Real test: 3 passages · 40 questions · 60 minutes. Here: 2 shorter passages and 22 guided questions.</p></div>
+  <div class="card"><h3>Reading decision map</h3><div class="flowmap"><div><b>Locate</b>Underline distinctive names, numbers or key ideas.</div><span class="arr">→</span><div><b>Compare</b>Read the whole sentence and nearby context; watch quantifiers and paraphrases.</div><span class="arr">→</span><div><b>Decide</b>TRUE: supported. FALSE: contradicted. NOT GIVEN: insufficient information.</div></div><p><b>Example:</b> Text: “Eighty per cent of visitors arrived by bus.” Claim: “All visitors arrived by bus.” FALSE: 80% is not 100%. If the claim says “The buses were electric”, the information is NOT GIVEN.</p></div><div class="split">
+    <div class="card passage">
+      <h3>PRACTICE PASSAGE</h3>
+      <p class="title">Guardians of the Coast: The Mangroves of the Gulf</p>
+      <p><strong>A</strong>&nbsp; Mangroves are trees and shrubs that grow in the intertidal zone of tropical and subtropical coastlines, where land meets sea and the ground is flooded and drained by the tides. Few plants could survive such conditions: the soil is waterlogged, low in oxygen and saturated with salt. In the Arabian Gulf, where seawater can be unusually salty, the grey mangrove is well adapted to local conditions.</p>
+      <p><strong>B</strong>&nbsp; The grey mangrove has developed remarkable adaptations to cope with these conditions. Its roots filter out much of the salt as water is absorbed, and special glands on its leaves excrete the excess; on a hot day, tiny salt crystals can be seen glistening on the leaf surface. To deal with the oxygen-poor mud, the tree sends up hundreds of pencil-like aerial roots, known as pneumatophores, which rise above the mud and allow the root system to ‘breathe’ at low tide.</p>
+      <p><strong>C</strong>&nbsp; Mangrove forests provide services of considerable value. Their dense roots trap sediment and slow down waves, protecting shorelines from erosion and reducing the impact of storm surges. The sheltered water among the roots serves as a nursery for young fish, shrimp and crabs, many of which later support commercial fisheries. Mangroves also attract migratory birds, making them popular sites for birdwatching and ecotourism.</p>
+      <p><strong>D</strong>&nbsp; Perhaps most significantly, mangroves are exceptionally efficient at storing carbon. Because their waterlogged soils contain little oxygen, fallen leaves and dead roots decompose very slowly, and carbon can remain locked in the sediment for centuries. Scientists refer to carbon stored in coastal ecosystems such as mangroves, seagrass meadows and salt marshes as ‘blue carbon’. The amount stored varies with site conditions and the depth of sediment measured.</p>
+      <p><strong>E</strong>&nbsp; Despite their value, mangroves have been cleared on a large scale worldwide for fish and shrimp farming, agriculture and coastal development, and a substantial proportion of the world’s mangrove area has been lost in recent decades. In the Gulf, mangrove habitats face pressures from coastal development and pollution, and restoration projects aim to recover damaged areas. Restoration is not simply a matter of planting seedlings, however: unless the natural flow of the tides is restored, young trees often fail to survive.</p>
+    </div>
+    <div id="readSets"></div>
+  </div><p class="source-note">Background reading: <a href="https://oceanservice.noaa.gov/education/tutorial_estuaries/est07_adaptations.html">NOAA – Mangrove adaptations</a>. Practice passage adapted for teaching; answer only from its text.</p>
+  <div class="split extra-passage"><article class="card passage"><h3>PASSAGE 2</h3><p class="title">A Library Designed for Concentration</p><p class="source-note">Original fictional research scenario. The institutions, results and figures are illustrative.</p>
+  <p><b>A</b> When the staff of Brookfield College asked students why they rarely used the library for independent study, they expected complaints about the number of books. Instead, interviews revealed that interruptions and uncertainty about where to study were more significant concerns. The college responded by dividing the building into zones rather than extending its opening hours.</p>
+  <p><b>B</b> The ground floor became a collaborative area, where small groups could discuss assignments and use shared screens. A floor above was reserved for quiet individual work. Students could still talk in the stairwell and café, but phone calls were not permitted in either study zone. Clear signs at the entrance explained the purpose of each area.</p>
+  <p><b>C</b> During the first six weeks, volunteers recorded seat occupancy at three fixed times each weekday. The quiet zone was most crowded shortly before examinations. The collaborative zone was used more evenly throughout the day. The researchers did not collect individual grades, so they could not determine whether the changes improved academic performance.</p>
+  <p><b>D</b> The project team discovered that moving furniture alone was not sufficient. Some students found booking procedures confusing, and others were unsure whether disability-related needs could be accommodated. The staff introduced a simple walk-in system, reserved adjustable desks and published a short guide to available facilities.</p>
+  <p><b>E</b> The college concluded that study environments should be adjustable rather than identical. A quiet room is helpful for reading, whereas group discussions can help learners clarify difficult concepts. The team recommended regular consultation with students before making further changes, instead of adopting the same layout at every campus.</p></article><div id="readExtra"></div></div>
+</section>
+
+<!-- ===================== WRITING ===================== -->
+<section class="page" id="writing">
+  <div class="banner bW"><h2>✍️ Writing</h2><p>60 minutes · Task 1 (at least 150 words, about 20 minutes) · Task 2 (at least 250 words, about 40 minutes, worth twice as much)</p></div>
+  <div class="card">
+    <h3>Writing roadmap</h3><div class="flowmap"><div><b>Task 1 · 20 min</b>Identify units, time and main comparisons. Introduction → overview → grouped details.</div><span class="arr">→</span><div><b>Task 2 · 40 min</b>Identify the instruction, decide position, plan arguments, give support and conclude.</div><span class="arr">→</span><div><b>Final check</b>Task coverage, accurate claims, logical paragraphs, spelling and verb forms.</div></div><p><a href="https://tuvyan.github.io/english-learning/reviewers/process-maps.html">Practise process diagrams and maps in the dedicated free reviewer.</a></p><h3>How Writing is marked</h3>
+    <p>Each task is marked on four criteria, which carry equal weight:</p>
+    <table>
+      <tr><th>Criterion</th><th>What examiners look for (summary)</th></tr>
+      <tr><td><strong>Task Achievement</strong> (Task 1) / <strong>Task Response</strong> (Task 2)</td><td>Task 1: a clear overview of the main trends, with key features selected and supported by data. Task 2: answering <em>every</em> part of the question, with a clear position throughout and well-developed ideas.</td></tr>
+      <tr><td><strong>Coherence &amp; Cohesion</strong></td><td>Logical organisation, clear paragraphs, and linking words and referencing used accurately but not mechanically.</td></tr>
+      <tr><td><strong>Lexical Resource</strong></td><td>A range of precise vocabulary, natural collocations, few spelling or word-form errors.</td></tr>
+      <tr><td><strong>Grammatical Range &amp; Accuracy</strong></td><td>A mix of simple and complex sentences, with most sentences free of errors and correct punctuation.</td></tr>
+    </table>
+    <p class="muted">Aim for at least 150 words in Task 1 and 250 in Task 2. Underlength responses may not sufficiently develop the task; copied language and memorised off-topic answers do not demonstrate your own ability. Model answers here are examples, not certified band scores.</p>
+  </div>
+
+  <div class="card">
+    <h2>Task 1: Describing a graph</h2>
+    <div class="instr"><em>You should spend about 20 minutes on this task.</em><br><strong>The graph below shows the number of visitors to three museums in a city between 2014 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</strong> Write at least 150 words.</div>
+    <div id="chartBox"></div>
+    <div id="t1Sets"></div>
+    <h3>Write your answer</h3>
+    <div class="pad-meta"><span>Words: <span class="wc" id="wc1">0</span> / 150</span><span>Time: <span class="clock" id="clk1">20:00</span></span>
+      <button class="btn alt" data-timer="1">Start timer</button><button class="btn alt" data-treset="1">Reset timer</button></div>
+    <textarea id="pad1" rows="12" placeholder="Start with a sentence that paraphrases the task. Then write an overview of the main trends…"></textarea>
+    <div class="grid2" style="margin-top:10px">
+      <div class="box check" id="chk1"></div>
+      <div><button class="btn" data-model="1">Show model answer</button><div class="transcript" id="model1"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Task 2: Writing an essay</h2>
+    <div class="instr"><em>You should spend about 40 minutes on this task.</em><br><strong>Some people believe that the main purpose of a university is to prepare students for employment. Others believe that universities should provide knowledge for its own sake. Discuss both views and give your own opinion.</strong><br>Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</div>
+    <table>
+      <tr><th>Essay type</th><th>How to recognise it</th><th>What you must do</th></tr>
+      <tr><td>Opinion</td><td>“To what extent do you agree or disagree?”</td><td>Give a clear position and keep it throughout.</td></tr>
+      <tr><td>Discussion + opinion</td><td>“Discuss both views and give your own opinion.”</td><td>Explain <em>both</em> views fairly, then give your opinion.</td></tr>
+      <tr><td>Advantages / disadvantages</td><td>“Do the advantages outweigh the disadvantages?”</td><td>Cover both, and say which is greater if asked.</td></tr>
+      <tr><td>Problem / cause + solution</td><td>“What problems does this cause? What can be done?”</td><td>Answer both parts with developed ideas.</td></tr>
+      <tr><td>Two-part (direct) question</td><td>Two separate questions</td><td>Answer <em>each</em> question fully.</td></tr>
+    </table>
+    <div id="t2Sets"></div>
+    <h3>Write your essay</h3>
+    <div class="pad-meta"><span>Words: <span class="wc" id="wc2">0</span> / 250</span><span>Time: <span class="clock" id="clk2">40:00</span></span>
+      <button class="btn alt" data-timer="2">Start timer</button><button class="btn alt" data-treset="2">Reset timer</button></div>
+    <textarea id="pad2" rows="16" placeholder="Introduction: paraphrase the question + state your position. Body 1: first view. Body 2: second view. Conclusion: your opinion."></textarea>
+    <div class="grid2" style="margin-top:10px">
+      <div class="box check" id="chk2"></div>
+      <div><button class="btn" data-model="2">Show model essay</button><div class="transcript" id="model2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SPEAKING ===================== -->
+<section class="page" id="speaking">
+  <div class="banner bS"><h2>🗣️ Speaking</h2><p>11–14 minutes · face to face with an examiner · recorded</p></div>
+  <div class="card">
+    <table>
+      <tr><th>Part</th><th>Time</th><th>What happens</th><th>Aim for</th></tr>
+      <tr><td>1 · Introduction &amp; interview</td><td>4–5 min</td><td>Questions about familiar topics: home, studies, work, hobbies</td><td>2–3 sentences per answer: answer, reason, example</td></tr>
+      <tr><td>2 · Long turn</td><td>3–4 min</td><td>A cue card. You have 1 minute to prepare, then speak for up to 2 minutes.</td><td>Develop your talk for up to 2 minutes; use the cue points as prompts</td></tr>
+      <tr><td>3 · Discussion</td><td>4–5 min</td><td>Abstract questions linked to the Part 2 topic</td><td>Give opinions, compare, speculate and support them with reasons</td></tr>
+    </table>
+    <p><strong>Marking criteria</strong> (equal weight): <span class="chip">Fluency &amp; Coherence</span><span class="chip">Lexical Resource</span><span class="chip">Grammatical Range &amp; Accuracy</span><span class="chip">Pronunciation</span></p>
+  </div>
+
+  <div class="card">
+    <h2>Part 1: Quick questions</h2>
+    <p>Press <strong>New question</strong>. The examiner’s voice will ask it. Answer aloud in about 20–30 seconds: <em>answer → reason → example</em>.</p>
+    <div class="box" style="font-size:1.2rem" id="p1q">Press “New question” to begin.</div>
+    <div class="btns"><button class="btn" id="p1new">New question</button><button class="btn alt" id="p1say">🔊 Hear again</button>
+      <button class="btn alt" id="p1timer">Start 30-second answer</button><span class="clock" id="p1clk">0:30</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Part 2: Long turn (cue card)</h2>
+    <div class="btns" style="margin-top:0"><button class="btn alt" id="cueNew">New cue card</button></div>
+    <div class="cue" id="cueCard" style="margin-top:10px"></div>
+    <div class="btns"><button class="btn" id="cueGo">Start: 1 min prepare → 2 min speak</button><button class="btn alt" id="cueStop">Stop</button>
+      <span class="phase" id="cuePhase"></span><span class="clock" id="cueClk"></span></div>
+    <p><strong>Your notes</strong> <small class="muted">(write key words only, as in the test)</small></p>
+    <textarea id="cueNotes" rows="4" placeholder="Key words for each bullet point…"></textarea>
+    <div class="box" style="margin-top:10px"><strong>🎙️ Record yourself (optional).</strong> <span id="recInfo" class="muted"></span>
+      <div class="btns"><button class="btn alt" id="recStart">● Record</button><button class="btn alt" id="recStop" disabled>■ Stop</button></div>
+      <div id="recOut"></div></div>
+    <h3 style="margin-top:14px">Part 3: Discussion questions on this topic</h3>
+    <ol id="p3list"></ol>
+  </div>
+
+  <div class="card"><h2>Build a natural answer</h2><div class="flowmap"><div><b>Answer</b>I prefer studying in the morning.</div><span class="arr">→</span><div><b>Reason</b>I can concentrate before the day gets busy.</div><span class="arr">→</span><div><b>Example</b>Last week I finished a report before breakfast.</div></div><p>Part 3: move from a personal example to a general argument, acknowledge an exception, and explain why it matters.</p></div><div class="card">
+    <h2>Useful language</h2>
+    <div class="grid2">
+      <div><h3>Buying thinking time</h3><p>That’s an interesting question… · I haven’t really thought about that before, but… · Let me think… · Well, it depends on…</p>
+        <h3>Giving opinions</h3><p>I’d say that… · Personally, I feel… · I’m convinced that… · I’m not entirely sure, but…</p>
+        <h3>Giving reasons and examples</h3><p>The main reason is that… · This is partly because… · For instance, … · A good example of this is…</p></div>
+      <div><h3>Comparing and contrasting</h3><p>Compared with…, … · Whereas…, … · On the other hand, … · It’s quite different from…</p>
+        <h3>Speculating (Part 3)</h3><p>It’s likely that… · I imagine that in the future… · There’s a good chance that… · It might well be the case that…</p>
+        <h3>Correcting yourself naturally</h3><p>…or rather… · What I mean is… · Let me put that another way…</p></div>
+    </div>
+    <div class="instr"><strong>Remember:</strong> Don’t memorise answers, because examiners notice. A very short answer may give the examiner little evidence of your language ability; extend naturally where appropriate. If you don’t understand, you can ask: “Could you repeat the question, please?”</div>
+  </div>
+  <div class="card">
+    <h3>Self-check after you speak</h3>
+    <div class="check" id="chkS"></div>
+  </div>
+</section>
+
+<!-- ===================== GAMES ===================== -->
+<section class="page" id="games"><div id="gameArea"></div></section>
+
+<!-- ===================== PROGRESS ===================== -->
+<section class="page" id="progress">
+  <div class="card"><h2>📊 My progress</h2><div id="progBox"></div>
+  <div class="btns"><button class="btn alt" id="resetAll">Clear all my answers, writing and scores</button></div></div>
+</section>
+</main>
+<script>
+/* =================== STATE =================== */
+const KEY="tuvyanIELTSPracticeStudioV2";
+let state={ans:{},checked:{},best:{},write:{},chk:{},speak:{p1:0,p2:0}};
+try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+
+/* =================== SPEECH (offline device voices) =================== */
+const TTS={ok:"speechSynthesis" in window, voices:[], A:null, B:null};
+function pickVoices(){
+  if(!TTS.ok) return;
+  const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const local=all.filter(v=>v.localService);
+  const pool=navigator.onLine?all:local;
+  const gb=pool.filter(v=>/GB|IE|AU|NZ/i.test(v.lang));
+  const ordered=gb.concat(pool.filter(v=>!gb.includes(v)));
+  TTS.voices=ordered; TTS.A=ordered[0]||null;
+  TTS.B=ordered.find(v=>TTS.A&&v.name!==TTS.A.name)||TTS.A;
+  const info=document.getElementById("ttsInfo");
+  if(info) info.innerHTML = ordered.length
+    ? `🔊 Recordings will be read by your device’s voice <b>${esc(TTS.A.name)}</b>${TTS.B&&TTS.B!==TTS.A?` and <b>${esc(TTS.B.name)}</b>`:""}. If you hear nothing, check your volume, or use <b>Show transcript</b> to read along.`
+    : `⚠️ Your browser has no English voice available, so recordings can’t be played. You can still use <b>Show transcript</b> after answering, or try Chrome, Edge or Safari.`;
+}
+if(TTS.ok){pickVoices();speechSynthesis.onvoiceschanged=pickVoices;}else{document.getElementById("ttsInfo").textContent="Speech synthesis is not available in this browser. Use the transcripts for reading practice, or try a browser with text-to-speech.";}
+function speak(lines,onend,onstart){
+  if(!TTS.ok){onend&&onend();return;}
+  speechSynthesis.cancel();
+  let i=0;
+  lines.forEach((ln,k)=>{
+    const u=new SpeechSynthesisUtterance(ln.say||ln.text.replace(/<[^>]+>/g,""));
+    const v=ln.v==="B"?TTS.B:TTS.A; if(v){u.voice=v;u.lang=v.lang;}
+    u.rate=ln.rate||0.92; u.pitch=ln.v==="B"?(TTS.B===TTS.A?0.7:1):1.05;
+    if(k===0&&onstart) u.onstart=onstart;
+    if(k===lines.length-1) u.onend=()=>onend&&onend();
+    u.onerror=()=>{if(onend)onend(true);};
+    speechSynthesis.speak(u);
+  });
+}
+function stopSpeech(){if(TTS.ok)speechSynthesis.cancel();}
+
+/* =================== QUESTION ENGINE =================== */
+// set: {id,title,type,instr,tip,qs:[{n,k:'radio'|'select'|'text',p,o,a,lim,ns,ex}],audio,transcript,extra}
+const ALLSETS={};
+function qkey(set,q){return set.id+"_"+q.n;}
+function renderSet(set){
+  ALLSETS[set.id]=set;
+  let h=`<div class="card" id="set_${set.id}"><h3>${set.title} · ${set.type}</h3><div class="instr">${set.instr}</div>`;
+  if(set.audio) h+=`<div class="player"><button class="btn" data-play="${set.id}">▶ Play recording</button><button class="btn alt" data-stop="1">■ Stop</button><span class="status" id="st_${set.id}">${state.played&&state.played[set.id]?"Played":"Not played yet"}</span></div>`;
+  if(set.extra) h+=set.extra;
+  h+=`<div class="tip" id="tip_${set.id}">💡 ${set.tip}</div>`;
+  set.qs.forEach(q=>{
+    const k=qkey(set,q), v=state.ans[k]; h+=`<div class="q"><span class="qn">${q.n}</span>`;
+    if(q.k==="radio") h+=`<span id="q_${k}">${q.p}</span><div role="group" aria-labelledby="q_${k}" class="opts${q.o.length<=3&&q.o.every(o=>o.length<12)?" inline":""}">`+q.o.map((o,i)=>`<label><input type="radio" name="${k}" value="${i}" ${v==i?"checked":""}> ${o}</label>`).join("")+`</div>`;
+    else if(q.k==="select") h+=`<span>${q.p}</span> &nbsp;<select aria-label="Question ${q.n}" data-k="${k}"><option value="">– choose –</option>`+q.o.map((o,i)=>`<option value="${i}" ${v==i?"selected":""}>${esc(o)}</option>`).join("")+`</select>`;
+    else h+=`<span>${q.p}</span><br><input type="text" aria-label="Question ${q.n}" data-k="${k}" autocomplete="off" spellcheck="false" value="${esc(v||"")}"> <small class="muted">max ${q.lim} word${q.lim>1?"s":""}${q.num?" and/or a number":""}</small>`;
+    h+=`<div class="fb" id="fb_${k}"></div></div>`;
+  });
+  h+=`<div class="btns"><button class="btn" data-check="${set.id}">Check answers</button><button class="btn alt" data-tip="${set.id}">Show tip</button><button class="btn alt" data-clear="${set.id}">Try again</button>`;
+  if(set.transcript) h+=`<button class="btn alt" data-trans="${set.id}">Show transcript</button>`;
+  h+=`<span class="score" id="sc_${set.id}"></span></div>`;
+  if(set.transcript) h+=`<div class="transcript" id="tr_${set.id}">${set.transcript}</div>`;
+  return h+`</div>`;
+}
+function norm(s,ns){s=String(s||"").toLowerCase().replace(/[‘’]/g,"'").replace(/[£$€]/g,"").replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim();return ns?s.replace(/[\s-]/g,""):s;}
+function wcount(s){const t=norm(s);return t?t.split(" ").length:0;}
+function exceeds(q,v){if(!q.lim)return false;const parts=norm(v).split(" ").filter(Boolean);if(q.num&&q.ns&&/^[0-9 -]+$/.test(norm(v)))return false;const nums=parts.filter(t=>/^\d+(?:[.,:]\d+)*$/.test(t)).length;return parts.length-nums>q.lim||nums>(q.num?1:0);}
+function isRight(set,q){
+  const v=state.ans[qkey(set,q)];
+  if(q.k==="text"){ if(exceeds(q,v)) return false; return q.a.map(a=>norm(a,q.ns)).includes(norm(v,q.ns)); }
+  return v!==undefined&&v!==""&&Number(v)===q.a;
+}
+function checkSet(id,silent){
+  const set=ALLSETS[id]; let s=0;
+  set.qs.forEach(q=>{
+    const k=qkey(set,q), fb=document.getElementById("fb_"+k), ok=isRight(set,q); if(ok)s++;
+    const ans=q.k==="text"?q.a[0]:q.o[q.a]; const v=state.ans[k];
+    let m=ok?"✔ Correct.":(v===undefined||v==="")?`✘ No answer. Always guess! Answer: <b>${ans}</b>`:
+      (q.k==="text"&&exceeds(q,v))?`✘ Too many words. Answer: <b>${ans}</b>`:`✘ Not quite. Answer: <b>${ans}</b>`;
+    fb.className="fb "+(ok?"ok":"bad"); fb.innerHTML=m+(q.ex?`<span class="ex">${q.ex}</span>`:"");
+  });
+  document.getElementById("sc_"+id).textContent=`${s} / ${set.qs.length}`;
+  state.checked[id]=true; save();
+}
+function clearSet(id){
+  const set=ALLSETS[id]; set.qs.forEach(q=>delete state.ans[qkey(set,q)]); delete state.checked[id];
+  if(state.played) delete state.played[id]; save(); renderAll();
+  document.getElementById("set_"+id).scrollIntoView({behavior:"smooth"});
+}
+function setScore(ids){let s=0,n=0,done=0;ids.forEach(id=>{const set=ALLSETS[id];n+=set.qs.length;if(state.checked[id]){done+=set.qs.length;s+=set.qs.filter(q=>isRight(set,q)).length;}});return {s,n,done};}
+
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.type==="radio"&&t.name.includes("_")){state.ans[t.name]=t.value;save();}
+  else if(t.tagName==="SELECT"&&t.dataset.k){state.ans[t.dataset.k]=t.value;save();}});
+document.addEventListener("input",e=>{const t=e.target;if(t.type==="text"&&t.dataset.k){state.ans[t.dataset.k]=t.value;save();}});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-p]"); if(!t) return; const d=t.dataset;
+  if(d.p) go(d.p);
+  if(d.check) checkSet(d.check);
+  if(d.tip) document.getElementById("tip_"+d.tip).classList.toggle("show");
+  if(d.clear) clearSet(d.clear);
+  if(d.trans) document.getElementById("tr_"+d.trans).classList.toggle("show");
+  if(d.stop) stopSpeech();
+  if(d.play) playSet(d.play);
+});
+function playSet(id){
+  const set=ALLSETS[id], st=document.getElementById("st_"+id);
+  state.played=state.played||{};
+  if(state.played[id]&&!document.getElementById("replayMode").checked){st.textContent="Already played. In the real test you hear it once only. Tick ‘Practice mode’ above to replay.";return;}
+  if(!TTS.ok||!TTS.A){st.textContent="No voice available on this device. Answer what you can, then use Show transcript.";return;}
+  st.textContent="Playing…";
+  speak(set.audio,(failed)=>{st.textContent=failed?"Playback interrupted or unavailable. Use the transcript or enable replay.":"Finished. Check your answers when ready.";},()=>{state.played[id]=true;save();});
+}
+function go(p){
+  if(!["start","listening","reading","writing","speaking","games","progress"].includes(p))return;
+  stopSpeech();if(p!=="games"&&G){clearInterval(gT);G=null;}if(p!=="speaking"){stopCue();clearInterval(p1t);if(rec&&rec.state==="recording")recStop.click();}
+  try{history.replaceState(null,"","#"+p);}catch(e){}
+  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));
+  document.querySelectorAll("nav button").forEach(x=>{x.classList.toggle("active",x.dataset.p===p);if(x.dataset.p===p)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current");});
+  if(p==="progress") renderProgress();
+  if(p==="games"&&!G) gameHub();
+  window.scrollTo(0,0);
+}
+
+/* =================== LISTENING DATA =================== */
+const R="A", C="B"; // voices
+function T(lines){return lines.map(l=>`<p><b>${l.who}:</b> ${l.text}</p>`).join("");}
+
+const L1=[
+ {who:"Receptionist",v:R,text:"Good morning, Riverside Sports Centre. How can I help you?"},
+ {who:"Caller",v:C,text:"Hi. I’d like to join the gym, please."},
+ {who:"Receptionist",v:R,text:"Of course. I just need to take a few details. Can I have your surname?"},
+ {who:"Caller",v:C,text:"Yes, it’s Hartley. That’s H-A-R-T-L-E-Y.",say:"Yes, it's Hartley. That's H. A. R. T. L. E. Y."},
+ {who:"Receptionist",v:R,text:"Thank you. And what’s the best phone number to contact you on?"},
+ {who:"Caller",v:C,text:"It’s 07700 915238.",say:"It's oh seven seven oh oh, nine one five, two three eight."},
+ {who:"Receptionist",v:R,text:"Lovely. Now, which membership would you like? We have the standard plan at thirty-two pounds a month, or the off-peak plan, which is twenty-four pounds, but you can only use the gym before four p.m."},
+ {who:"Caller",v:C,text:"I work in the evenings, so the off-peak one is perfect."},
+ {who:"Receptionist",v:R,text:"Great. And may I ask how you heard about us?"},
+ {who:"Caller",v:C,text:"Well, I did see an advert in the newspaper, but it was actually my neighbour who recommended you."},
+ {who:"Receptionist",v:R,text:"That’s nice to hear. Finally, would you like to book a free induction session? We have Tuesday at ten or Thursday at eleven."},
+ {who:"Caller",v:C,text:"Tuesday’s no good, I’ve got a dentist appointment. Thursday, please."},
+ {who:"Receptionist",v:R,text:"Thursday at eleven it is. See you then!"},
+];
+const L2=[
+ {who:"Guide",v:R,text:"Welcome to the City Museum. Before you start exploring, let me explain the layout of the ground floor, using the plan you’ve been given."},
+ {who:"Guide",v:R,text:"As you come in through the main entrance, the ticket desk is directly in front of you. If you have large bags or coats, please leave them in the lockers. You’ll find these to the left of the entrance, just beside the stairs."},
+ {who:"Guide",v:R,text:"Now, many visitors ask about the café. The room in the middle at the back used to be the café, but that room is currently closed for renovation. The new café is at the far end of the corridor. So, go past the ticket desk, turn right, and keep walking until you reach the end. The café is on your left, and it overlooks the garden."},
+ {who:"Guide",v:R,text:"Directly opposite the café, on the other side of the corridor, is the gift shop, where you can buy books and souvenirs."},
+ {who:"Guide",v:R,text:"Finally, our temporary exhibition, which this month is all about ancient maps, is in the large room on the left-hand side at the back of the building. Enjoy your visit!"},
+];
+const L3=[
+ {who:"Maya",v:R,text:"So, Tom, have we decided on a topic for our presentation yet?"},
+ {who:"Tom",v:C,text:"I was thinking about plastic recycling, but loads of other groups are doing that."},
+ {who:"Maya",v:R,text:"True. What about urban beekeeping? There was a great article about it in the student magazine."},
+ {who:"Tom",v:C,text:"Hmm, I’d prefer something where we can find more data. How about food waste in the university canteens? We could actually collect our own figures."},
+ {who:"Maya",v:R,text:"Good point. Original data would really impress Dr Evans. OK, food waste it is."},
+ {who:"Tom",v:C,text:"For the method, should we do a survey of students?"},
+ {who:"Maya",v:R,text:"Surveys take ages to analyse, and we only have three weeks. I think we should just weigh the waste bins at the end of each lunch period."},
+ {who:"Tom",v:C,text:"Fine. Scales won’t be a problem, because the science lab has plenty we can borrow. But we’ll need permission from the catering manager before we start."},
+ {who:"Maya",v:R,text:"I’ll email her today. And how shall we split the work? Last time you did the slides."},
+ {who:"Tom",v:C,text:"I’m happy to do them again."},
+ {who:"Maya",v:R,text:"No, it’s my turn. I’ll make the slides, and you write the report. Your writing’s better than mine anyway."},
+];
+const L4=[
+ {who:"Lecturer",v:R,rate:0.9,text:"Good morning. Today I’d like to talk about a topic that should interest every student in this room: how we remember what we learn, and in particular, the spacing effect."},
+ {who:"Lecturer",v:R,rate:0.9,text:"The spacing effect was first described by the German psychologist Hermann Ebbinghaus in the eighteen-eighties. Ebbinghaus tested his own memory by learning long lists of nonsense syllables, short combinations of letters with no meaning, so that his existing knowledge could not help him."},
+ {who:"Lecturer",v:R,rate:0.9,text:"He found that information is forgotten most rapidly in the first hour after learning, and then more slowly. He plotted this pattern as what we now call the forgetting curve."},
+ {who:"Lecturer",v:R,rate:0.9,text:"Crucially, Ebbinghaus also found that reviewing material at increasing intervals slowed this forgetting dramatically. Later research has confirmed that spaced practice is far more effective than cramming, which is the habit of studying intensively just before an exam."},
+ {who:"Lecturer",v:R,rate:0.9,text:"Why should this be? One explanation is that each time we retrieve a memory with some effort, that memory becomes stronger. Researchers call this a desirable difficulty."},
+ {who:"Lecturer",v:R,rate:0.9,text:"So what does this mean in practice? Students should review new material after one day, then after a week, and then after a month. And testing yourself, for example with flashcards, works much better than simply rereading your notes."},
+];
+
+const MAP=`<svg viewBox="0 0 720 400" width="100%" style="max-width:640px;display:block;margin:8px auto" role="img" aria-label="Museum ground floor plan with rooms A to F">
+<g font-family="Segoe UI,Arial" font-size="14" text-anchor="middle">
+<rect x="20" y="20" width="560" height="340" fill="#fff" stroke="#1f3a5f" stroke-width="3"/>
+<rect x="590" y="20" width="110" height="340" fill="#dcfce7" stroke="#16a34a"/><text x="645" y="195" fill="#166534" font-weight="700">GARDEN</text>
+<rect x="30" y="30" width="250" height="150" fill="#eef3f8" stroke="#1f3a5f"/><text x="155" y="112" font-size="26" font-weight="700" fill="#1f3a5f">A</text>
+<rect x="290" y="30" width="150" height="150" fill="#eef3f8" stroke="#1f3a5f"/><text x="365" y="112" font-size="26" font-weight="700" fill="#1f3a5f">C</text>
+<rect x="450" y="30" width="120" height="150" fill="#eef3f8" stroke="#1f3a5f"/><text x="510" y="112" font-size="26" font-weight="700" fill="#1f3a5f">B</text>
+<rect x="30" y="185" width="540" height="40" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4"/><text x="160" y="210" fill="#64748b">corridor</text>
+<rect x="30" y="230" width="180" height="55" fill="#eef3f8" stroke="#1f3a5f"/><text x="120" y="265" font-size="24" font-weight="700" fill="#1f3a5f">D</text>
+<rect x="450" y="230" width="120" height="55" fill="#eef3f8" stroke="#1f3a5f"/><text x="510" y="265" font-size="24" font-weight="700" fill="#1f3a5f">F</text>
+<rect x="30" y="292" width="140" height="58" fill="#eef3f8" stroke="#1f3a5f"/><text x="100" y="328" font-size="24" font-weight="700" fill="#1f3a5f">E</text>
+<rect x="180" y="292" width="70" height="58" fill="#e2e8f0" stroke="#1f3a5f"/><text x="215" y="325">Stairs</text>
+<rect x="350" y="292" width="220" height="58" fill="#e2e8f0" stroke="#1f3a5f"/><text x="460" y="325">Toilets</text>
+<rect x="255" y="238" width="90" height="34" fill="#fde68a" stroke="#b45309"/><text x="300" y="260">Ticket desk</text>
+<rect x="268" y="354" width="64" height="12" fill="#fff"/>
+<text x="300" y="388" font-weight="700" fill="#1f3a5f">▲ Main entrance</text>
+</g></svg>`;
+
+const LISTEN=[
+ {id:"L1",title:"Part 1 · Questions 1–6",type:"Form completion",audio:L1,transcript:T(L1),
+  instr:"Complete the form below. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.<div class='box'><b>Riverside Sports Centre: Membership form</b></div>",
+  tip:"Part 1 tests names, numbers and spellings. Listen for letters being spelled out and write them down as you hear them. Watch for <b>distractors</b>: the speaker may mention one option and then choose another (e.g. a newspaper advert vs. the person who recommended the centre).",
+  qs:[
+   {n:1,k:"text",p:"Surname: ________",a:["Hartley"],lim:1,ex:"Spelled out: H-A-R-T-L-E-Y."},
+   {n:2,k:"text",p:"Phone number: ________",a:["07700 915238","07700915238"],lim:1,num:true,ns:true,ex:"“oh seven seven oh oh, nine one five, two three eight”. In IELTS, ‘oh’ = 0."},
+   {n:3,k:"text",p:"Type of membership: ________",a:["off-peak"],lim:1,ex:"Standard is mentioned first, but the caller chooses <b>off-peak</b> because he works evenings."},
+   {n:4,k:"text",p:"Cost per month: £________",a:["24","24.00","twenty-four"],lim:1,num:true,ex:"Standard = £32 (distractor); off-peak = <b>£24</b>."},
+   {n:5,k:"text",p:"Heard about the centre from: a ________",a:["neighbour","neighbor"],lim:1,ex:"The newspaper advert is a distractor: “it was actually my <b>neighbour</b> who recommended you”."},
+   {n:6,k:"text",p:"Induction session day: ________",a:["Thursday"],lim:1,ex:"Tuesday is rejected (dentist appointment) → <b>Thursday</b>."}]},
+ {id:"L2",title:"Part 2 · Questions 7–10",type:"Plan labelling",audio:L2,transcript:T(L2),extra:MAP,
+  instr:"Label the plan below. Choose the correct letter, <b>A–F</b>, for each place.",
+  tip:"Before listening, find the <b>starting point</b> (the entrance) and imagine walking through the building. Note direction words: <i>to the left of, beside, opposite, at the far end, at the back</i>. Watch out for places that <i>used to be</i> something else.",
+  qs:[
+   {n:7,k:"select",p:"Lockers",o:["A","B","C","D","E","F"],a:4,ex:"“to the left of the entrance, just beside the stairs” → <b>E</b>."},
+   {n:8,k:"select",p:"Café",o:["A","B","C","D","E","F"],a:1,ex:"C <i>used to be</i> the café (now closed). New café: end of the corridor on the right, overlooking the garden → <b>B</b>."},
+   {n:9,k:"select",p:"Gift shop",o:["A","B","C","D","E","F"],a:5,ex:"“Directly opposite the café, on the other side of the corridor” → <b>F</b>."},
+   {n:10,k:"select",p:"Temporary exhibition",o:["A","B","C","D","E","F"],a:0,ex:"“the large room on the left-hand side at the back” → <b>A</b>."}]},
+ {id:"L3",title:"Part 3 · Questions 11–14",type:"Multiple choice",audio:L3,transcript:T(L3),
+  instr:"Choose the correct letter, <b>A, B</b> or <b>C</b>.",
+  tip:"In Part 3, speakers suggest ideas, disagree and then <b>agree on a decision</b>. The first idea mentioned is often not the answer. Listen for agreement words: <i>OK, … it is · Good point · Fine</i>.",
+  qs:[
+   {n:11,k:"radio",p:"Which topic do the students choose?",o:["A&nbsp; plastic recycling","B&nbsp; urban beekeeping","C&nbsp; food waste"],a:2,ex:"Plastic (too popular) and beekeeping are rejected: “OK, food waste it is.”"},
+   {n:12,k:"radio",p:"Why does Maya reject the idea of a survey?",o:["A&nbsp; It would be too expensive.","B&nbsp; It would take too long to analyse.","C&nbsp; Students would not answer honestly."],a:1,ex:"“Surveys take ages to analyse, and we only have three weeks.”"},
+   {n:13,k:"radio",p:"What do the students need to get before they start?",o:["A&nbsp; permission from the catering manager","B&nbsp; scales from the science lab","C&nbsp; advice from Dr Evans"],a:0,ex:"Scales “won’t be a problem” (distractor). “We’ll need permission from the catering manager before we start.”"},
+   {n:14,k:"radio",p:"Who will prepare the slides?",o:["A&nbsp; Tom","B&nbsp; Maya","C&nbsp; both students"],a:1,ex:"Tom offers, but Maya says “it’s my turn. I’ll make the slides”."}]},
+ {id:"L4",title:"Part 4 · Questions 15–20",type:"Note completion",audio:L4,transcript:T(L4),
+  instr:"Complete the notes below. Write <b>ONE WORD ONLY</b> for each answer.<div class='box'><b>The spacing effect</b></div>",
+  tip:"Part 4 is a lecture with no break. Use the headings in the notes to follow where the speaker is. Answers are usually <b>nouns</b> and are said in order. The notes paraphrase the lecture, so listen for meaning, not identical words.",
+  qs:[
+   {n:15,k:"text",p:"Ebbinghaus learned lists of nonsense ________.",a:["syllables"],lim:1,ex:"“long lists of nonsense <b>syllables</b>”."},
+   {n:16,k:"text",p:"Forgetting is fastest in the first ________ after learning.",a:["hour"],lim:1,ex:"“forgotten most rapidly in the first <b>hour</b>”."},
+   {n:17,k:"text",p:"Studying intensively just before an exam is called ________.",a:["cramming"],lim:1,ex:"“spaced practice is far more effective than <b>cramming</b>”."},
+   {n:18,k:"text",p:"Retrieving a memory with effort makes it ________.",a:["stronger"],lim:1,ex:"“that memory becomes <b>stronger</b>”."},
+   {n:19,k:"text",p:"Review after one day, one week and one ________.",a:["month"],lim:1,ex:"“after one day, then after a week, and then after a <b>month</b>”."},
+   {n:20,k:"text",p:"Self-testing, e.g. with ________, is better than rereading notes.",a:["flashcards"],lim:1,ex:"“testing yourself, for example with <b>flashcards</b>”."}]},
+];
+
+/* =================== READING DATA =================== */
+const HEAD=["i","ii","iii","iv","v","vi"];
+const READ=[
+ {id:"R1",title:"Questions 1–3",type:"TRUE / FALSE / NOT GIVEN",
+  instr:"Do the following statements agree with the information in the passage? Choose <b>TRUE</b>, <b>FALSE</b> or <b>NOT GIVEN</b>.",
+  tip:"FALSE = the passage says the opposite. NOT GIVEN = the passage doesn’t say. Don’t use your own knowledge, even about Bahrain!",
+  qs:[
+   {n:1,k:"radio",p:"Mangroves grow in places that are covered by the sea at certain times.",o:["TRUE","FALSE","NOT GIVEN"],a:0,ex:"A: “the ground is flooded and drained by the tides”."},
+   {n:2,k:"radio",p:"Grey mangroves cannot survive in very salty water.",o:["TRUE","FALSE","NOT GIVEN"],a:1,ex:"A–B: they grow in the Gulf, where seawater is “unusually salty”, and remove salt through roots and leaves."},
+   {n:3,k:"radio",p:"The first mangrove restoration project in the Gulf was in Bahrain.",o:["TRUE","FALSE","NOT GIVEN"],a:2,ex:"E mentions restoration but does not identify the location of the first project."}]},
+ {id:"R2",title:"Questions 4–6",type:"Matching headings",
+  instr:"Choose the correct heading for paragraphs <b>B, C</b> and <b>D</b>.<div class='box'><b>List of Headings</b><br>i&nbsp; Benefits for wildlife and people<br>ii&nbsp; The history of mangrove research<br>iii&nbsp; Surviving in a hostile environment<br>iv&nbsp; Restoring what has been lost<br>v&nbsp; A hidden store of carbon<br>vi&nbsp; The threat from rising temperatures</div>",
+  tip:"Decide what the <b>whole paragraph</b> is about before looking at the list. Headings iv and vi are traps: iv describes paragraph E, and vi uses a word from paragraph A.",
+  qs:[
+   {n:4,k:"select",p:"Paragraph B",o:HEAD,a:2,ex:"Salt glands and breathing roots = adaptations to harsh conditions → <b>iii</b>."},
+   {n:5,k:"select",p:"Paragraph C",o:HEAD,a:0,ex:"Coast protection, fish nurseries, birdwatching → <b>i</b>."},
+   {n:6,k:"select",p:"Paragraph D",o:HEAD,a:4,ex:"Carbon locked in the sediment (‘blue carbon’) → <b>v</b>."}]},
+ {id:"R3",title:"Questions 7–8",type:"Sentence completion",
+  instr:"Complete the sentences. Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+  tip:"Technical terms are often answers. Copy the spelling exactly from the passage.",
+  qs:[
+   {n:7,k:"text",p:"The grey mangrove’s aerial roots are called ________.",a:["pneumatophores"],lim:2,ex:"B: “aerial roots, known as <b>pneumatophores</b>”."},
+   {n:8,k:"text",p:"Carbon stored in coastal habitats is known as ________.",a:["blue carbon"],lim:2,ex:"D: “as ‘<b>blue carbon</b>’”."}]},
+ {id:"R4",title:"Questions 9–10",type:"Multiple choice",
+  instr:"Choose the correct letter, <b>A, B</b> or <b>C</b>.",
+  tip:"Find the paragraph first, then eliminate options that are not mentioned or that change the meaning.",
+  qs:[
+   {n:9,k:"radio",p:"According to paragraph C, mangroves help fisheries by",o:["A&nbsp; providing shelter where young sea creatures grow.","B&nbsp; providing food for adult fish.","C&nbsp; reducing pollution in the water."],a:0,ex:"“a nursery for young fish, shrimp and crabs, many of which later support commercial fisheries”."},
+   {n:10,k:"radio",p:"What does the writer say about replanting mangroves?",o:["A&nbsp; It is the cheapest way to protect coasts.","B&nbsp; It may fail if the tidal flow is not restored.","C&nbsp; It has already been completed in Tubli Bay."],a:1,ex:"E: “unless the natural flow of the tides is restored, young trees often fail to survive”."}]},
+];
+
+/* =================== WRITING DATA =================== */
+const YEARS=[2014,2016,2018,2020,2022,2024];
+const SERIES=[{name:"Science Museum",c:"#2563eb",d:[2.0,2.4,2.8,1.2,2.9,3.5],dash:""},
+              {name:"Art Gallery",c:"#c2410c",d:[3.0,3.1,2.9,1.0,2.2,2.5],dash:"8 5"},
+              {name:"History Museum",c:"#15803d",d:[1.5,1.5,1.6,0.8,1.5,1.6],dash:"2 4"}];
+function chartSVG(){
+  const W=640,H=340,L=60,B=290,T=30,Rr=600, x=i=>L+i*(Rr-L)/5, y=v=>B-(v/4)*(B-T);
+  let s=`<svg viewBox="0 0 ${W} ${H+40}" width="100%" style="max-width:640px;display:block;margin:8px auto" role="img" aria-label="Line graph of museum visitors 2014 to 2024"><g font-family="Segoe UI,Arial" font-size="13">`;
+  s+=`<text x="${W/2}" y="18" text-anchor="middle" font-weight="700" fill="#1f3a5f">Visitors to three city museums, 2014–2024 (millions)</text>`;
+  for(let v=0;v<=4;v+=0.5){s+=`<line x1="${L}" x2="${Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#e5e7eb"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" fill="#475569">${v.toFixed(1)}</text>`;}
+  YEARS.forEach((yr,i)=>s+=`<text x="${x(i)}" y="${B+20}" text-anchor="middle" fill="#475569">${yr}</text>`);
+  s+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="#475569"/><line x1="${L}" x2="${Rr}" y1="${B}" y2="${B}" stroke="#475569"/>`;
+  SERIES.forEach((se,k)=>{s+=`<polyline fill="none" stroke="${se.c}" stroke-width="3" stroke-dasharray="${se.dash}" points="${se.d.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
+    se.d.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${se.c}"/>`);
+    s+=`<line x1="${70+k*190}" x2="${100+k*190}" y1="${H+20}" y2="${H+20}" stroke="${se.c}" stroke-width="3" stroke-dasharray="${se.dash}"/><text x="${106+k*190}" y="${H+24}">${se.name}</text>`;});
+  return s+`</g></svg>`;
+}
+const DATA_TABLE=`<details><summary>Show the figures as a table</summary><table><tr><th>Millions</th>${YEARS.map(y=>`<th>${y}</th>`).join("")}</tr>${SERIES.map(s=>`<tr><td>${s.name}</td>${s.d.map(v=>`<td>${v.toFixed(1)}</td>`).join("")}</tr>`).join("")}</table></details>`;
+
+const WRITE1=[
+ {id:"W1",title:"Task 1 skills",type:"Overview and data language",
+  instr:"Before you write, practise the two things examiners value most in Task 1: a clear <b>overview</b> and accurate <b>language of change</b>.",
+  tip:"An overview summarises the <b>big picture</b> (main trends, highest/lowest, biggest changes) without detailed numbers. Put it near the start. There is no conclusion with your opinion in Task 1. Describe, don’t explain why.",
+  qs:[
+   {n:1,k:"radio",p:"Which is the best <b>overview</b> sentence?",o:[
+     "A&nbsp; In 2014, 2 million people visited the Science Museum and 3 million visited the Art Gallery.",
+     "B&nbsp; Overall, the Science Museum became the most visited of the three by the end of the period, while visitor numbers at the Art Gallery declined, and all three saw a sharp temporary fall in 2020.",
+     "C&nbsp; The graph shows that museums are becoming less popular because people prefer to use the internet."],a:1,
+    ex:"A is a detail, not an overview. C gives a reason that isn’t in the graph, so it is speculation."},
+   {n:2,k:"select",p:"Visitors to the Science Museum ________ from 2.0 million in 2014 to 2.8 million in 2018.",o:["plummeted","rose steadily","remained stable"],a:1,ex:"A gradual, continuous increase."},
+   {n:3,k:"select",p:"In 2020, attendance at all three museums ________.",o:["levelled off","rose slightly","fell sharply"],a:2,ex:"Every line drops steeply in 2020."},
+   {n:4,k:"select",p:"The History Museum’s figures ________ at around 1.5 million for most of the period.",o:["remained stable","fluctuated wildly","doubled"],a:0,ex:"Apart from 2020, the figure hardly changes."},
+   {n:5,k:"select",p:"By 2024, the Science Museum had ________ the Art Gallery as the most visited museum.",o:["fallen behind","overtaken","equalled"],a:1,ex:"Science Museum 3.5m vs Art Gallery 2.5m in 2024."}]},
+];
+const WRITE2=[
+ {id:"W2",title:"Task 2 skills",type:"Planning your essay",
+  instr:"Practise the planning decisions that lift your Task Response score.",
+  tip:"Spend 5 minutes planning. Identify the essay type, write a clear thesis (your position), and choose one main idea per body paragraph with an example.",
+  qs:[
+   {n:1,k:"radio",p:"What type of essay is this?",o:["A&nbsp; Opinion (agree / disagree)","B&nbsp; Discussion + opinion","C&nbsp; Problem and solution"],a:1,ex:"“Discuss both views and give your own opinion.” You must cover both views <i>and</i> state your own."},
+   {n:2,k:"radio",p:"Which is the strongest <b>thesis statement</b> for the introduction?",o:[
+     "A&nbsp; This essay will discuss universities.",
+     "B&nbsp; Universities are very important places where many students study every year.",
+     "C&nbsp; While preparing graduates for work is important, I believe universities should balance this with the pursuit of knowledge for its own sake."],a:2,ex:"C answers the question and gives a clear position. A and B say nothing about either view."},
+   {n:3,k:"radio",p:"Which example best supports the view that knowledge <b>for its own sake</b> is valuable?",o:[
+     "A&nbsp; Graduates who complete internships often find jobs faster.",
+     "B&nbsp; Abstract mathematical research later made modern computing possible.",
+     "C&nbsp; Tuition fees have risen in many countries."],a:1,ex:"B shows that ‘useless’ curiosity-driven knowledge can become very useful later. A supports the <i>other</i> view."},
+   {n:4,k:"select",p:"Choose the best linking phrase: “Many students expect a good job after graduating. ________, some of the most valuable courses have no direct link to a career.”",o:["Therefore","For example","Nevertheless","In addition"],a:2,ex:"The second sentence contrasts with the first → <b>Nevertheless</b>."}]},
+];
+
+const MODEL1=`<p>The line graph compares the number of visitors to three museums in a city (a science museum, an art gallery and a history museum) between 2014 and 2024.</p>
+<p>Overall, the Science Museum became the most popular attraction by the end of the period, whereas visitor numbers at the Art Gallery declined. All three museums experienced a sharp but temporary fall in 2020.</p>
+<p>In 2014, the Art Gallery was the most visited of the three, with 3 million visitors, compared with 2 million at the Science Museum and 1.5 million at the History Museum. Over the following four years, attendance at the Science Museum rose steadily to 2.8 million, while the Art Gallery’s figures remained at around 3 million.</p>
+<p>In 2020, numbers fell dramatically at all three venues, with the Art Gallery dropping to just 1 million. Visitor numbers recovered afterwards, but at different rates. The Science Museum recovered most strongly, overtaking the Art Gallery and climbing to a peak of 3.5 million in 2024, whereas the Art Gallery reached only 2.5 million. The History Museum returned to around 1.5 million, almost exactly its starting level.</p>
+<p class="muted">≈ 180 words · Notice: introduction (paraphrase) → overview → two detail paragraphs grouped by time period → no opinion.</p>`;
+const MODEL2=`<p>Universities have traditionally been places of learning for its own sake, but rising tuition fees and a competitive job market have led many people to argue that their main role should be to prepare students for work. While I accept that employability matters, I believe universities should balance this aim with the pursuit of knowledge.</p>
+<p>Those who see universities mainly as training grounds for employment make a reasonable case. Students often invest considerable money and time in their degrees, and it is understandable that they expect a return in the form of a good job. Courses that include work placements, practical projects and industry-relevant skills can help graduates move smoothly into the workforce, which also benefits the wider economy.</p>
+<p>On the other hand, there are strong reasons to value knowledge that has no immediate practical use. Many important advances began as curiosity-driven research; abstract mathematics, for example, later made modern computing possible. Moreover, subjects such as history and philosophy develop critical thinking and an understanding of society, qualities that are difficult to measure but valuable to employers and citizens alike. If universities focus narrowly on today’s job market, they risk producing graduates whose skills quickly become outdated.</p>
+<p>In my view, these two purposes are not mutually exclusive. The best universities offer rigorous academic study while also helping students to apply what they learn, for instance through internships or careers guidance. In this way, graduates gain both the specific skills employers want and the broader ability to adapt and think independently.</p>
+<p>In conclusion, although preparing students for employment is a legitimate goal, it should not replace the pursuit of knowledge. Universities serve individuals and society best when they combine the two.</p>
+<p class="muted">≈ 300 words · Notice: clear position in the introduction, one view per body paragraph, the writer’s own view developed, and a conclusion that repeats the position.</p>`;
+const CHECK1=["I paraphrased the task in my first sentence (I didn’t copy it)","I wrote a clear overview of the main trends","I compared the museums, not just described each one","I included accurate figures and years","I grouped information logically into paragraphs","I didn’t give opinions or reasons not shown in the graph","I wrote at least 150 words"];
+const CHECK2=["My introduction states my position clearly","I discussed BOTH views","Each body paragraph has one main idea, explained and supported with an example","I gave my own opinion and kept it consistent","I used a range of linking words accurately","I checked spelling, articles and subject–verb agreement","I wrote at least 250 words"];
+const CHECKS=["I answered every Part 1 question with a reason or example","I spoke for close to 2 minutes in Part 2","I covered all the cue card points","I used some less common vocabulary or expressions","I used a mix of tenses (past, present, future, conditional)","I paused naturally, not in the middle of ideas","I corrected small mistakes and kept going"];
+
+/* =================== SPEAKING DATA =================== */
+const P1Q=["Do you work or are you a student?","What do you enjoy most about your studies?","Where is your hometown, and what is it like?","Has your hometown changed much in recent years?","What do you usually do at the weekend?","Do you prefer spending time indoors or outdoors? Why?","What kind of food do you like to eat?","Do you often cook at home?","How often do you use your mobile phone?","Is there any app you couldn’t live without?","What kind of weather do you like best?","Do you prefer reading books or watching films?","Did you enjoy sports when you were a child?","Do you like travelling by public transport?","What do you do to relax?","Do you prefer to study in the morning or in the evening?","Is it important to have a hobby? Why?","How do you usually celebrate your birthday?","Do you like shopping? Why or why not?","What was your favourite subject at school?"];
+const CUES=[
+ {t:"Describe a skill you learned that you think is useful.",b:["what the skill is","when and how you learned it","how often you use it"],e:"and explain why you think this skill is useful.",
+  p3:["Which skills do you think young people need most today?","Is it better to learn skills from a teacher or by yourself online?","Do you think schools should teach more practical skills? Why?"]},
+ {t:"Describe a place in your country that you would recommend to visitors.",b:["where it is","what visitors can see or do there","the best time to visit"],e:"and explain why you would recommend it.",
+  p3:["How does tourism benefit a country?","Can tourism cause problems for local people?","How might tourism change in the next twenty years?"]},
+ {t:"Describe a person who has had an important influence on your education.",b:["who this person is","how you know them","what they did"],e:"and explain how they influenced you.",
+  p3:["What makes a good teacher?","Do parents or teachers have a greater influence on children’s education?","Will technology ever replace teachers?"]},
+ {t:"Describe a piece of technology you find difficult to live without.",b:["what it is","when you started using it","what you use it for"],e:"and explain why it is so important to you.",
+  p3:["Has technology made people’s lives easier or more stressful?","Should children have limits on screen time?","What are the risks of relying too much on technology?"]},
+ {t:"Describe a memorable journey you have taken.",b:["where you went","who you travelled with","what happened during the journey"],e:"and explain why it was memorable.",
+  p3:["Why do people enjoy travelling?","Is travelling abroad more valuable than travelling in your own country?","How has air travel affected the environment?"]},
+ {t:"Describe a book or film that made you think deeply.",b:["what it was","when you read or watched it","what it was about"],e:"and explain why it made you think.",
+  p3:["Do people read less now than in the past?","Should films based on true stories be completely accurate?","Can stories teach us more than textbooks?"]},
+];
+
+/* =================== RENDER SECTIONS =================== */
+
+// Additional original practice materials
+LISTEN.push(Object.assign({"id":"L5","title":"Supplement · Questions 21–24","type":"Booking corrections","instr":"Write ONE WORD AND/OR A NUMBER for each answer.","tip":"Listen for the final decision, not the first suggestion.","qs":[{"n":21,"k":"text","p":"New class day: ___","a":["Wednesday"],"lim":1,"num":false,"ex":"Monday was rejected; Wednesday was confirmed."},{"n":22,"k":"text","p":"Room number: ___","a":["204"],"lim":1,"num":true,"ex":"Room 201 was unavailable; 204 was booked."},{"n":23,"k":"text","p":"Required item: ___","a":["notebook"],"lim":1,"num":false,"ex":"A laptop is optional; a notebook is required."},{"n":24,"k":"text","p":"Fee in dinars: ___","a":["12"],"lim":1,"num":true,"ex":"The early booking price is 12 dinars."}]},{audio:[{"who":"Student","v":"A","text":"I thought the language workshop was on Monday. Is that right?"},{"who":"Receptionist","v":"B","text":"It was, but the teacher is away. The workshop will be on Wednesday instead. We normally use room two oh one, but it is being painted, so go to room two oh four. Bring a notebook. A laptop is optional. The usual fee is fifteen dinars, but if you register today you will pay twelve."}],transcript:T([{"who":"Student","v":"A","text":"I thought the language workshop was on Monday. Is that right?"},{"who":"Receptionist","v":"B","text":"It was, but the teacher is away. The workshop will be on Wednesday instead. We normally use room two oh one, but it is being painted, so go to room two oh four. Bring a notebook. A laptop is optional. The usual fee is fifteen dinars, but if you register today you will pay twelve."}])}));
+LISTEN.push(Object.assign({"id":"L6","title":"Supplement · Questions 25–28","type":"Short talk","instr":"Choose the correct answer.","tip":"Listen for contrasts, recommendations and reasons.","qs":[{"n":25,"k":"radio","p":"Why did the college open the garden?","o":["To provide a place to study outdoors","To sell vegetables","To train gardeners"],"a":0,"ex":"The garden provides a place to study outdoors."},{"n":26,"k":"radio","p":"When are workshops held?","o":["Every morning","On Friday afternoons","On Tuesday afternoons"],"a":2,"ex":"Workshops are on Tuesday afternoons."},{"n":27,"k":"radio","p":"What must visitors avoid?","o":["Taking photographs","Entering the planted beds","Sitting on benches"],"a":1,"ex":"Visitors must stay on the paths and not enter the beds."},{"n":28,"k":"radio","p":"How can students suggest improvements?","o":["Use the feedback box","Call the security office","Email the city council"],"a":0,"ex":"Suggestions go in the feedback box near the entrance."}]},{audio:[{"who":"Guide","v":"A","text":"Our college created this garden to offer a quiet outdoor study space. We do not grow produce for sale. Workshops are held on Tuesday afternoons, not on Friday. Please sit on the benches and take photographs if you like, but stay on the paths and never step into the planted beds. If you have ideas for making the garden better, put them in the feedback box near the entrance."}],transcript:T([{"who":"Guide","v":"A","text":"Our college created this garden to offer a quiet outdoor study space. We do not grow produce for sale. Workshops are held on Tuesday afternoons, not on Friday. Please sit on the benches and take photographs if you like, but stay on the paths and never step into the planted beds. If you have ideas for making the garden better, put them in the feedback box near the entrance."}])}));
+const READ_EXTRA=[{"id":"R5","title":"Passage 2 · Questions 11–14","type":"TRUE / FALSE / NOT GIVEN","instr":"Compare each statement with the passage.","tip":"Do not infer a result the study did not measure.","qs":[{"n":11,"k":"radio","p":"Interviews showed that interruptions mattered more than the number of books.","o":["TRUE","FALSE","NOT GIVEN"],"a":0,"ex":"A: interruptions and uncertainty were more significant."},{"n":12,"k":"radio","p":"The college extended library opening hours.","o":["TRUE","FALSE","NOT GIVEN"],"a":1,"ex":"A: it divided the building into zones rather than extending hours."},{"n":13,"k":"radio","p":"The quiet zone became busiest shortly before examinations.","o":["TRUE","FALSE","NOT GIVEN"],"a":0,"ex":"C states this directly."},{"n":14,"k":"radio","p":"The new arrangement increased students’ grades.","o":["TRUE","FALSE","NOT GIVEN"],"a":2,"ex":"C: grades were not collected, so the result is unknown."}]},{"id":"R6","title":"Passage 2 · Questions 15–18","type":"Matching information","instr":"Choose the paragraph (A–E) containing each idea.","tip":"Search for paraphrases rather than identical words.","qs":[{"n":15,"k":"radio","p":"A rule applying to both study areas.","o":["A","B","C","D","E"],"a":1,"ex":"B: phone calls were prohibited in both areas."},{"n":16,"k":"radio","p":"A recommendation against a universal building design.","o":["A","B","C","D","E"],"a":4,"ex":"E: layouts should be adjustable, not identical."},{"n":17,"k":"radio","p":"A change to make facilities more accessible.","o":["A","B","C","D","E"],"a":3,"ex":"D: adjustable desks and a guide."},{"n":18,"k":"radio","p":"The method used to measure use of the library.","o":["A","B","C","D","E"],"a":2,"ex":"C: seat occupancy was recorded three times daily."}]},{"id":"R7","title":"Passage 2 · Questions 19–22","type":"Sentence completion","instr":"Use NO MORE THAN TWO WORDS from the passage.","tip":"Read the sentence grammar and copy the precise phrase.","qs":[{"n":19,"k":"text","p":"The collaborative area was on the ___ floor.","a":["ground"],"lim":2,"num":false,"ex":"B: the ground floor became collaborative."},{"n":20,"k":"text","p":"Volunteers measured ___.","a":["seat occupancy"],"lim":2,"num":false,"ex":"C: volunteers recorded seat occupancy."},{"n":21,"k":"text","p":"Students were offered a simple ___ system.","a":["walk-in"],"lim":2,"num":false,"ex":"D: a walk-in system."},{"n":22,"k":"text","p":"The team recommended regular ___ with students.","a":["consultation"],"lim":2,"num":false,"ex":"E: regular consultation."}]}];
+WRITE1[0].qs.push(...[{"n":6,"k":"radio","p":"Attendance rose from 2.0 to 3.5 million. It increased ___ 1.5 million.","o":["by","to","at"],"a":0,"ex":"By = amount of change; to = final value."},{"n":7,"k":"radio","p":"Attendance rose ___ 3.5 million in 2024.","o":["by","to","from"],"a":1,"ex":"To introduces the final figure."},{"n":8,"k":"radio","p":"Which sentence is most accurate?","o":["The museum doubled from 2.0 to 3.5 million.","Science Museum attendance increased by 75%.","Attendance increased by 150%."],"a":1,"ex":"(3.5 − 2.0) ÷ 2.0 × 100 = 75%."},{"n":9,"k":"radio","p":"Which sentence reports data without speculation?","o":["The museum closed because of a pandemic.","Attendance fell to 1.2 million in 2020.","The manager probably changed ticket prices."],"a":1,"ex":"The chart gives attendance, not the reasons."},{"n":10,"k":"radio","p":"Complete: The number of visitors ___ from 2014 to 2018.","o":["rose","raised","rised"],"a":0,"ex":"Rise is intransitive; past form rose."},{"n":11,"k":"radio","p":"Which is the best comparison?","o":["Science had 3.5 million, one million more than Art in 2024.","Science was many more better.","All museums had equal numbers."],"a":0,"ex":"3.5 − 2.5 = 1.0 million."}]);
+WRITE2[0].qs.push(...[{"n":5,"k":"radio","p":"Which is a developed argument?","o":["Academic research is important.","Academic research can lead to discoveries beyond immediate job skills, for example through basic science that later supports new technologies.","Research is research."],"a":1,"ex":"The claim is supported by a reason and example."},{"n":6,"k":"radio","p":"Which sentence is appropriately qualified?","o":["Every graduate will get a good job.","Practical experience may help some graduates transition into work.","University always guarantees success."],"a":1,"ex":"May and some avoid an unsupported absolute claim."},{"n":7,"k":"radio","p":"Choose the best topic sentence for a paragraph about employability.","o":["Work placements can help students apply theoretical knowledge in real settings.","Moreover, this is important.","To conclude, I think universities are good."],"a":0,"ex":"A topic sentence introduces a clear main idea."},{"n":8,"k":"radio","p":"Choose the correct form.","o":["The benefits outweigh the drawbacks.","The benefits outweighs the drawbacks.","The benefits are outweigh the drawbacks."],"a":0,"ex":"Plural subject takes outweigh."},{"n":9,"k":"radio","p":"Which conclusion is best for a balanced position?","o":["Both aims can complement each other when academic study includes practical opportunities.","In conclusion, I will discuss both views.","Employers should pay all university tuition."],"a":0,"ex":"It restates the position without a new unsupported claim."},{"n":10,"k":"radio","p":"A question asks “Why is this happening? Is it positive or negative?” What must you cover?","o":["Only reasons","Only effects","Reasons and a supported evaluation"],"a":2,"ex":"Two direct questions each need an answer."}]);
+P1Q.push("How do you organise your study time?","Do you prefer studying alone or with others?","What public facilities do you use in your neighbourhood?","What kind of music helps you relax?","How do you usually find new information?","Do you enjoy visiting libraries?","What skill would you like to improve?","What is a useful invention in your daily life?");
+CUES.push({t:"Describe a useful public facility you have visited.",b:["where it is","what services it offers","when you visited it"],e:"and explain why the facility matters to the community.",p3:["How should cities decide which facilities to fund?","Do digital services reduce the need for public buildings?","What makes a facility accessible to everyone?"]},{t:"Describe a time when you solved a difficult problem.",b:["what the problem was","what you tried first","what helped you solve it"],e:"and explain what you learned.",p3:["How can schools teach problem-solving?","Why do teams sometimes solve problems more effectively?","What role does patience play in decision-making?"]});
+function renderAll(){
+  document.getElementById("listenSets").innerHTML=LISTEN.map(renderSet).join("");
+  document.getElementById("readSets").innerHTML=READ.map(renderSet).join("");
+  document.getElementById("readExtra").innerHTML=READ_EXTRA.map(renderSet).join("")+`<div class="btns"><button class="btn" data-p="writing">Next: Writing →</button></div>`;
+  document.getElementById("t1Sets").innerHTML=WRITE1.map(renderSet).join("");
+  document.getElementById("t2Sets").innerHTML=WRITE2.map(renderSet).join("");
+  [...LISTEN,...READ,...READ_EXTRA,...WRITE1,...WRITE2].forEach(s=>{if(state.checked[s.id])checkSet(s.id,true);});
+}
+document.getElementById("chartBox").innerHTML=chartSVG()+DATA_TABLE;
+
+/* =================== WRITING PADS =================== */
+const PADS={1:{min:150,secs:1200,left:1200,t:null},2:{min:250,secs:2400,left:2400,t:null}};
+function wc(txt){const m=txt.trim().match(/[A-Za-z0-9’'\-]+/g);return m?m.length:0;}
+function updWC(n){const el=document.getElementById("wc"+n),c=wc(document.getElementById("pad"+n).value);el.textContent=c;el.className="wc "+(c>=PADS[n].min?"okc":"low");}
+[1,2].forEach(n=>{
+  const pad=document.getElementById("pad"+n); pad.value=(state.write[n]||""); updWC(n);
+  pad.addEventListener("input",()=>{state.write[n]=pad.value;save();updWC(n);});
+  const list=n===1?CHECK1:CHECK2, box=document.getElementById("chk"+n);
+  box.innerHTML=`<b>Self-check</b>`+list.map((c,i)=>`<label><input type="checkbox" data-chk="w${n}_${i}" ${state.chk["w"+n+"_"+i]?"checked":""}> ${c}</label>`).join("");
+  document.getElementById("model"+n).innerHTML=n===1?MODEL1:MODEL2;
+});
+document.getElementById("chkS").innerHTML=CHECKS.map((c,i)=>`<label><input type="checkbox" data-chk="s_${i}" ${state.chk["s_"+i]?"checked":""}> ${c}</label>`).join("");
+document.addEventListener("change",e=>{if(e.target.dataset.chk){state.chk[e.target.dataset.chk]=e.target.checked;save();}});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t) return; const d=t.dataset;
+  if(d.timer){const n=+d.timer,P=PADS[n];
+    if(P.t){clearInterval(P.t);P.t=null;t.textContent="Resume timer";}
+    else{if(P.left<=0)return;P.t=setInterval(()=>{P.left--;const c=document.getElementById("clk"+n);c.textContent=fmt(P.left);c.style.color=P.left<=300?"#b42318":"";
+      if(P.left<=0){clearInterval(P.t);P.t=null;c.textContent="Time!";t.textContent="Reset timer to restart";}},1000);t.textContent="Pause timer";}}
+  if(d.treset){const n=+d.treset,P=PADS[n];clearInterval(P.t);P.t=null;P.left=P.secs;document.getElementById("clk"+n).textContent=fmt(P.secs);
+    document.querySelector(`[data-timer="${n}"]`).textContent="Start timer";}
+  if(d.model){const m=document.getElementById("model"+d.model);
+    if(!m.classList.contains("show")&&wc(document.getElementById("pad"+d.model).value)<40&&!confirm("Try writing your own answer first; you’ll learn more by comparing. Show the model anyway?"))return;
+    m.classList.toggle("show");}
+});
+
+/* =================== SPEAKING =================== */
+let p1i=-1,p1t=null;
+const p1q=document.getElementById("p1q");
+document.getElementById("p1new").onclick=()=>{let i;do{i=Math.floor(Math.random()*P1Q.length);}while(i===p1i&&P1Q.length>1);p1i=i;
+  p1q.textContent=P1Q[i];speak([{text:P1Q[i],v:"A"}]);state.speak.p1++;save();};
+document.getElementById("p1say").onclick=()=>{if(p1i>=0)speak([{text:P1Q[p1i],v:"A"}]);};
+document.getElementById("p1timer").onclick=()=>{clearInterval(p1t);let s=30;const c=document.getElementById("p1clk");c.textContent=fmt(s);
+  p1t=setInterval(()=>{s--;c.textContent=fmt(s);if(s<=0){clearInterval(p1t);c.textContent="Done!";}},1000);};
+
+let cue=0,cueT=null;
+function showCue(){const c=CUES[cue];
+  document.getElementById("cueCard").innerHTML=`<h3>${c.t}</h3><p>You should say:</p><ul>${c.b.map(x=>`<li>${x}</li>`).join("")}</ul><p>${c.e}</p>`;
+  document.getElementById("p3list").innerHTML=c.p3.map(q=>`<li>${q} <button class="btn alt" style="padding:2px 8px;font-size:.8rem" data-sayq="${esc(q)}">🔊</button></li>`).join("");
+  document.getElementById("cueNotes").value="";}
+document.getElementById("cueNew").onclick=()=>{cue=(cue+1+Math.floor(Math.random()*(CUES.length-1)))%CUES.length;showCue();stopCue();};
+function stopCue(){clearInterval(cueT);cueT=null;document.getElementById("cuePhase").textContent="";document.getElementById("cueClk").textContent="";}
+document.getElementById("cueStop").onclick=stopCue;
+document.getElementById("cueGo").onclick=()=>{stopCue();let s=60,phase=1;const ph=document.getElementById("cuePhase"),ck=document.getElementById("cueClk");
+  speak([{text:"Here is your topic. You have one minute to prepare. You can make notes.",v:"A"}]);
+  ph.textContent="Preparing…";ck.textContent=fmt(s);
+  cueT=setInterval(()=>{s--;ck.textContent=fmt(s);
+    if(s<=0&&phase===1){phase=2;s=120;ph.textContent="Speak now!";speak([{text:"All right. Remember, you have one to two minutes for this. Please start speaking now.",v:"A"}]);}
+    else if(s<=0&&phase===2){clearInterval(cueT);ph.textContent="Time’s up. Well done!";speak([{text:"Thank you.",v:"A"}]);state.speak.p2++;save();}},1000);};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sayq]");if(b)speak([{text:b.dataset.sayq,v:"A"}]);});
+
+// optional recording
+let rec=null,chunks=[],recordingUrl=null,recordingStream=null;
+const recInfo=document.getElementById("recInfo"),recStart=document.getElementById("recStart"),recStop=document.getElementById("recStop");
+if(!(navigator.mediaDevices&&window.MediaRecorder)){recInfo.textContent="Recording isn’t supported in this browser. Try Chrome or Edge, or use your phone’s voice recorder.";recStart.disabled=true;}
+else recInfo.textContent="Your browser will ask for microphone permission. Recordings stay on your device and are not uploaded.";
+recStart.onclick=async()=>{
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});recordingStream=st;chunks=[];rec=new MediaRecorder(st);
+    rec.ondataavailable=e=>chunks.push(e.data);
+    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(recordingUrl)URL.revokeObjectURL(recordingUrl);const url=recordingUrl=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));
+      document.getElementById("recOut").innerHTML=`<p>Listen back: are you fluent? Did you cover every point?</p><audio controls src="${url}"></audio>`;};
+    rec.start();recStart.disabled=true;recStop.disabled=false;recInfo.textContent="● Recording…";}
+  catch(err){if(recordingStream)recordingStream.getTracks().forEach(t=>t.stop());recInfo.textContent="Microphone not available (permission blocked, or not allowed inside this page). Try downloading the file and opening it directly in Chrome or Edge.";}
+};
+window.addEventListener("pagehide",()=>{if(recordingStream)recordingStream.getTracks().forEach(t=>t.stop());if(recordingUrl)URL.revokeObjectURL(recordingUrl);stopSpeech();});
+recStop.onclick=()=>{if(rec&&rec.state!=="inactive")rec.stop();recStart.disabled=false;recStop.disabled=true;recInfo.textContent="Recording finished.";};
+
+/* =================== PROGRESS =================== */
+function renderProgress(){
+  const L=setScore(LISTEN.map(s=>s.id)), Rd=setScore([...READ,...READ_EXTRA].map(s=>s.id)), W=setScore([...WRITE1,...WRITE2].map(s=>s.id));
+  const row=(name,o)=>`<tr><td>${name}</td><td>${o.done?`${o.s} / ${o.done}`:"<span class='muted'>not checked yet</span>"}</td><td style="width:40%"><div class="bar"><span style="width:${o.done?100*o.done/o.n:0}%"></span></div><small>${o.done} / ${o.n}</small></td></tr>`;
+  const w1=wc(state.write[1]||""), w2=wc(state.write[2]||"");
+  const ck=(p,n)=>Object.keys(state.chk).filter(k=>k.startsWith(p)&&state.chk[k]).length+" / "+n;
+  let g="";for(const id in GAMES){const b=state.best[id];g+=`<tr><td>${GAMES[id].icon} ${GAMES[id].name}</td><td>${b?`${b.score} pts · ${"★".repeat(b.stars)}${"☆".repeat(3-b.stars)}`:"<span class='muted'>not played</span>"}</td></tr>`;}
+  document.getElementById("progBox").innerHTML=`
+   <h3>Practice questions</h3><table><tr><th>Section</th><th>Score</th><th>Questions checked / total</th></tr>${row("🎧 Listening (28)",L)}${row("📖 Reading (22)",Rd)}${row("✍️ Writing skills (21)",W)}</table>
+   <h3>Writing</h3><table><tr><th>Task</th><th>Your draft</th><th>Self-check</th></tr>
+     <tr><td>Task 1</td><td>${w1} words ${w1>=150?"✔":"(aim for 150+)"}</td><td>${ck("w1_",CHECK1.length)}</td></tr>
+     <tr><td>Task 2</td><td>${w2} words ${w2>=250?"✔":"(aim for 250+)"}</td><td>${ck("w2_",CHECK2.length)}</td></tr></table>
+   <h3>Speaking</h3><p>Part 1 questions practised: <b>${state.speak.p1}</b> · Part 2 talks completed: <b>${state.speak.p2}</b> · Self-check: <b>${ck("s_",CHECKS.length)}</b></p>
+   <h3>Games: best scores</h3><table><tr><th>Game</th><th>Best</th></tr>${g}</table>`;
+}
+document.getElementById("resetAll").onclick=()=>{if(!confirm("Clear ALL your answers, writing drafts and game scores?"))return;
+  state={ans:{},checked:{},best:{},write:{},chk:{},speak:{p1:0,p2:0}};save();location.reload();};
+
+/* =================== GAMES =================== */
+function spark(d){const W=260,H=90,mx=Math.max(...d),mn=Math.min(...d),x=i=>10+i*(W-20)/(d.length-1),y=v=>H-10-(v-mn)/((mx-mn)||1)*(H-20);
+  return `<svg viewBox="0 0 ${W} ${H}" width="260" height="90" style="background:#f8fafc;border:1px solid #d6dde6;border-radius:8px"><polyline fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" points="${d.map((v,i)=>x(i)+","+y(v)).join(" ")}"/></svg>`;}
+const TRENDS=[
+ ["rose steadily",[10,20,30,40,50,60,70]],["rose sharply",[10,11,12,13,60,64,66]],
+ ["fell sharply",[70,69,68,20,17,15,14]],["declined gradually",[70,64,58,52,46,40,34]],
+ ["fluctuated",[40,60,35,65,30,58,42]],["remained stable",[50,51,50,49,50,51,50]],
+ ["peaked and then declined",[20,35,50,70,52,38,25]],["dipped and then recovered",[60,45,30,20,32,48,62]],
+ ["rose and then levelled off",[10,30,50,62,63,63,62]],["fell and then levelled off",[70,50,32,22,21,21,22]],
+];
+const ESSAYS=[
+ ["A college is considering replacing elective art and history courses with compulsory vocational courses. Some learners support this plan while others oppose it. Discuss both perspectives and give your own opinion.","Discussion + opinion"],
+ ["Many people believe that social media has had a negative effect on young people. To what extent do you agree or disagree?","Opinion (agree / disagree)"],
+ ["In many cities, traffic congestion is becoming a serious problem. What are the causes of this problem, and what measures could be taken to solve it?","Problem / cause + solution"],
+ ["More and more people are choosing to work from home. Do the advantages of this development outweigh the disadvantages?","Advantages / disadvantages"],
+ ["Nowadays many people choose to live alone. Why is this happening? Is this a positive or negative development?","Two-part (direct) question"],
+ ["Governments should spend money on public transport rather than on building new roads. To what extent do you agree or disagree?","Opinion (agree / disagree)"],
+ ["Some believe that children should start school at a very young age, while others think they should begin at seven or older. Discuss both views and give your opinion.","Discussion + opinion"],
+ ["Obesity rates are rising in many countries. What problems does this cause, and what can be done to reduce it?","Problem / cause + solution"],
+ ["Many students now study online rather than attending classes in person. What are the advantages and disadvantages of this?","Advantages / disadvantages"],
+ ["Many old buildings are being replaced by modern ones. Why does this happen? Should old buildings be protected?","Two-part (direct) question"],
+ ["Some people think that the best way to reduce crime is to give longer prison sentences. Others believe there are better ways. Discuss both views and give your opinion.","Discussion + opinion"],
+ ["Tourism brings many benefits to a country but also creates problems. Do the benefits outweigh the problems?","Advantages / disadvantages"],
+];
+const ETYPES=["Opinion (agree / disagree)","Discussion + opinion","Advantages / disadvantages","Problem / cause + solution","Two-part (direct) question"];
+// [segments A–D, wrong index, correction]
+const ERRORS=[
+ [["The number of students","have increased","significantly","since 2010."],1,"has increased: ‘the number’ is singular"],
+ [["Despite of","the heavy rain,","the match","continued."],0,"Despite (no ‘of’) / In spite of"],
+ [["Each of the participants","were given","a questionnaire","to complete."],1,"was given: ‘each’ is singular"],
+ [["The survey shows that","less people","are using","public transport."],1,"fewer people: ‘people’ is countable"],
+ [["If the government","would invest","more in education,","standards would rise."],1,"invested: no ‘would’ in the if-clause"],
+ [["She has lived","in Manama","since five years","and loves it."],2,"for five years: use ‘for’ with a period of time"],
+ [["Many people","are agree","that regular exercise","is important."],1,"agree: ‘agree’ is a verb, not an adjective"],
+ [["The informations","in the report","was","very useful."],0,"information: uncountable, no plural; use ‘The information was’"],
+ [["Technology has","a big affect","on how","we communicate."],1,"effect: the noun is ‘effect’"],
+ [["Children should","be encouraged","to reading","every day."],2,"to read: ‘encourage someone to + base verb’"],
+ [["The graph illustrates","the amount of","people who","travelled abroad."],1,"the number of: ‘people’ is countable"],
+ [["In my opinion,","university education","should be free","for every students."],3,"for every student / for all students"],
+ [["The city","which I was born","is famous","for its markets."],1,"in which I was born / where I was born"],
+ [["The price of oil","raised","dramatically","in 2008."],1,"rose: ‘rise’ has no object; ‘raise’ needs one"],
+ [["It is","more cheaper","to travel","by bus."],1,"cheaper: no ‘more’ with -er comparatives"],
+ [["Although","it was expensive,","but they","bought the house."],2,"they: don’t use ‘although’ and ‘but’ together"],
+];
+const REGISTER=[
+ ["a lot of people","a significant number of people","loads of people","tons of people","a bunch of people"],
+ ["get better","improve","get gooder","perk up","buck up"],
+ ["find out","discover","suss out","dig up","figure it"],
+ ["kids","children","kiddies","little ones","nippers"],
+ ["think about","consider","mull over","chew over","turn over"],
+ ["cut down on","reduce","chop","trim off","cut back on"],
+ ["go up","increase","shoot up","climb up","jump about"],
+ ["really important","crucial","super important","dead important","mega important"],
+ ["look into","investigate","poke around","check out","nose into"],
+ ["deal with","address","sort out","fix up","get on with"],
+ ["a bit","slightly","kind of","sort of","a tad"],
+ ["set up","establish","put up","rig up","knock up"],
+ ["put off","postpone","push back","shove off","hold off"],
+ ["stuff","materials","things","bits","gear"],
+ ["don’t","do not","dont","do’nt","doesnt"],
+ ["get","obtain","grab","snag","pick up"],
+];
+// word, syllables, stressed index
+const STRESS=[
+ ["photograph",["pho","to","graph"],0],["photography",["pho","tog","ra","phy"],1],["photographic",["pho","to","graph","ic"],2],
+ ["economy",["e","con","o","my"],1],["economic",["e","co","nom","ic"],2],["develop",["de","vel","op"],1],
+ ["environment",["en","vi","ron","ment"],1],["comfortable",["com","for","ta","ble"],0],["hotel",["ho","tel"],1],
+ ["analysis",["a","nal","y","sis"],1],["technology",["tech","nol","o","gy"],1],["category",["cat","e","go","ry"],0],
+ ["committee",["com","mit","tee"],1],["determine",["de","ter","mine"],1],["vegetable",["veg","e","ta","ble"],0],
+ ["university",["u","ni","ver","si","ty"],2],["politics",["pol","i","tics"],0],["political",["po","lit","i","cal"],1],
+ ["a world record (noun)",["rec","ord"],0],["to record a song (verb)",["re","cord"],1],["mathematics",["math","e","mat","ics"],2],
+ ["interesting",["in","ter","est","ing"],0],["important",["im","por","tant"],1],["education",["ed","u","ca","tion"],2],
+];
+const VOCAB=[
+ ["sedentary","involving a lot of sitting and little physical activity"],["curriculum","the subjects that are studied in a school or course"],
+ ["renewable","able to be naturally replaced, like wind or solar energy"],["infrastructure","basic systems such as roads, power supplies and water pipes"],
+ ["biodiversity","the variety of plant and animal life in an area"],["urbanisation","the growth of towns and cities as people move there"],
+ ["obesity","the condition of being very overweight"],["remote working","working from home or away from the office"],
+ ["tuition fees","money paid to a college or university for teaching"],["carbon footprint","the amount of carbon dioxide a person’s activities produce"],
+ ["life expectancy","the average number of years a person is expected to live"],["unemployment","the state of not having a paid job"],
+ ["globalisation","the process of the world’s economies becoming closely connected"],["deforestation","the cutting down of large areas of forest"],
+ ["vocational","related to the skills needed for a particular job"],["congestion","overcrowding, especially of traffic on roads"],
+ ["surveillance","the careful watching of people, often by the authorities"],["preventive","intended to stop something bad, such as illness, from happening"],
+ ["affordable","cheap enough for ordinary people to buy"],["sustainable","able to continue without damaging the environment"],
+];
+const PARA=[
+ ["Unemployment fell for the third consecutive year.","Joblessness declined three years in a row.","Unemployment fell by a third.","Unemployment rose for three years.","Joblessness declined after three years."],
+ ["The museum is closed to the public on Mondays.","Visitors cannot enter the museum on Mondays.","The museum only opens on Mondays.","The museum closes early on Mondays.","The museum is busiest on Mondays."],
+ ["Hardly any of the volunteers completed the survey.","Very few volunteers finished the survey.","Most volunteers finished the survey.","The volunteers found the survey hard.","None of the volunteers started the survey."],
+ ["The scheme was abandoned owing to a lack of funding.","The plan was dropped because there was not enough money.","The plan failed despite having enough money.","The scheme was funded after it was abandoned.","A lack of interest ended the scheme."],
+ ["Only after the 1990s did the technology become affordable.","The technology was too expensive before the 1990s.","The technology was cheap until the 1990s.","The technology was invented in the 1990s.","The technology has never been affordable."],
+ ["The new policy is not without its critics.","Some people criticise the new policy.","Nobody criticises the new policy.","The policy has no clear purpose.","Critics wrote the new policy."],
+ ["Attendance was considerably higher than anticipated.","Far more people came than expected.","Slightly fewer people came than expected.","Attendance was exactly as expected.","More people were expected than came."],
+ ["The findings cast doubt on earlier assumptions.","The results make previous beliefs seem questionable.","The results confirm earlier beliefs.","Earlier researchers doubted the findings.","Earlier assumptions produced the findings."],
+ ["Rarely do commuters use the old bridge.","The old bridge is seldom used by commuters.","Commuters often use the old bridge.","The old bridge is rarely repaired.","Commuters rarely notice the old bridge."],
+ ["The decline was largely attributable to rising costs.","Increasing costs were the main cause of the fall.","The fall caused costs to rise.","Costs fell, which led to growth.","Rising costs had little effect on the decline."],
+ ["Residents were divided over the proposal.","Some residents supported the plan and others opposed it.","All residents rejected the plan.","The residents divided the land between them.","Residents had no opinion about the plan."],
+ ["The project is expected to be completed by the end of the year.","The project should be finished before the year ends.","The project began at the end of the year.","The project will take more than a year.","The project was completed last year."],
+];
+// [spoken sentence, accepted answers, instruction]
+const DICT=[
+ ["The meeting is on Wednesday.",["wednesday"],"Type the day."],
+ ["My surname is Kennedy. That's K. E. N. N. E. D. Y.",["kennedy"],"Type the surname."],
+ ["The postcode is B. S. 4, 7. R. N.",["bs4 7rn","bs47rn"],"Type the postcode."],
+ ["The total cost is thirty-five pounds fifty.",["35.50","£35.50","35.5"],"Type the price in numbers."],
+ ["Turn left at the library.",["library"],"Type the building."],
+ ["The course starts in February.",["february"],"Type the month."],
+ ["Please bring your passport.",["passport"],"Type the document."],
+ ["The flight number is B. A. 2 4 9.",["ba249","ba 249"],"Type the flight number."],
+ ["The temperature reached thirteen degrees.",["13","thirteen"],"Type the number. Thirteen or thirty?"],
+ ["The rent is fourteen hundred pounds a month.",["1400","1,400","£1400","£1,400"],"Type the number."],
+ ["The workshop is about the environment.",["environment"],"Type the topic."],
+ ["Please complete the questionnaire.",["questionnaire"],"Type the document."],
+ ["The lecture is about agriculture.",["agriculture"],"Type the subject."],
+ ["The museum opens at half past nine.",["9.30","9:30","half past nine","9.30am","9:30am","9.30 am","9:30 am"],"Type the time."],
+ ["Her name is Siobhan. S. I. O. B. H. A. N.",["siobhan"],"Type the first name."],
+ ["There are fifteen students in the group.",["15","fifteen"],"Type the number. Fifteen or fifty?"],
+ ["We need to buy some equipment.",["equipment"],"Type the noun."],
+ ["The appointment is on the twelfth of August.",["12 august","12th august","august 12","august 12th","12 aug"],"Type the date."],
+];
+
+function pickWrong(list,right,n){return shuffle(list.filter(x=>x!==right)).slice(0,n);}
+const GAMES={
+ dict:{name:"Dictation Dash",icon:"🎧",tag:"Listening",col:"var(--L)",type:"type",time:0,
+  desc:"Hear a sentence, then type the key word or number. Train your ear for spellings, numbers and dates, the classic Part 1 traps.",
+  make:()=>shuffle(DICT).slice(0,10).map(d=>({say:d[0],accept:d[1],ans:d[1][0],prompt:`<b>${d[2]}</b><br><small class="muted">Press 🔊 to hear the sentence (you can replay it).</small>`,ex:`You heard: “${d[0]}”`}))},
+ trend:{name:"Trend Talk",icon:"📈",tag:"Writing Task 1",col:"var(--W)",time:15,
+  desc:"Look at the line and choose the phrase that describes it. These are the building blocks of a Task 1 report.",
+  make:()=>shuffle(TRENDS).map(t=>({prompt:`Which phrase best describes this trend?<br>${spark(t[1])}`,ans:t[0],opts:shuffle([t[0],...pickWrong(TRENDS.map(x=>x[0]),t[0],3)])}))},
+ essay:{name:"Essay Type Detective",icon:"🔎",tag:"Writing Task 2",col:"var(--W)",time:25,
+  desc:"Read a Task 2 question and identify the essay type. If you misread the task, your Task Response score suffers.",
+  make:()=>shuffle(ESSAYS).slice(0,10).map(e=>({prompt:`<div class="box">${e[0]}</div>What type of essay is this?`,ans:e[1],opts:ETYPES.slice()}))},
+ err:{name:"Error Hunter",icon:"🐞",tag:"Grammar",col:"var(--navy)",time:20,
+  desc:"Each sentence has ONE grammar mistake. Find the underlined part that is wrong. Good practice for Writing accuracy.",
+  make:()=>shuffle(ERRORS).slice(0,10).map(e=>({prompt:`Which part contains the error?<br><span class="gword" style="font-size:1.2rem;font-weight:600">${e[0].map((s,i)=>`<span class="seg">${s}<sup>${"ABCD"[i]}</sup></span>`).join(" ")}</span>`,
+   ans:"ABCD"[e[1]]+": "+e[0][e[1]],opts:e[0].map((s,i)=>"ABCD"[i]+": "+s),ex:"Correction: "+e[2]}))},
+ reg:{name:"Register Ranger",icon:"🎩",tag:"Writing",col:"var(--W)",time:15,
+  desc:"Academic writing needs a formal style. Choose the formal alternative to each informal word or phrase.",
+  make:()=>shuffle(REGISTER).slice(0,10).map(r=>({prompt:`Which is the most formal alternative to <span class="gword">“${r[0]}”</span>?`,ans:r[1],opts:shuffle(r.slice(1))}))},
+ stress:{name:"Stress Test",icon:"🎯",tag:"Speaking",col:"var(--S)",time:20,
+  desc:"Word stress makes your speech clear. Choose which syllable is stressed (in CAPITALS). Press 🔊 to listen.",
+  make:()=>shuffle(STRESS).slice(0,10).map(s=>{const opts=s[1].slice(0,4).map((_,k)=>s[1].map((y,j)=>j===k?y.toUpperCase():y).join("-"));
+   if(s[2]>=4) opts[3]=s[1].map((y,j)=>j===s[2]?y.toUpperCase():y).join("-");
+   const ans=s[1].map((y,j)=>j===s[2]?y.toUpperCase():y).join("-");
+   const word=s[0].replace(/^(a world |to )/,"").replace(/ \(.*\)| a song/g,"");
+   return {prompt:`Where is the stress in <span class="gword">${s[0]}</span>?`,say:s[0].includes("(")?s[0].replace(/ \(.*\)/,""):s[0],ans,opts:shuffle(opts)};})},
+ vocab:{name:"Topic Vocabulary",icon:"🧠",tag:"All skills",col:"var(--L)",time:15,
+  desc:"Key words for common IELTS topics: education, environment, health, technology, cities and work. Match the word to its meaning.",
+  make:()=>shuffle(VOCAB).slice(0,10).map(v=>({prompt:`What does <span class="gword">${v[0]}</span> mean?`,ans:v[1],opts:shuffle([v[1],...pickWrong(VOCAB.map(x=>x[1]),v[1],3)])}))},
+ para:{name:"Paraphrase Pairs",icon:"🔁",tag:"Reading & Listening",col:"var(--R)",time:25,
+  desc:"IELTS answers are almost always paraphrased. Choose the sentence that means the SAME as the original.",
+  make:()=>shuffle(PARA).slice(0,10).map(p=>({prompt:`Which sentence has the same meaning?<div class="box"><b>${p[0]}</b></div>`,ans:p[1],opts:shuffle(p.slice(1))}))},
+};
+const SPELL=[["accommodation","accomodation","accommadation","acommodation"],["environment","enviroment","environmant","envirenment"],["government","goverment","governmant","governement"],["development","developement","devlopment","developmant"],["percentage","persentage","percentige","precentage"],["approximately","aproximately","approximitely","approximatly"],["significant","signifcant","signifficant","significiant"],["decrease","decrese","deacreas","decreace"],["comparison","comparision","comparisson","comperison"],["separate","seperate","sepparate","separite"],["receive","recieve","receve","recive"],["necessary","neccessary","necesary","neccesary"],["occurrence","occurence","ocurrence","occurrance"],["quantity","quantitiy","quanity","quantety"],["average","avarage","avearge","averige"],["temperature","temprature","tempereture","temparature"],["process","proccess","prosess","proces"],["diagram","daigram","diagrm","diagrame"],["infrastructure","infrastucture","infrastructur","infrustructure"],["equipment","equiptment","equipement","equipmant"],["population","popullation","populasion","populaton"],["respectively","respectivly","respectivelly","respectivley"],["maintenance","maintainance","maintenence","maintanance"],["manufacture","manufacter","manufactor","manufature"]];
+GAMES.spell={name:"Spelling Workshop",icon:"✎",tag:"All skills",col:"var(--W)",time:0,desc:"Choose the correctly spelled word; practise common academic and data-description vocabulary.",make:()=>shuffle(SPELL).slice(0,10).map(x=>({prompt:"Which spelling is correct?",ans:x[0],opts:shuffle(x),ex:"Correct spelling: "+x[0]}))};
+GAMES.mix={name:"Mixed Challenge",icon:"🏆",tag:"All skills",col:"#b45309",time:20,desc:"Twelve questions from every game. Test your all-round IELTS skills!",
+  make:()=>{let q=[];for(const k in GAMES){if(k==="mix"||(k==="dict"&&!(TTS.ok&&TTS.A)))continue;q=q.concat(GAMES[k].make().slice(0,2).map(x=>Object.assign(x,{g:k})));}return shuffle(q).slice(0,12);}};
+
+let G=null,gT=null;
+function gameHub(){
+  clearInterval(gT);G=null;stopSpeech();
+  let h=`<div class="card"><h2>🎮 Games</h2><p>Each round has 10 questions (12 in the Mixed Challenge). Answer fast for bonus points and build a 🔥 streak to multiply your score. Keyboard: <b>1–5</b> to answer, <b>Enter</b> for the next question.</p></div><div class="ghub">`;
+  for(const id in GAMES){const g=GAMES[id],b=state.best[id];
+    h+=`<div class="gcard" data-game="${id}"><span class="gtag" style="background:${g.col}">${g.tag}</span><div class="gicon">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p>
+    <div class="gmeta">${b?`Best: <b>${b.score}</b> pts · ${"★".repeat(b.stars)}${"☆".repeat(3-b.stars)}`:"Not played yet"}</div><button class="btn">Play</button></div>`;}
+  document.getElementById("gameArea").innerHTML=h+"</div>";
+}
+function startGame(id){
+  if(id==="dict"&&!(TTS.ok&&TTS.A)){alert("Dictation needs a voice on your device, and none was found. Try another game, or open this file in Chrome, Edge or Safari.");return;}
+  G={id,qs:GAMES[id].make().map(q=>Object.assign({g:id},q)),i:0,score:0,streak:0,bestStreak:0,right:0,miss:[]};showQ();
+}
+function showQ(){
+  const q=G.qs[G.i],g=GAMES[q.g],typeMode=g.type==="type";
+  const T=g.time||0; G.T=T*10;G.left=G.T;G.locked=false;
+  const mult=Math.min(3,1+Math.floor(G.streak/3));
+  document.getElementById("gameArea").innerHTML=`<div class="card gplay">
+   <div class="gtop"><span>${GAMES[G.id].icon} <b>${GAMES[G.id].name}</b>${G.id==="mix"?` · <small class="muted">${g.name}</small>`:""}</span><span>Question <b>${G.i+1}</b> / ${G.qs.length}</span><span>Score <b>${G.score}</b></span><span class="streak">${G.streak>=2?"🔥 "+G.streak:""}${mult>1?" ×"+mult:""}</span></div>
+   ${T?`<div class="tbar"><span id="tb" style="width:100%"></span></div>`:""}
+   <div class="gprompt">${q.prompt}${q.say?` <button class="btn alt" id="gsay" style="padding:4px 10px">🔊</button>`:""}</div>
+   ${typeMode?`<div><input type="text" id="gin" autocomplete="off" spellcheck="false" style="width:280px;font-size:1.1rem"> <button class="btn" id="gsub">Check</button></div>`
+     :`<div class="gopts">${q.opts.map((o,k)=>`<button class="gopt" data-opt="${k}"><span class="key">${k+1}</span>${esc(o)}</button>`).join("")}</div>`}
+   <div id="gfb"></div><div class="btns"><button class="btn alt" data-hub="1">Quit to games</button></div></div>`;
+  if(q.say){const s=()=>speak([{text:q.say,v:"A",rate:0.85}]);document.getElementById("gsay").onclick=s;if(typeMode||q.g==="stress")setTimeout(s,250);}
+  if(typeMode){const inp=document.getElementById("gin");inp.focus();
+    const sub=()=>{if(G.locked)return;const v=norm(inp.value);answer(q.accept.map(a=>norm(a)).includes(v)||q.accept.map(a=>norm(a,true)).includes(norm(inp.value,true))?1:0,inp.value);};
+    document.getElementById("gsub").onclick=sub;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();if(!G.locked)sub();else nextQ();}};}
+  clearInterval(gT);
+  if(T) gT=setInterval(()=>{G.left--;const tb=document.getElementById("tb");if(tb){tb.style.width=(100*G.left/G.T)+"%";tb.style.background=G.left<G.T*.3?"#d9822b":"";}if(G.left<=0){clearInterval(gT);answer(-1);}},100);
+}
+function answer(k,typed){
+  if(!G||G.locked)return;G.locked=true;clearInterval(gT);
+  const q=G.qs[G.i],typeMode=GAMES[q.g].type==="type";
+  const ok=typeMode?k===1:(k>=0&&q.opts[k]===q.ans);
+  if(!typeMode)document.querySelectorAll(".gopt").forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.ans)b.classList.add("right");else if(j===k)b.classList.add("wrong");});
+  else document.getElementById("gin").disabled=true;
+  let msg;
+  if(ok){G.streak++;G.right++;G.bestStreak=Math.max(G.bestStreak,G.streak);
+    const mult=Math.min(3,1+Math.floor((G.streak-1)/3)),pts=(100+(G.T?Math.round(G.left/G.T*100):50))*mult;G.score+=pts;
+    msg=`<div class="fb ok">✔ Correct! +${pts} points${mult>1?` (×${mult} streak)`:""}${q.ex?`<span class="ex">${q.ex}</span>`:""}</div>`;}
+  else{G.streak=0;G.miss.push(q);msg=`<div class="fb bad">${k<0?"⏰ Time’s up!":"✘ Not this time."} Answer: <b>${esc(q.ans)}</b>${q.ex?`<span class="ex">${q.ex}</span>`:""}</div>`;}
+  document.getElementById("gfb").innerHTML=msg+`<div class="btns"><button class="btn" data-next="1">${G.i+1<G.qs.length?"Next question →":"See my score →"}</button></div>`;
+  if(!typeMode)document.querySelector("[data-next]").focus();
+}
+function nextQ(){if(!G)return;stopSpeech();G.i++;if(G.i<G.qs.length)showQ();else endGame();}
+function endGame(){
+  const n=G.qs.length,pct=G.right/n,stars=pct>=.9?3:pct>=.7?2:pct>=.5?1:0,prev=state.best[G.id];let rec=false;
+  if(!prev||G.score>prev.score){rec=!!prev;state.best[G.id]={score:G.score,stars};}save();
+  const g=GAMES[G.id];
+  const missed=G.miss.map(q=>`<tr><td>${GAMES[q.g].icon} ${q.prompt.replace(/<svg[\s\S]*<\/svg>/,"[graph]").replace(/<button[\s\S]*?<\/button>/g,"")}</td><td><b>${esc(q.ans)}</b>${q.ex?`<br><small class="muted">${q.ex}</small>`:""}</td></tr>`).join("");
+  document.getElementById("gameArea").innerHTML=`<div class="card gend"><div class="gicon">${g.icon}</div><h2>${g.name}: round complete!</h2>
+   <div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><div class="big">${G.score} pts</div>
+   <p>${G.right} / ${n} correct · best streak ${G.bestStreak}${rec?" · <b>New personal best!</b>":""}</p>
+   <p>${stars===3?"Outstanding! You’ve mastered this skill.":stars===2?"Good work! Review your mistakes and play again.":stars===1?"A solid start. Play again to beat your score.":"Keep practising. Every round helps."}</p>
+   ${missed?`<h3>Review your mistakes</h3><table><tr><th>Question</th><th>Correct answer</th></tr>${missed}</table>`:""}
+   <div class="btns" style="justify-content:center"><button class="btn" data-game="${G.id}">Play again</button><button class="btn alt" data-hub="1">All games</button></div></div>`;
+  G=null;
+}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-game],[data-opt],[data-next],[data-hub]");if(!t)return;
+  if(t.dataset.game)startGame(t.dataset.game);else if(t.dataset.opt!==undefined)answer(+t.dataset.opt);else if(t.dataset.next)nextQ();else if(t.dataset.hub)gameHub();});
+document.addEventListener("keydown",e=>{if(!G||!document.getElementById("games").classList.contains("active")||e.target.id==="gin")return;
+  if(!G.locked&&/^[1-5]$/.test(e.key)){const k=+e.key-1;if(k<document.querySelectorAll(".gopt").length)answer(k);}
+  else if(G.locked&&e.key==="Enter"){e.preventDefault();nextQ();}});
+
+/* =================== INIT =================== */
+renderAll(); showCue(); gameHub();
+
+
+if(location.hash)go(location.hash.slice(1));
+</script>
+<footer>Independent ELOQUVIA educational material on TUVYAN. Not affiliated with or endorsed by IELTS. Practice scores are not predicted IELTS bands. Drafts and scores are stored in your browser. Audio recordings are not uploaded. <a href="https://tuvyan.github.io/english-learning/">Return to the English Learning Hub</a>.</footer></body>
+</html>

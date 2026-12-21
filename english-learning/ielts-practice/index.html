@@ -98,7 +98,7 @@ small.muted,.muted{color:var(--muted)}
 header{padding:16px 24px;gap:14px}header a{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600}header h1{font-family:Georgia,serif;font-size:clamp(1.3rem,3vw,1.8rem)}
 nav{gap:7px;justify-content:center;box-shadow:0 2px 8px #103e3110}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #b88120;outline-offset:3px}
 main{max-width:1280px}.card{box-shadow:0 2px 9px #173b2810}.intro-title{font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15}.skill-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.skill-map button{text-align:left;padding:16px;border-radius:11px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:#26382b;border-left:6px solid var(--accent);min-height:110px}.skill-map button strong{display:block;font-size:1.18rem;margin-bottom:4px;color:var(--accent)}.skill-map button:hover{background:#f0f7f3}.flowmap{display:flex;align-items:stretch;gap:12px;margin:12px 0;flex-wrap:wrap}.flowmap div{flex:1 1 150px;border:1px solid var(--line);border-radius:9px;background:#f2f8f4;padding:13px}.flowmap b{display:block;color:var(--navy)}.flowmap .arr{align-self:center;color:#577464;font-weight:bold}.strategy{background:#fffdf3;border-left:4px solid #a16d20;padding:12px;border-radius:6px}.comparisons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.comparisons>div{background:#f3f7f2;border-radius:8px;padding:12px}.table-wrap{overflow-x:auto}.source-note{font-size:.88rem;color:#52665b}.extra-passage{margin-top:20px}.toplinks{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem}.section-label{font-weight:650;color:#53695e;font-size:.85rem}.q input[type=text]{width:min(100%,270px)}.gopt{overflow-wrap:anywhere}.card .score{color:#103e31}.q .fb{overflow-wrap:anywhere}.page:not(.active){display:none}svg{max-width:100%;height:auto}footer{max-width:1280px;margin:0 auto;padding:20px;font-size:.85rem;color:#53695e} @media(max-width:600px){main{padding:12px}.card{padding:14px}.skill-map,.comparisons{grid-template-columns:1fr}.flowmap .arr{display:none}.flowmap div{flex-basis:100%}header{padding:12px}nav{position:static;padding:8px}nav button{font-size:.85rem;padding:7px 10px}table{font-size:.88rem}th,td{padding:6px}.passage{position:static;max-height:none;overflow:visible}textarea{font-size:16px}}
-</style>
+.voice-settings summary{cursor:pointer}.voice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.voice-grid label{display:grid;gap:4px;font-weight:600}.voice-grid select{width:100%;min-width:0}.watch-list{display:grid;gap:10px}.watch-list a{font-weight:700}.watch-list p{margin:4px 0 8px}</style>
 </head>
 <body>
 <header><div><h1>IELTS Academic Practice Studio</h1><span style="font-size:.9rem;color:#d9e7df">TUVYAN · ELOQUVIA Educational Resources</span></div><div class="toplinks"><a href="https://tuvyan.github.io/english-learning/">Learning Hub</a><a href="https://tuvyan.github.io/english-learning/reviewers/process-maps.html">Free process &amp; maps reviewer</a></div></header>
@@ -163,7 +163,7 @@ main{max-width:1280px}.card{box-shadow:0 2px 9px #173b2810}.intro-title{font-fam
       <tr><td>4</td><td>A lecture on an academic subject</td><td>Note, summary or sentence completion</td></tr>
     </table>
     <div class="instr"><strong>Top tips:</strong> Read the questions before the recording starts and predict the answer type (a number? a name? a noun?). Speakers often <strong>change their mind</strong> or mention a wrong option first, so wait for the final answer. Answers come <strong>in order</strong>. Check spelling and singular/plural, and keep to the word limit.</div>
-    <div class="flowmap"><div><b>1. Predict</b>Read the gap and identify its grammar: noun, date, number or name.</div><span class="arr">→</span><div><b>2. Listen for changes</b>Notice corrections: “actually”, “instead”, “rather than”.</div><span class="arr">→</span><div><b>3. Verify</b>Check plural forms, spelling and the required number of words.</div></div><div class="strategy"><b>Worked example:</b> “The tour was planned for Tuesday, but we moved it to Friday.” For the question “New day of tour: ___”, Tuesday is the distractor; Friday is the answer.</div><div class="box" id="ttsInfo"></div>
+    <div class="flowmap"><div><b>1. Predict</b>Read the gap and identify its grammar: noun, date, number or name.</div><span class="arr">→</span><div><b>2. Listen for changes</b>Notice corrections: “actually”, “instead”, “rather than”.</div><span class="arr">→</span><div><b>3. Verify</b>Check plural forms, spelling and the required number of words.</div></div><div class="strategy"><b>Worked example:</b> “The tour was planned for Tuesday, but we moved it to Friday.” For the question “New day of tour: ___”, Tuesday is the distractor; Friday is the answer.</div><div class="box" id="ttsInfo"></div><details class="box voice-settings"><summary><strong>Audio settings · choose a clearer voice</strong></summary><p>Try the voices available on your device. Enhanced, neural or natural voices are preferred automatically where available, but quality varies. These are synthesized, not human recordings.</p><div class="voice-grid"><label>Speaker A / examiner<select id="lVoiceA" aria-label="Speaker A / examiner"></select></label><label>Speaker B / conversation partner<select id="lVoiceB" aria-label="Speaker B / conversation partner"></select></label><label>Practice speed<select id="lRate"><option value="0.85">Slow · learning</option><option value="1">Natural pace</option><option value="1.1">Faster · challenge</option></select></label></div><div class="btns"><button class="btn alt" id="lPreview">▶ Preview both voices</button><button class="btn alt" id="lVoiceStop">■ Stop</button></div><p class="muted" id="lVoiceStatus" aria-live="polite"></p></details><p><a href="https://ielts.idp.com/uae/prepare/article-free-listening-practice-questions" target="_blank" rel="noopener noreferrer">Official IELTS Listening samples with audio (IDP)</a> — practise with authentic published recordings as well as the exercises below. Requires internet.</p>
     <label><input type="checkbox" id="replayMode"> Practice mode: allow me to replay recordings <small class="muted">(leave unticked to practise under real test conditions)</small></label>
   </div>
   <div id="listenSets"></div>
@@ -259,6 +259,11 @@ main{max-width:1280px}.card{box-shadow:0 2px 9px #173b2810}.intro-title{font-fam
     <p><strong>Marking criteria</strong> (equal weight): <span class="chip">Fluency &amp; Coherence</span><span class="chip">Lexical Resource</span><span class="chip">Grammatical Range &amp; Accuracy</span><span class="chip">Pronunciation</span></p>
   </div>
 
+  <div class="card"><h3>Watch, notice, practise</h3><p>Learn from source-verified interviews rather than memorising scripts. A high score does not require a particular national accent.</p><div class="watch-list">
+    <div><a href="https://www.youtube.com/watch?v=PHsQ0Dc0I48" target="_blank" rel="noopener noreferrer">▶ Band 9 · Anuradha, Part 3 (IELTS Official)</a><p>Notice how she develops an opinion, qualifies claims and speaks with clear rhythm and natural intonation.</p><a href="https://ielts.idp.com/prepare/article-examiner-approved-tips-for-the-ielts-speaking-test" target="_blank" rel="noopener noreferrer">Read the examiner's commentary and sample tasks</a></div>
+    <div><a href="https://ielts.idp.com/page/ielts-speaking-test-video-series" target="_blank" rel="noopener noreferrer">▶ Interview demonstrations · Parts 1, 2 and 3 (IDP)</a><p>See how each part works. These demonstrations are not band-scored performances.</p></div>
+    <div><a href="https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking?mobile=Y" target="_blank" rel="noopener noreferrer">British Council · Official mock speaking practice</a><p>Try a complete three-part practice session with a partner.</p></div>
+    </div><div class="strategy"><b>Watch actively:</b> Pause after a question, answer it yourself, then watch the candidate. Note one useful phrase, one example of idea development and one feature of pronunciation. Record your own response without copying the speaker.</div><p class="muted">External videos and sample materials require internet access.</p><details class="box voice-settings"><summary><strong>Audio settings · choose a clearer voice</strong></summary><p>Try the voices available on your device. Enhanced, neural or natural voices are preferred automatically where available, but quality varies. These are synthesized, not human recordings.</p><div class="voice-grid"><label>Speaker A / examiner<select id="sVoiceA" aria-label="Speaker A / examiner"></select></label><label>Speaker B / conversation partner<select id="sVoiceB" aria-label="Speaker B / conversation partner"></select></label><label>Practice speed<select id="sRate"><option value="0.85">Slow · learning</option><option value="1">Natural pace</option><option value="1.1">Faster · challenge</option></select></label></div><div class="btns"><button class="btn alt" id="sPreview">▶ Preview both voices</button><button class="btn alt" id="sVoiceStop">■ Stop</button></div><p class="muted" id="sVoiceStatus" aria-live="polite"></p></details></div>
   <div class="card">
     <h2>Part 1: Quick questions</h2>
     <p>Press <strong>New question</strong>. The examiner’s voice will ask it. Answer aloud in about 20–30 seconds: <em>answer → reason → example</em>.</p>
@@ -320,37 +325,60 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 
 /* =================== SPEECH (offline device voices) =================== */
-const TTS={ok:"speechSynthesis" in window, voices:[], A:null, B:null};
+const TTS={ok:"speechSynthesis" in window, voices:[], A:null, B:null, generation:0, ended:null};
+let voicePrefs={a:"",b:"",rate:"1"};
+try{const p=JSON.parse(localStorage.getItem("eloquvia-ielts-voice-settings")||"{}");voicePrefs={a:String(p.a||""),b:String(p.b||""),rate:["0.85","1","1.1"].includes(p.rate)?p.rate:"1"};}catch(e){}
+const voiceId=v=>v.voiceURI||v.name;
+function voiceRank(v){
+ const n=v.name||"";
+ return (/natural|neural|premium|enhanced|online|google/i.test(n)?100:0)+(/GB|AU|NZ|IE/i.test(v.lang)?10:0)+(v.localService?2:0);
+}
+function updateVoiceControls(){
+ const options='<option value="">Automatic (best available)</option>'+TTS.voices.map(v=>'<option value="'+esc(voiceId(v))+'">'+esc(v.name+' · '+v.lang+(v.localService?' · local':' · online'))+'</option>').join("");
+ for(const prefix of ["l","s"]){
+  for(const role of ["A","B"]){const el=document.getElementById(prefix+"Voice"+role);el.innerHTML=options;const pref=voicePrefs[role.toLowerCase()];el.value=TTS.voices.some(v=>voiceId(v)===pref)?pref:"";el.disabled=!TTS.voices.length;}
+  document.getElementById(prefix+"Rate").value=voicePrefs.rate;
+  document.getElementById(prefix+"Preview").disabled=!TTS.A;
+  document.getElementById(prefix+"VoiceStatus").textContent=TTS.A?"Active: "+TTS.A.name+(TTS.B&&TTS.B!==TTS.A?" / "+TTS.B.name:"")+".":"No English voice available. Try another browser or use the transcript and linked audio.";
+ }
+ const info=document.getElementById("ttsInfo");if(info)info.textContent=TTS.A?"Audio uses "+TTS.A.name+". Open Audio settings to preview or select another voice.":"No English voice detected. Use the transcript or official listening samples.";
+}
 function pickVoices(){
-  if(!TTS.ok) return;
-  const all=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
-  const local=all.filter(v=>v.localService);
-  const pool=navigator.onLine?all:local;
-  const gb=pool.filter(v=>/GB|IE|AU|NZ/i.test(v.lang));
-  const ordered=gb.concat(pool.filter(v=>!gb.includes(v)));
-  TTS.voices=ordered; TTS.A=ordered[0]||null;
-  TTS.B=ordered.find(v=>TTS.A&&v.name!==TTS.A.name)||TTS.A;
-  const info=document.getElementById("ttsInfo");
-  if(info) info.innerHTML = ordered.length
-    ? `🔊 Recordings will be read by your device’s voice <b>${esc(TTS.A.name)}</b>${TTS.B&&TTS.B!==TTS.A?` and <b>${esc(TTS.B.name)}</b>`:""}. If you hear nothing, check your volume, or use <b>Show transcript</b> to read along.`
-    : `⚠️ Your browser has no English voice available, so recordings can’t be played. You can still use <b>Show transcript</b> after answering, or try Chrome, Edge or Safari.`;
+ if(!TTS.ok){updateVoiceControls();return;}
+ const all=speechSynthesis.getVoices().filter(v=>/^en(?:-|_|$)/i.test(v.lang));
+ TTS.voices=(navigator.onLine===false?all.filter(v=>v.localService):all).sort((a,b)=>voiceRank(b)-voiceRank(a));
+ const choose=(id)=>TTS.voices.find(v=>voiceId(v)===id);
+ TTS.A=choose(voicePrefs.a)||TTS.voices[0]||null;
+ TTS.B=choose(voicePrefs.b)||TTS.voices.find(v=>TTS.A&&voiceId(v)!==voiceId(TTS.A))||TTS.A;
+ updateVoiceControls();
 }
-if(TTS.ok){pickVoices();speechSynthesis.onvoiceschanged=pickVoices;}else{document.getElementById("ttsInfo").textContent="Speech synthesis is not available in this browser. Use the transcripts for reading practice, or try a browser with text-to-speech.";}
+function stopSpeech(){
+ const cb=TTS.ended;TTS.ended=null;TTS.generation++;
+ if(TTS.ok)speechSynthesis.cancel();
+ if(cb)cb(true);
+}
 function speak(lines,onend,onstart){
-  if(!TTS.ok){onend&&onend();return;}
-  speechSynthesis.cancel();
-  let i=0;
-  lines.forEach((ln,k)=>{
-    const u=new SpeechSynthesisUtterance(ln.say||ln.text.replace(/<[^>]+>/g,""));
-    const v=ln.v==="B"?TTS.B:TTS.A; if(v){u.voice=v;u.lang=v.lang;}
-    u.rate=ln.rate||0.92; u.pitch=ln.v==="B"?(TTS.B===TTS.A?0.7:1):1.05;
-    if(k===0&&onstart) u.onstart=onstart;
-    if(k===lines.length-1) u.onend=()=>onend&&onend();
-    u.onerror=()=>{if(onend)onend(true);};
-    speechSynthesis.speak(u);
-  });
+ stopSpeech();
+ if(!TTS.ok||!TTS.A||!lines.length){if(onend)onend(true);return;}
+ const id=TTS.generation;let index=0;TTS.ended=onend||null;
+ const finish=(failed)=>{if(id!==TTS.generation)return;TTS.generation++;TTS.ended=null;if(failed)speechSynthesis.cancel();if(onend)onend(failed);};
+ const next=()=>{
+  if(id!==TTS.generation)return;
+  if(index>=lines.length){finish(false);return;}
+  const ln=lines[index++];const u=new SpeechSynthesisUtterance(ln.say||ln.text.replace(/<[^>]+>/g,""));
+  const v=ln.v==="B"?TTS.B:TTS.A;if(v){u.voice=v;u.lang=v.lang;}
+  u.rate=Math.max(.7,Math.min(1.3,(ln.rate||1)*Number(voicePrefs.rate)));u.pitch=1;
+  if(index===1&&onstart)u.onstart=onstart;
+  u.onend=next;u.onerror=()=>finish(true);speechSynthesis.speak(u);
+ };next();
 }
-function stopSpeech(){if(TTS.ok)speechSynthesis.cancel();}
+for(const prefix of ["l","s"]){
+ for(const role of ["A","B"]) document.getElementById(prefix+"Voice"+role).onchange=e=>{stopSpeech();voicePrefs[role.toLowerCase()]=e.target.value;try{localStorage.setItem("eloquvia-ielts-voice-settings",JSON.stringify(voicePrefs));}catch(e){}pickVoices();};
+ document.getElementById(prefix+"Rate").onchange=e=>{stopSpeech();voicePrefs.rate=e.target.value;try{localStorage.setItem("eloquvia-ielts-voice-settings",JSON.stringify(voicePrefs));}catch(e){}pickVoices();};
+ document.getElementById(prefix+"Preview").onclick=()=>speak([{text:"Good morning. Could you tell me a little about your studies?",v:"A"},{text:"Certainly. I enjoy learning new things, especially when I can apply them in practice.",v:"B"}],failed=>{if(failed)document.getElementById(prefix+"VoiceStatus").textContent="Preview stopped or unavailable. Try a different voice.";});
+ document.getElementById(prefix+"VoiceStop").onclick=stopSpeech;
+}
+pickVoices();if(TTS.ok){speechSynthesis.onvoiceschanged=pickVoices;window.addEventListener("online",pickVoices);window.addEventListener("offline",pickVoices);}
 
 /* =================== QUESTION ENGINE =================== */
 // set: {id,title,type,instr,tip,qs:[{n,k:'radio'|'select'|'text',p,o,a,lim,ns,ex}],audio,transcript,extra}

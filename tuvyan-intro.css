@@ -29,3 +29,96 @@
 .tv-tour .tv-progress{font:600 .84rem/1.4 system-ui,sans-serif;color:#365246;display:flex;align-items:center;gap:10px}
 .tv-tour progress{width:90px;height:8px;accent-color:#103e31}
 @media(max-width:650px){.tv-tour summary{padding:13px}.tv-tour .tv-tour-body{padding:10px}.tv-tour .tv-slide{grid-template-columns:1fr;gap:13px;min-height:0;padding:18px}.tv-tour .tv-photo img{height:155px}.tv-tour .tv-controls{justify-content:flex-start}.tv-tour .tv-progress{flex-basis:100%}}
+
+/* RC27 — distinct tour identities, scoped to the two tour panels */
+#site-tour{
+  --tour-ink:#713b24;--tour-deep:#542b1e;--tour-highlight:#f5c77e;
+  --tour-light:#fff5e6;--tour-border:#d6a46a;--tour-soft:#f5e4ce;
+  --tour-text:#3b2922;
+}
+#learning-tour{
+  --tour-ink:#164b78;--tour-deep:#123450;--tour-highlight:#a5dcff;
+  --tour-light:#edf6ff;--tour-border:#83b4da;--tour-soft:#dcecf9;
+  --tour-text:#213950;
+}
+#site-tour,#learning-tour{
+  border:2px solid var(--tour-border);border-radius:15px;
+  box-shadow:0 6px 18px #142d3a18;background:var(--tour-light);
+  color:var(--tour-text);
+}
+.tv-tour#site-tour summary,.tv-tour#learning-tour summary{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:21px 24px;gap:16px;color:#fff;
+  background:linear-gradient(110deg,var(--tour-deep),var(--tour-ink));
+}
+.tv-tour#site-tour summary::before,.tv-tour#learning-tour summary::before{
+  width:52px;height:52px;background:var(--tour-highlight);color:var(--tour-deep);
+  box-shadow:0 0 0 5px #ffffff20;font-size:19px;
+}
+.tv-tour#site-tour[open] summary::before,.tv-tour#learning-tour[open] summary::before{
+  content:"−";font-size:28px;
+}
+.tv-tour#site-tour summary::after,.tv-tour#learning-tour summary::after{
+  content:"›";font:400 2.1rem/1 system-ui,sans-serif;color:var(--tour-highlight);
+  margin-left:auto;flex:none;
+}
+.tv-tour#site-tour[open] summary::after,.tv-tour#learning-tour[open] summary::after{
+  transform:rotate(90deg);
+}
+.tv-tour#site-tour summary:hover,.tv-tour#learning-tour summary:hover{
+  box-shadow:inset 0 0 0 2px var(--tour-highlight);
+}
+.tv-tour#site-tour summary strong,.tv-tour#learning-tour summary strong{
+  color:#fff;font-size:clamp(1.15rem,2.3vw,1.45rem);
+}
+.tv-tour#site-tour summary small,.tv-tour#learning-tour summary small{
+  color:#fff;font-size:.9rem;margin-top:4px;
+}
+.tv-tour#site-tour .tv-tour-body,.tv-tour#learning-tour .tv-tour-body{
+  background:var(--tour-soft);
+}
+.tv-tour#site-tour .tv-slide,.tv-tour#learning-tour .tv-slide{
+  background:var(--tour-light);border:1px solid var(--tour-border);
+  border-top:5px solid var(--tour-ink);
+}
+.tv-tour#site-tour .tv-slide h2,.tv-tour#learning-tour .tv-slide h2,
+.tv-tour#site-tour .tv-links a,.tv-tour#learning-tour .tv-links a{
+  color:var(--tour-deep);
+}
+.tv-tour#site-tour .tv-slide p,.tv-tour#learning-tour .tv-slide p,
+.tv-tour#site-tour .tv-photo figcaption,.tv-tour#learning-tour .tv-photo figcaption,
+.tv-tour#site-tour .tv-progress,.tv-tour#learning-tour .tv-progress{
+  color:var(--tour-text);
+}
+.tv-tour#site-tour .tv-links a,.tv-tour#learning-tour .tv-links a{
+  border-color:var(--tour-border);border-left:4px solid var(--tour-ink);
+}
+.tv-tour#site-tour .tv-links a:hover,.tv-tour#learning-tour .tv-links a:hover{
+  background:var(--tour-soft);
+}
+.tv-tour#site-tour .tv-photo img,.tv-tour#learning-tour .tv-photo img{
+  background:var(--tour-soft);
+}
+.tv-tour#site-tour .tv-controls button,.tv-tour#learning-tour .tv-controls button{
+  border-color:var(--tour-ink);color:var(--tour-deep);background:#fff;
+}
+.tv-tour#site-tour .tv-controls button[data-next],.tv-tour#learning-tour .tv-controls button[data-next]{
+  background:var(--tour-ink);color:#fff;
+}
+.tv-tour#site-tour .tv-controls button:not(:disabled):hover,
+.tv-tour#learning-tour .tv-controls button:not(:disabled):hover{
+  box-shadow:0 0 0 2px var(--tour-border);
+}
+.tv-tour#site-tour progress,.tv-tour#learning-tour progress{accent-color:var(--tour-ink)}
+.tv-tour#site-tour :focus-visible,.tv-tour#learning-tour :focus-visible{
+  outline:3px solid var(--tour-ink);outline-offset:3px;
+}
+.tv-tour#site-tour summary:focus-visible,.tv-tour#learning-tour summary:focus-visible{
+  outline:3px solid var(--tour-highlight);outline-offset:-5px;
+}
+@media(max-width:650px){
+  .tv-tour#site-tour summary,.tv-tour#learning-tour summary{padding:17px 14px;gap:12px}
+  .tv-tour#site-tour summary::before,.tv-tour#learning-tour summary::before{width:40px;height:40px;font-size:15px}
+  .tv-tour#site-tour summary::after,.tv-tour#learning-tour summary::after{font-size:1.6rem}
+  .tv-tour#site-tour summary small,.tv-tour#learning-tour summary small{font-size:.82rem}
+}

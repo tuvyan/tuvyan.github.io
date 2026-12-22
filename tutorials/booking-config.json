@@ -1,1 +1,7 @@
-{"bookingUrl":"","publicEmail":"eloquvia@gmail.com","whatsappNumber":"97333384359"}
+{
+  "bookingUrl": "",
+  "publicEmail": "eloquvia@gmail.com",
+  "whatsappNumber": "97333384359",
+  "blockedDates": [],
+  "blockedSlots": []
+}

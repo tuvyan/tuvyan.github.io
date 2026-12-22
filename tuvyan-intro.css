@@ -1,0 +1,31 @@
+/* RC26 — scoped introductory tours */
+.tv-tour{margin:1.2rem 0 1.5rem;border:1px solid #cbd6ce;border-radius:14px;background:#fff;color:#24362d;overflow:hidden;box-shadow:0 4px 16px #163d2810}
+.tv-tour *{box-sizing:border-box}
+.tv-tour summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:16px 20px;list-style:none;background:#edf3ed;color:#103e31}
+.tv-tour summary::-webkit-details-marker{display:none}
+.tv-tour summary::before{content:"▶";display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:#103e31;color:white;font-size:15px}
+.tv-tour[open] summary::before{content:"−";font-size:24px}
+.tv-tour summary strong{display:block;font:700 1.1rem/1.35 Georgia,serif}
+.tv-tour summary small{display:block;font:400 .88rem/1.5 system-ui,sans-serif;color:#365246}
+.tv-tour .tv-tour-body{padding:16px}
+.tv-tour .tv-slide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;background:#f9f6ef;border-radius:10px;padding:clamp(18px,3vw,34px);margin:0 0 12px;min-height:245px}
+.tv-tour [hidden]{display:none!important}
+.tv-tour .tv-slide h2{color:#103e31;font:700 clamp(1.4rem,3vw,2rem)/1.2 Georgia,serif;margin:0 0 12px}
+.tv-tour .tv-slide p{font:400 1rem/1.6 system-ui,sans-serif;margin:0 0 14px;color:#24362d}
+.tv-tour .tv-links{display:grid;gap:8px;min-width:0;margin:0;padding:0;list-style:none}
+.tv-tour .tv-links a{display:block;border:1px solid #ccd9cf;border-left:4px solid #a16d20;border-radius:7px;padding:11px 13px;color:#103e31;background:white;font:600 .95rem/1.4 system-ui,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.tv-tour .tv-links a:hover{text-decoration:underline;background:#eef5ef}
+.tv-tour .tv-photo{width:100%;min-width:0;margin:0}
+.tv-tour .tv-photo img{display:block;width:100%;height:190px;object-fit:contain;border-radius:8px;background:#e7ede5}
+.tv-tour .tv-photo figcaption{font:400 .78rem/1.4 system-ui,sans-serif;color:#365246;margin:5px 0 0}
+.tv-tour .tv-copy-links{margin-top:12px}
+.tv-tour .tv-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.tv-tour .tv-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.tv-tour .tv-controls button{font:600 .9rem/1.2 system-ui,sans-serif;background:#fff;color:#103e31;border:1px solid #527465;border-radius:7px;padding:11px 13px;cursor:pointer;min-height:44px}
+.tv-tour .tv-controls button[data-next]{color:white;background:#103e31}
+.tv-tour .tv-controls button:disabled{opacity:.45;cursor:default}
+.tv-tour .tv-controls button:not(:disabled):hover{box-shadow:0 0 0 2px #cfb778}
+.tv-tour :focus-visible{outline:3px solid #a16d20;outline-offset:3px}
+.tv-tour .tv-progress{font:600 .84rem/1.4 system-ui,sans-serif;color:#365246;display:flex;align-items:center;gap:10px}
+.tv-tour progress{width:90px;height:8px;accent-color:#103e31}
+@media(max-width:650px){.tv-tour summary{padding:13px}.tv-tour .tv-tour-body{padding:10px}.tv-tour .tv-slide{grid-template-columns:1fr;gap:13px;min-height:0;padding:18px}.tv-tour .tv-photo img{height:155px}.tv-tour .tv-controls{justify-content:flex-start}.tv-tour .tv-progress{flex-basis:100%}}

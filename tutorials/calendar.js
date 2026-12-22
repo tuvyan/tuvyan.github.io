@@ -1,4 +1,4 @@
-/* RC17 — request-only calendar. No storage, automatic reservation or transmission. */
+/* RC19 — request-only calendar and non-personal import reference. */
 (()=>{
 'use strict';
 const root=document.getElementById('tutorial-calendar');
@@ -16,6 +16,7 @@ const pretty=s=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',mo
 const fmt=h=>((h%12)||12)+':00 '+(h<12?'AM':'PM');
 const now=()=>Date.now();
 const today=()=>iso(now()+OFFSET), lastDay=()=>iso(dateMs(today())+30*DAY);
+let requestRefs=new Map();
 let blockedDates=new Set(),blockedSlots=new Set(),ready=false,selected='',hour=null;
 let view=dateMs(today().slice(0,7)+'-01');
 function available(day){
@@ -68,7 +69,14 @@ function update(){
  links.hidden=!valid;
  if(!valid){send.removeAttribute('href');email.removeAttribute('href');return}
  const when=friday?'Friday special appointment — time to be agreed':fmt(hour)+' – '+fmt(hour+1);
- const text='Hello Tuvyan, I would like to request a tutorial.\n\nLesson: '+type[0]+'\nMode: '+delivery+'\nDate: '+pretty(selected)+'\nTime: '+when+' (Bahrain time, UTC+3)\nFee: BD '+price+' per student / 60 minutes\n\nPlease confirm availability and let me know the next steps.'+(window.TuvyanCampaign?.referral||'');
+ // The reference contains only the selected date, time, lesson, mode and known campaign channel.
+ const src=window.TuvyanCampaign?.label||'Website',safeSource=['Facebook','Instagram','TikTok','YouTube','LinkedIn','WhatsApp'].includes(src)?src:'Website';
+ const time=friday?'SPECIAL':String(hour).padStart(2,'0')+':00';
+ const refKey=[selected,time,lesson.value,mode.value,safeSource].join(';');
+ if(!requestRefs.has(refKey)&&typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function')requestRefs.set(refKey,crypto.randomUUID());
+ const ref=requestRefs.get(refKey);
+ const code=ref?'\n\nBooking reference (please keep this line):\nELOQUVIA-R19:'+ref+';'+refKey:'';
+ const text='Hello Tuvyan, I would like to request a tutorial.\n\nLesson: '+type[0]+'\nMode: '+delivery+'\nDate: '+pretty(selected)+'\nTime: '+when+' (Bahrain time, UTC+3)\nFee: BD '+price+' per student / 60 minutes\n\nPlease confirm availability and let me know the next steps.'+(window.TuvyanCampaign?.referral||'')+code;
  send.href='https://wa.me/97333384359?text='+encodeURIComponent(text);
  email.href='mailto:eloquvia@gmail.com?subject='+encodeURIComponent('Tutorial request — '+selected)+'&body='+encodeURIComponent(text);
 }
@@ -83,3 +91,4 @@ fetch('booking-config.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();
  ready=true;root.hidden=false;drawDays();drawSlots();update();
 }).catch(()=>{$('calendar-fallback').textContent='The date selector is temporarily unavailable. Please request a tutorial by WhatsApp or email below.'});
 })();
+

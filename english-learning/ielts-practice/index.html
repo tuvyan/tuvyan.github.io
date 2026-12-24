@@ -357,7 +357,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 
 /* =================== SPEECH (offline device voices) =================== */
-const RECORDED_TRACKS={}; // Add reviewed, rights-cleared MP3 paths by set ID only after files exist.
+const RECORDED_TRACKS=Object.fromEntries(Array.from({length:10},(_,i)=>['L'+(i+1),'audio/L'+(i+1)+'.mp3'])); // RC33 staging only; public release requires rights clearance.
 let activeRecording=null;
 const TTS={ok:"speechSynthesis" in window, voices:[], A:null, B:null, generation:0, ended:null};
 let voicePrefs={a:"",b:"",rate:"1"};
@@ -422,7 +422,7 @@ function qkey(set,q){return set.id+"_"+q.n;}
 function renderSet(set){
   ALLSETS[set.id]=set;
   let h=`<div class="card" id="set_${set.id}"><h3>${set.title} · ${set.type}</h3><div class="instr">${set.instr}</div>`;
-  if(set.audio) h+=`<div class="player"><button class="btn" data-play="${set.id}">▶ Play recording</button><button class="btn alt" data-stop="1">■ Stop</button><span class="status" id="st_${set.id}">${state.played&&state.played[set.id]?"Played":"Not played yet"}</span></div>`;
+  if(set.audio) h+=`<div class="player"><button class="btn" data-play="${set.id}">▶ Play recording</button><button class="btn alt" data-pause-recording="${set.id}">Pause / resume</button><button class="btn alt" data-stop="1">■ Stop</button><label>Practice speed <select data-recording-speed="${set.id}"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></label><span class="status" id="st_${set.id}">${state.played&&state.played[set.id]?"Played":"Not played yet"}</span></div>`;
   if(set.extra) h+=set.extra;
   h+=`<div class="tip" id="tip_${set.id}">💡 ${set.tip}</div>`;
   set.qs.forEach(q=>{
@@ -467,6 +467,8 @@ function clearSet(id){
 function setScore(ids){let s=0,n=0,done=0;ids.forEach(id=>{const set=ALLSETS[id];n+=set.qs.length;if(state.checked[id]){done+=set.qs.length;s+=set.qs.filter(q=>isRight(set,q)).length;}});return {s,n,done};}
 
 document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.recordingSpeed&&activeRecording?.id===t.dataset.recordingSpeed){activeRecording.audio.playbackRate=document.getElementById("replayMode").checked?Number(t.value):1;}
+  if(t.id==="replayMode"&&!t.checked){if(activeRecording)activeRecording.audio.playbackRate=1;document.querySelectorAll("[data-recording-speed]").forEach(x=>x.value="1");}
   if(t.type==="radio"&&t.name.includes("_")){state.ans[t.name]=t.value;save();}
   else if(t.tagName==="SELECT"&&t.dataset.k){state.ans[t.dataset.k]=t.value;save();}});
 document.addEventListener("input",e=>{const t=e.target;if(t.type==="text"&&t.dataset.k){state.ans[t.dataset.k]=t.value;save();}});
@@ -479,6 +481,7 @@ document.addEventListener("click",e=>{
   if(d.trans) document.getElementById("tr_"+d.trans).classList.toggle("show");
   if(d.stop) stopSpeech();
   if(d.play) playSet(d.play);
+  if(d.pauseRecording&&activeRecording?.id===d.pauseRecording){const r=activeRecording;if(r.audio.paused)r.audio.play().catch(()=>{r.status.textContent="Unable to resume recording.";});else{r.audio.pause();r.status.textContent="Paused.";}}
   if(d.langUnit)chooseLanguageUnit(d.langUnit);
   if(d.speakJump){const dest=document.getElementById(d.speakJump);if(dest)dest.scrollIntoView({behavior:"smooth",block:"start"});}
   if(d.jumpRead){const dest=document.getElementById(d.jumpRead);if(dest)dest.scrollIntoView({behavior:"smooth",block:"start"});}
@@ -489,8 +492,9 @@ function playSet(id){
   state.played=state.played||{};
   if(state.played[id]&&!document.getElementById("replayMode").checked){st.textContent="Already played. In the real test you hear it once only. Tick ‘Practice mode’ above to replay.";return;}
   if(RECORDED_TRACKS[id]&&typeof Audio!=="undefined"){
-    stopSpeech();const audio=new Audio(RECORDED_TRACKS[id]);const recording={audio,status:st};activeRecording=recording;
-    const fail=()=>{if(activeRecording!==recording)return;activeRecording=null;st.textContent="Recording unavailable. Enable practice mode to retry or read the transcript.";};
+    stopSpeech();const audio=new Audio(RECORDED_TRACKS[id]);const recording={audio,status:st,id};activeRecording=recording;
+    audio.playbackRate=document.getElementById("replayMode").checked?Number(document.querySelector(`[data-recording-speed="${id}"]`)?.value||1):1;
+    const fail=()=>{if(activeRecording!==recording)return;activeRecording=null;audio.pause();if(state.played[id]&&!document.getElementById("replayMode").checked){st.textContent="Recording interrupted. Enable practice mode to retry.";return;}if(!TTS.ok||!TTS.A){st.textContent="Recording and browser narration unavailable. Use the transcript.";return;}st.textContent="Recording unavailable — using browser narration (voices may differ).";speak(set.audio,(failed)=>{st.textContent=failed?"Browser narration unavailable. Use the transcript.":"Browser narration finished.";},()=>{state.played[id]=true;save();});};
     audio.onplaying=()=>{if(activeRecording===recording){state.played[id]=true;save();st.textContent="Playing recorded audio…";}};
     audio.onended=()=>{if(activeRecording===recording){activeRecording=null;st.textContent="Finished. Check your answers when ready.";}};
     audio.onerror=fail;st.textContent="Loading recorded audio…";audio.play().catch(fail);return;

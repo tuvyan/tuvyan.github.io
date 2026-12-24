@@ -525,15 +525,15 @@ function playSet(id){
   st.textContent="Playing…";
   speak(set.audio,(failed)=>{st.textContent=failed?"Playback interrupted or unavailable. Use the transcript or enable replay.":"Finished. Check your answers when ready.";},()=>{state.played[id]=true;save();});
 }
-function go(p){
+function go(p,updateHash=true){
   if(!["start","listening","reading","writing","speaking","language","games","progress"].includes(p))return;
   stopSpeech();if(p!=="games"&&G){clearInterval(gT);G=null;}if(p!=="speaking"){stopCue();stopP1();stopP3();if(rec&&rec.state==="recording")recStop.click();}
-  try{history.replaceState(null,"","#"+p);}catch(e){}
+  if(updateHash){try{history.replaceState(null,"","#"+p);}catch(e){}}
   document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));
   document.querySelectorAll("nav [data-p]").forEach(x=>{x.classList.toggle("active",x.dataset.p===p);if(x.dataset.p===p)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current");});
   if(p==="progress") renderProgress();
   if(p==="games"&&!G) gameHub();
-  window.scrollTo(0,0);
+  if(updateHash)window.scrollTo(0,0);
 }
 
 /* =================== LISTENING DATA =================== */
@@ -1158,7 +1158,9 @@ renderAll(); showCue(); gameHub();
 
 
 document.documentElement.classList.add("studio-ready");
-go(["start","listening","reading","writing","speaking","language","games","progress"].includes(location.hash.slice(1))?location.hash.slice(1):"start");
+const initialSection=location.hash.slice(1);
+if(["start","listening","reading","writing","speaking","language","games","progress"].includes(initialSection))go(initialSection);
+else go("start",!initialSection);
 window.addEventListener("hashchange",()=>{const p=location.hash.slice(1);if(["start","listening","reading","writing","speaking","language","games","progress"].includes(p))go(p);});
 </script>
 <footer>Independent ELOQUVIA educational material on TUVYAN. Not affiliated with or endorsed by IELTS. Practice scores are not predicted IELTS bands. Drafts and scores are stored in your browser. Audio recordings are not uploaded. <a href="https://tuvyan.github.io/english-learning/">Return to the English Learning Hub</a> · <a href="https://tuvyan.github.io/tutorials/">Arrange a personal IELTS tutorial</a>.<div><a class="study-workspace-return" href="https://tuvyan.github.io/tutorials/student/">← Back to Study Workspace</a></div></footer></body>

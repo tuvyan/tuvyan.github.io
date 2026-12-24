@@ -1,0 +1,75 @@
+name: RC32 Kokoro batch review
+on:
+  push:
+    branches: [rc32-batch-audio]
+    paths: ['.github/workflows/rc32-kokoro.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'kokoro==0.9.4' 'spacy==3.8.7' soundfile numpy
+          python -m pip uninstall -y spacy-curated-transformers
+          python -m spacy download en_core_web_sm
+          python -c "import torch, spacy; assert hasattr(torch.jit, 'script'); spacy.load('en_core_web_sm')"
+      - name: Generate nine review recordings
+        run: |
+          mkdir -p rc32-review
+          python - <<'PY'
+          import re,json,pathlib,numpy as np,soundfile as sf,subprocess
+          from kokoro import KPipeline
+          src=pathlib.Path('english-learning/ielts-practice/index.html').read_text()
+          voices={2:['bm_george'],3:['af_sarah','bm_george'],4:['bf_emma'],5:['am_michael','bf_emma'],6:['af_sarah'],7:['af_sarah','am_michael'],8:['bm_george'],9:['bf_emma','am_michael'],10:['am_michael']}
+          pipes={}
+          out=pathlib.Path('rc32-review')
+          manifest=[]
+          for n,vs in voices.items():
+              if n<=4:
+                  block=src.split(f'const L{n}=[',1)[1].split('];',1)[0]
+                  turns=[]
+                  for obj in re.findall(r'\{who:.*?\}',block):
+                      obj=re.sub(r'(\b(?:who|v|rate|text|say)):',r'"\1":',obj)
+                      obj=re.sub(r'"v":([RC])',lambda m:'"'+('A' if m[1]=='R' else 'B')+'"',obj)
+                      turns.append(json.loads(obj))
+              else:
+                  line=next(l for l in src.splitlines() if l.startswith('LISTEN.push') and re.search(r'"id"\s*:\s*"L'+str(n)+r'"',l))
+                  start=re.search(r'(?:"audio"|audio)\s*:\s*\[',line).end()-1
+                  turns,_=json.JSONDecoder().raw_decode(line[start:])
+              assert turns and all(t['v'] in ('A','B') for t in turns)
+              chunks=[]
+              for t in turns:
+                  voice=vs[0 if t['v']=='A' else 1]
+                  lang=voice[0]
+                  if lang not in pipes: pipes[lang]=KPipeline(lang_code=lang,repo_id='hexgrad/Kokoro-82M')
+                  seg=[np.asarray(a,dtype=np.float32) for _,_,a in pipes[lang](t.get('say',t['text']),voice=voice,speed=t.get('rate',1.0))]
+                  assert seg and all(a.size and np.isfinite(a).all() for a in seg)
+                  chunks.extend(seg)
+                  chunks.append(np.zeros(8400,dtype=np.float32))
+              audio=np.concatenate(chunks)
+              assert 5<len(audio)/24000<300
+              wav=out/f'L{n}.wav'
+              mp3=out/f'L{n}.mp3'
+              sf.write(wav,audio,24000)
+              subprocess.run(['ffmpeg','-v','error','-i',str(wav),'-af','loudnorm=I=-19:TP=-2:LRA=7','-ar','24000','-codec:a','libmp3lame','-b:a','128k',str(mp3)],check=True)
+              subprocess.run(['ffmpeg','-v','error','-i',str(mp3),'-f','null','-'],check=True)
+              wav.unlink()
+              manifest.append(dict(id=f'L{n}',voices=vs,seconds=len(audio)/24000,turns=turns))
+          assert len(manifest)==9
+          (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc32-nine-audio-review
+          path: rc32-review/
+          retention-days: 7

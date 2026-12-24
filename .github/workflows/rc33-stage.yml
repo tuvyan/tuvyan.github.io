@@ -1,8 +1,8 @@
-name: RC34 refined staging package
+name: RC34 navigation recovery and browser validation
 on:
   push:
     branches: [rc33-audio-integration]
-    paths: ['.github/workflows/rc33-stage.yml']
+    paths: ['.github/workflows/rc33-stage.yml', 'english-learning/ielts-practice/index.html']
 permissions:
   contents: read
   actions: read
@@ -23,12 +23,20 @@ jobs:
           run-id: 51646595379
           github-token: ${{ github.token }}
           path: batch
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc34-staging-review
+          run-id: 51649397025
+          github-token: ${{ github.token }}
+          path: baseline
       - name: Assemble and validate
         run: |
           mkdir -p staging/audio
           cp english-learning/ielts-practice/index.html staging/
           cp pilot/riverside.mp3 staging/audio/L1.mp3
           cp batch/L*.mp3 staging/audio/
+          for n in $(seq 1 10); do cmp staging/audio/L$n.mp3 baseline/audio/L$n.mp3; done
+          cp english-learning/ielts-practice/AUDIO-ATTRIBUTION.md staging/
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           for n in $(seq 1 10); do
@@ -53,8 +61,82 @@ jobs:
           assert len(list((p/'audio').glob('*.mp3')))==10
           (p/'validation.json').write_text(json.dumps({'tracks':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted((p/'audio').glob('*.mp3'))},'javascript_syntax':'passed','audio_decode':'passed','deployment':'not authorized'},indent=2))
           PY
+      - name: Reproduce original and run real Chrome regression
+        run: |
+          npm install --prefix /tmp/rc34-browser playwright@1.58.2 --no-audit --no-fund
+          export PLAYWRIGHT_MODULE=/tmp/rc34-browser/node_modules/playwright
+          export CHROME="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME" ]; then /tmp/rc34-browser/node_modules/.bin/playwright install --with-deps chromium; fi
+          cat > /tmp/rc34-browser-test.cjs <<'JS'
+          const {chromium}=require(process.env.PLAYWRIGHT_MODULE);
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),http=require('node:http');
+          const ids=['start','listening','reading','writing','speaking','language','games','progress'];
+          const selectors={start:'.skill-map',listening:'#listenSets .q',reading:'#readSets .q',writing:'#t1Sets .q',speaking:'#cueCard h3',language:'#langSets .q',games:'#gameArea [data-game]',progress:'#progBox table'};
+          const reports=[];
+          const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');const p=path.resolve('staging','.'+u.pathname);if(!p.startsWith(path.resolve('staging')+path.sep)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',p.endsWith('.mp3')?'audio/mpeg':'text/html; charset=utf-8');fs.createReadStream(p).pipe(res)});
+          async function run(b,url,label,{width=390,blocked=false,stale=false,nojs=false,strict=false,audio=false}={}){
+           const p=await b.newPage({viewport:{width,height:900},javaScriptEnabled:!nojs});p.setDefaultTimeout(5000);
+           const info={label,width,errors:[],failedResources:[],sections:{},audio:[]};
+           p.on('pageerror',e=>info.errors.push(e.message));p.on('requestfailed',r=>info.failedResources.push(r.url()+' '+r.failure()?.errorText));p.on('response',r=>{if(r.status()>=400)info.failedResources.push(r.status()+' '+r.url())});
+           if(blocked||stale)await p.addInitScript(({blocked,stale})=>{if(blocked&&window.speechSynthesis){Object.defineProperty(window.speechSynthesis,'getVoices',{value:()=>{throw Error('Simulated unavailable speech service')}});Object.defineProperty(window.speechSynthesis,'cancel',{value:()=>{throw Error('Simulated unavailable speech service')}})}if(stale)try{localStorage.setItem('tuvyanIELTSPracticeStudioV2',JSON.stringify({ans:null,write:null,speak:null,checked:null}));}catch{}},{blocked,stale});
+           try{
+            await p.goto(url,{waitUntil:'load'});
+            for(const id of ids){
+             await p.locator('nav [data-p="'+id+'"]').click();
+             info.sections[id]=await p.locator('#'+id).isVisible() && (nojs || await p.locator('#'+id+' '+selectors[id]).count()>0);
+            }
+            if(strict&&!nojs){
+             assert(await p.locator('html.studio-ready').count());
+             assert(await p.locator('#studio-recovery').isHidden());
+             assert(Object.values(info.sections).every(Boolean),JSON.stringify(info.sections));
+             assert.equal(await p.locator('#listenSets .q').count(),52);
+             assert.equal(await p.locator('#langSets .q').count(),72);
+             assert.equal(await p.locator('#readSets .q,#readExtra .q,#readLab3 .q,#readLab4 .q').count(),48);
+             assert.equal(await p.locator('#t1Sets .q,#t2Sets .q').count(),21);
+             await p.locator('nav [data-p="writing"]').click();await p.locator('#pad1').fill('This draft tests local writing persistence.');
+             await p.locator('nav [data-p="reading"]').click();await p.locator('[data-k="R8_23"]').selectOption('2');await p.locator('[data-check="R8"]').click();assert.equal(await p.locator('#sc_R8').innerText(),'1 / 5');
+             await p.reload();assert(await p.locator('#reading').isVisible());
+             await p.locator('nav [data-p="writing"]').click();assert.equal(await p.locator('#pad1').inputValue(),'This draft tests local writing persistence.');
+             await p.locator('nav [data-p="speaking"]').click();await p.locator('#cueNew').click();assert(await p.locator('#cueCard h3').innerText());
+             await p.locator('nav [data-p="games"]').click();await p.locator('[data-game]').first().click();assert(await p.locator('#gameArea').innerText());
+             if(audio){
+              await p.locator('nav [data-p="listening"]').click();await p.locator('#replayMode').check();
+              for(let i=1;i<=10;i++){
+               await p.locator('[data-play="L'+i+'"]').click();
+               await p.waitForFunction(id=>document.querySelector('#st_'+id).textContent.includes('Playing recorded audio'), 'L'+i,{timeout:12000});
+               info.audio.push('L'+i+' played');
+               await p.locator('#set_L'+i+' [data-stop]').click();
+              }
+             }
+             assert.deepEqual(info.errors,[]);assert.deepEqual(info.failedResources,[]);
+            }
+            if(strict&&nojs){assert(await p.locator('#studio-recovery').isVisible());assert(await p.locator('#reading').isVisible());}
+           }catch(e){info.testError=e.message;if(strict)throw e;}
+           finally{reports.push(info);console.log(JSON.stringify(info));await p.close();}
+          }
+          (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({executablePath:process.env.CHROME,headless:true,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});
+          try{
+           const before=pathToFileURL(path.resolve('baseline/index.html')).href;
+           const after=pathToFileURL(path.resolve('staging/index.html')).href;
+           await run(b,before,'original: normal');
+           await run(b,before,'original: speech service throws',{blocked:true});
+           await run(b,before,'original: stale stored data',{stale:true});
+           await run(b,before,'original: JavaScript disabled',{nojs:true});
+           await run(b,after,'fixed: desktop local',{width:1280,strict:true,audio:true});
+           await run(b,after,'fixed: mobile local',{strict:true});
+           await run(b,after,'fixed: speech service throws',{blocked:true,strict:true});
+           await run(b,after,'fixed: stale stored data',{stale:true,strict:true});
+           await run(b,after,'fixed: JavaScript disabled',{nojs:true,strict:true});
+           await run(b,'http://127.0.0.1:'+server.address().port+'/index.html','fixed: mobile HTTP',{strict:true,audio:true});
+          }finally{fs.writeFileSync('staging/browser-validation.json',JSON.stringify(reports,null,2));await b.close();server.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/rc34-browser-test.cjs
+      - name: Package verified offline review
+        run: |
+          printf '%s\n' 'Extract the entire ZIP before opening index.html in Chrome. Keep audio/ beside index.html. Private staging only: licensing pending; do not redistribute.' > staging/README.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: rc34-staging-review
+          name: rc34-navigation-fixed-review
           path: staging/
           retention-days: 7

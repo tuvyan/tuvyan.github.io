@@ -1,0 +1,51 @@
+name: RC32 offline listening review
+on:
+  push:
+    branches: [rc32-batch-audio]
+    paths: ['.github/workflows/rc32-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc31-riverside-review
+          run-id: 51610974819
+          github-token: ${{ github.token }}
+          path: pilot
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc32-nine-audio-review
+          run-id: 51646595379
+          github-token: ${{ github.token }}
+          path: batch
+      - name: Build offline reviewer
+        run: |
+          mkdir -p review
+          python - <<'PY'
+          import pathlib,json,base64,html,hashlib
+          titles=['Riverside Sports Centre','Museum map','Student discussion','Academic lecture','Booking corrections','Short talk','Photography workshop','Community festival','Research discussion','Campus heat lecture']
+          manifest=json.loads(pathlib.Path('batch/manifest.json').read_text())
+          assert len(manifest)==9
+          sections=[]
+          for n,title in enumerate(titles,1):
+              p=pathlib.Path('pilot/riverside.mp3' if n==1 else f'batch/L{n}.mp3')
+              raw=p.read_bytes()
+              assert len(raw)>1000
+              data=base64.b64encode(raw).decode()
+              assert base64.b64decode(data)==raw
+              turns=json.loads(pathlib.Path('pilot/transcript.json').read_text()) if n==1 else manifest[n-2]['turns']
+              transcript=''.join('<p><b>'+html.escape(t[0] if n==1 else t['who'])+':</b> '+html.escape(t[1] if n==1 else t['text'])+'</p>' for t in turns)
+              sections.append(f'<section><h2>L{n} · {title}</h2><audio controls preload="none" src="data:audio/mpeg;base64,{data}"></audio><p><label>Speed <select onchange="this.closest(\'section\').querySelector(\'audio\').playbackRate=Number(this.value)"><option>0.75</option><option selected>1</option><option>1.25</option></select></label></p><details><summary>Transcript</summary>{transcript}</details></section>')
+          page='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ELOQUVIA RC32 Audio Review</title><style>body{font:17px system-ui;background:#f4f3ff;color:#202039;max-width:850px;margin:auto;padding:20px}section{background:white;padding:18px;margin:16px 0;border-radius:14px}audio{width:100%}h1{color:#5142a0}h2{font-size:1.15em}</style><h1>ELOQUVIA · RC32 Listening Review</h1><p>Ten original listening recordings. Offline review only. Synthetic Kokoro voices. Check pronunciation, clarity and speaker distinction.</p>'+''.join(sections)+'</html>'
+          pathlib.Path('review/RC32-Full-Listening-Audio-Review.html').write_text(page)
+          assert page.count('<audio controls')==10
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc32-full-offline-review
+          path: review/
+          retention-days: 7

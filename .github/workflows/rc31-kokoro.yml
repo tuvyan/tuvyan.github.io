@@ -1,0 +1,53 @@
+name: RC31 Kokoro audio pilot
+on:
+  push:
+    branches: [rc31-kokoro-audio]
+    paths: ['.github/workflows/rc31-kokoro.yml']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          pip install 'kokoro==0.9.4' soundfile numpy
+      - name: Generate original dialogue
+        run: |
+          mkdir -p rc31-review
+          python - <<'PY'
+          import re, json, pathlib, numpy as np, soundfile as sf
+          from kokoro import KPipeline
+          source=pathlib.Path('english-learning/ielts-practice/index.html').read_text()
+          block=source.split('const L1=[',1)[1].split('const L2=',1)[0]
+          pattern=r'\{who:("(?:[^"\\]|\\.)*"),v:[RC],text:("(?:[^"\\]|\\.)*")(?:,say:("(?:[^"\\]|\\.)*"))?\}'
+          turns=[(json.loads(w),json.loads(s or t)) for w,t,s in re.findall(pattern,block)]
+          assert len(turns)==13, turns
+          pipeline=KPipeline(lang_code='b',repo_id='hexgrad/Kokoro-82M')
+          chunks=[]
+          for who, line in turns:
+              voice='bf_emma' if who=='Receptionist' else 'bm_george'
+              segments=[np.asarray(audio,dtype=np.float32) for _,_,audio in pipeline(line,voice=voice,speed=1.0)]
+              assert segments and all(np.isfinite(a).all() and a.size>0 for a in segments)
+              chunks.extend(segments)
+              chunks.append(np.zeros(8400,dtype=np.float32))
+          audio=np.concatenate(chunks)
+          assert 30 < len(audio)/24000 < 240
+          sf.write('rc31-review/riverside.wav',audio,24000)
+          pathlib.Path('rc31-review/transcript.json').write_text(json.dumps(turns,ensure_ascii=False,indent=2))
+          PY
+          ffmpeg -v error -i rc31-review/riverside.wav -codec:a libmp3lame -b:a 128k rc31-review/riverside.mp3
+          ffmpeg -v error -i rc31-review/riverside.mp3 -f null -
+          ffprobe -v error -show_format -show_streams rc31-review/riverside.mp3 > rc31-review/technical-report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc31-riverside-review
+          path: rc31-review/
+          retention-days: 7

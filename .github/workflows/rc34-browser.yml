@@ -58,6 +58,25 @@ jobs:
                 assert(result>0);
                 console.log('Track '+i+' metadata OK');
               }
+              await page.locator('nav [data-p="listening"]').first().click();
+              for(const [i,v] of ['Hartley','07700 915238','off-peak','24','neighbour','Thursday'].entries()) await page.locator('[data-k="L1_'+(i+1)+'"]').fill(v);
+              await page.locator('[data-check="L1"]').click();
+              assert.equal(await page.locator('#sc_L1').innerText(),'6 / 6');
+              await page.locator('[data-k="L1_1"]').fill('wrong');
+              await page.locator('[data-check="L1"]').click();
+              assert.equal(await page.locator('#sc_L1').innerText(),'5 / 6');
+              console.log('PASS: correct and incorrect answer scoring');
+              for(const width of [360,390,768,1280]){
+                await page.setViewportSize({width,height:844});
+                const sizes=await page.evaluate(()=>({actual:document.documentElement.scrollWidth,viewport:innerWidth}));
+                assert(sizes.actual<=sizes.viewport+1,JSON.stringify(sizes));
+                console.log('PASS: no horizontal overflow at '+width);
+              }
+              await page.locator('#replayMode').check();
+              await page.route('**/audio/L1.mp3',route=>route.abort());
+              await page.locator('[data-play="L1"]').click();
+              await page.waitForFunction(()=>/unavailable|browser narration/i.test(document.getElementById('st_L1').textContent));
+              console.log('PASS: unavailable recording fallback status');
               assert.deepEqual(errors,[]);
               console.log('PASS: mobile Chromium playback, practice controls, exam replay, navigation, all ten audio metadata checks');
             }finally{await browser.close();}

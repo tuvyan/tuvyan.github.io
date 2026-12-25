@@ -1,0 +1,64 @@
+name: RC34 browser regression
+on:
+  push:
+    branches: [rc33-audio-integration]
+    paths: ['.github/workflows/rc34-browser.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc34-staging-review
+          run-id: 51649397025
+          github-token: ${{ github.token }}
+          path: staging
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Browser regression
+        run: |
+          python -m http.server 8765 --directory staging > /tmp/rc34-server.log 2>&1 &
+          cat > regression.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+            try{
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.addInitScript(()=>{const Original=window.Audio;window.Audio=function(...args){const a=new Original(...args);window.testAudio=a;return a;};});
+              await page.goto('http://127.0.0.1:8765/index.html#listening');
+              await page.waitForSelector('[data-play="L1"]');
+              assert.equal(await page.locator('[data-play^="L"]').count(),10);
+              assert(await page.locator('[data-pause-recording="L1"]').isDisabled());
+              assert(await page.locator('[data-recording-speed="L1"]').isDisabled());
+              await page.locator('#replayMode').check();
+              await page.locator('[data-recording-speed="L1"]').selectOption('1.25');
+              await page.locator('[data-play="L1"]').click();
+              await page.waitForFunction(()=>window.testAudio?.currentTime>0.2);
+              assert.equal(await page.evaluate(()=>window.testAudio.playbackRate),1.25);
+              await page.locator('[data-pause-recording="L1"]').click();
+              assert(await page.evaluate(()=>window.testAudio.paused));
+              await page.locator('[data-pause-recording="L1"]').click();
+              await page.waitForFunction(()=>!window.testAudio.paused);
+              await page.locator('#replayMode').uncheck();
+              assert.equal(await page.evaluate(()=>window.testAudio.playbackRate),1);
+              await page.locator('[data-play="L1"]').click();
+              assert.match(await page.locator('#st_L1').innerText(),/Already played/);
+              await page.evaluate(()=>location.hash='reading');
+              await page.waitForFunction(()=>window.testAudio.paused);
+              for(let i=1;i<=10;i++){
+                const result=await page.evaluate(async i=>{const a=new Audio('audio/L'+i+'.mp3');return await new Promise((resolve,reject)=>{a.onloadedmetadata=()=>resolve(a.duration);a.onerror=()=>reject(Error('audio '+i));a.load();});},i);
+                assert(result>0);
+                console.log('Track '+i+' metadata OK');
+              }
+              assert.deepEqual(errors,[]);
+              console.log('PASS: mobile Chromium playback, practice controls, exam replay, navigation, all ten audio metadata checks');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1);});
+          JS
+          node regression.cjs

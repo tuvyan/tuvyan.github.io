@@ -17,7 +17,9 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng ffmpeg
-          pip install kokoro==0.9.4 soundfile
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile 'spacy>=3.8,<3.9'
+          pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
       - run: |
           mkdir -p pilot
           python - <<'PY'

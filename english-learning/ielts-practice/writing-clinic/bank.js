@@ -752,7 +752,7 @@ const CLINICS = [
         "A introduces a singular countable network; access is uncountable in this context."
       ],
       [
-        "Choose the correct sentence.",
+        "Which sentence has correct subject–verb agreement with a plural subject?",
         [
           "The results suggests an improvement.",
           "The results suggest an improvement.",

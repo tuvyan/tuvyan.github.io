@@ -14,9 +14,9 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.route('**/english-learning/ielts-practice/index.html',async route=>{
  const html=fs.readFileSync('english-learning/ielts-practice/index.html','utf8');
  assert(html.includes('const RECORDED_TRACKS={}'));
- await route.fulfill({contentType:'text/html',body:html.replace('const RECORDED_TRACKS={}','const RECORDED_TRACKS={L1:"rc39-test.mp3",L2:"rc39-missing.wav"}')});
+ await route.fulfill({contentType:'text/html',body:html.replace('const RECORDED_TRACKS={}','const RECORDED_TRACKS='+JSON.stringify(Object.fromEntries(Array.from({length:10},(_,i)=>['L'+(i+1),'rc39-test-'+(i+1)+'.mp3']))))});
  });
- await page.route('**/rc39-test.mp3',async route=>{
+ await page.route('**/rc39-test-*.mp3',async route=>{
  const body=fs.readFileSync(process.env.RC39_SAMPLE||'/tmp/rc39-test.mp3');
  const range=route.request().headers().range;
  const m=range&&/^bytes=(\d+)-(\d*)$/.exec(range);
@@ -29,6 +29,9 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.route('**/rc39-missing.wav',route=>route.fulfill({status:404,body:'missing'}));
  await page.goto('http://127.0.0.1:8765/english-learning/ielts-practice/index.html#listening');
  await page.locator('nav button[data-p="listening"]').click();
+ assert((await page.locator('#ttsInfo').textContent()).includes('AI-generated voices'));
+ assert.equal(await page.locator('#listeningVoiceSettings').isVisible(),false);
+ assert.equal(await page.locator('#listening .q').count(),52);
  await page.locator('[data-play="L1"]').click();
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Playing recorded'));
  try{await page.waitForFunction(()=>activeRecording&&activeRecording.audio.currentTime>0.15,{},{timeout:10000});}catch(e){console.error('Media diagnostics',await page.evaluate(()=>{const a=activeRecording?.audio;return {status:document.querySelector('#st_L1').textContent,paused:a?.paused,readyState:a?.readyState,networkState:a?.networkState,duration:a?.duration,currentTime:a?.currentTime,error:a?.error?.message,format:new Audio().canPlayType('audio/mpeg')}}));throw e;}
@@ -44,11 +47,19 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  // Use an actual decoded track; seek near the end to exercise the native ended event without waiting a full minute.
  await page.evaluate(()=>{const a=activeRecording.audio;a.currentTime=Math.max(0,a.duration-1)});
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Finished'),{},{timeout:30000});
+ for(let i=2;i<=10;i++){
+   const id='L'+i;
+   await page.locator('[data-play="'+id+'"]').click();
+   await page.waitForFunction(id=>document.querySelector('#st_'+id).textContent.includes('Playing recorded'),id);
+   await page.waitForFunction(()=>activeRecording&&activeRecording.audio.currentTime>0.05);
+   await page.locator('#set_'+id+' [data-stop]').click();
+ }
+ await page.evaluate(()=>{RECORDED_TRACKS.L2='rc39-missing.wav'});
  await page.locator('[data-play="L2"]').click();
  await page.waitForFunction(()=>document.querySelector('#st_L2').textContent.includes('Recording unavailable'));
  assert.deepEqual(errors,[]);
  assert.equal(await page.locator('#set_L1 .q').count(),6);
- console.log(name+': play, stop, replay, native finish, missing file passed; no page errors');
+ console.log(name+': all ten fixture routes, play, stop, replay, native finish, missing file passed; no page errors');
  }catch(e){failures++;console.error(name+' FAILED',e);}finally{await browser.close();}
 }
 if(failures)process.exitCode=1;

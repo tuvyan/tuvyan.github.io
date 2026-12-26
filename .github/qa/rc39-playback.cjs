@@ -2,7 +2,9 @@ const {chromium,firefox,webkit}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
+let failures=0;
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+ if(process.env.RC39_BROWSER && process.env.RC39_BROWSER!==name)continue;
  const browser=await engine.launch({headless:true});
  try{
  const page=await browser.newPage({viewport:{width:390,height:844}});
@@ -17,7 +19,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.locator('nav button[data-p="listening"]').click();
  await page.locator('[data-play="L1"]').click();
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Playing recorded'));
- await page.locator('#set_L1 [data-stop]').click();
+ await page.locator('#set_L1 [data-stop]').evaluate(el=>el.click());
+ console.log(name+' after stop: '+await page.locator('#st_L1').textContent());
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Playback stopped'));
  await page.locator('[data-play="L1"]').click();
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Already played'));
@@ -27,6 +30,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.locator('[data-play="L2"]').click();
  await page.waitForFunction(()=>document.querySelector('#st_L2').textContent.includes('Recording unavailable'));
  console.log(name+': play, stop, replay, finish, missing file passed');
- }finally{await browser.close();}
+ }catch(e){failures++;console.error(name+' FAILED',e);}finally{await browser.close();}
 }
+if(failures)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exit(1)});

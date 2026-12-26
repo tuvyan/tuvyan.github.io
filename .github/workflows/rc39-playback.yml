@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   playback:
     runs-on: ubuntu-24.04
@@ -15,11 +16,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc39-full-bank-review-only
+          run-id: 51906029348
+          github-token: ${{ github.token }}
+          path: /tmp/rc39-bank
       - run: |
           npm install --no-save --package-lock=false playwright@1.58.2
           npx playwright install --with-deps chromium firefox webkit
           sudo apt-get install -y ffmpeg
-          ffmpeg -v error -f lavfi -i sine=frequency=440:duration=4 -ar 24000 /tmp/rc39-test.wav
+          source=$(find /tmp/rc39-bank -iname '*.mp3' | sort | head -n 1)
+          test -n "$source"
+          ffmpeg -v error -i "$source" -t 8 -c:a libmp3lame -b:a 96k /tmp/rc39-test.mp3
+          ffprobe -v error -show_entries format=duration /tmp/rc39-test.mp3
       - run: |
           python3 -m http.server 8765 > /tmp/rc39-http.log 2>&1 &
           for i in $(seq 1 20); do

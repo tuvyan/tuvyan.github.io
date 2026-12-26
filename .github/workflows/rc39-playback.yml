@@ -68,6 +68,17 @@ jobs:
           export HOME=/tmp/rc39-home
           mkdir -p "$HOME"
           chmod 700 "$HOME"
+          if [ "$RC39_BROWSER" = "firefox" ]; then
+            if ! command -v pulseaudio >/dev/null; then
+              apt-get update -qq
+              apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+            fi
+            # A private virtual sink allows the actual MP3 decoding clock to run in headless CI.
+            pulseaudio --system --daemonize=yes --disallow-exit --exit-idle-time=-1 --load="module-native-protocol-unix socket=/tmp/rc39-pulse.sock auth-anonymous=1" --load="module-null-sink sink_name=rc39_null"
+            export PULSE_SERVER=unix:/tmp/rc39-pulse.sock
+            pactl set-default-sink rc39_null
+            pactl list short sinks
+          fi
           python3 -m http.server 8765 > /tmp/rc39-http.log 2>&1 &
           for i in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:8765/english-learning/ielts-practice/index.html >/dev/null; then break; fi

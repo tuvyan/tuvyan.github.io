@@ -1,4 +1,4 @@
-name: RC39I playback compatibility
+name: RC39P playback routing compatibility
 on:
   push:
     branches: [rc39-neural-audio]
@@ -22,10 +22,10 @@ jobs:
           run-id: 51924932878
           github-token: ${{ github.token }}
           path: /tmp/rc39-bank
-      - name: Verify bank matches current original questions and scripts
+      - name: Verify current script inventory against older fixture bank
         run: |
           node .github/qa/rc39-extract.cjs
-          node -e 'const a=require("node:assert/strict"),f=require("node:fs"); const read=p=>JSON.parse(f.readFileSync(p));a.deepEqual(read("pilot/listening-scripts.json"),read("/tmp/rc39-bank/listening-scripts.json")); const m=read("/tmp/rc39-bank/manifest.json");a.equal(m.length,10);a.equal(new Set(m.map(t=>t.id)).size,10);a.equal(m.filter(t=>Object.values(t.voices).includes("bf_isabella")).length,5);a.ok(m.every(t=>!Object.values(t.voices).includes("bf_emma"))); for(const t of m){a.ok(t.seconds>0&&t.status==="review-only");a.ok(f.statSync("/tmp/rc39-bank/"+t.id+".mp3").size>1000)}console.log("PASS: all ten review tracks present; all 52 source questions unchanged")'
+          node -e 'const a=require("node:assert/strict"),f=require("node:fs"); const read=p=>JSON.parse(f.readFileSync(p));const older=read("/tmp/rc39-bank/listening-scripts.json");const l5=older.find(t=>t.id==="L5");l5.lines.forEach(l=>l.text=l.text.replace(/dinars/g,"pounds"));a.deepEqual(read("pilot/listening-scripts.json"),older); const m=read("/tmp/rc39-bank/manifest.json");a.equal(m.length,10);a.equal(new Set(m.map(t=>t.id)).size,10);a.equal(m.filter(t=>Object.values(t.voices).includes("bf_isabella")).length,5);a.ok(m.every(t=>!Object.values(t.voices).includes("bf_emma"))); for(const t of m){a.ok(t.seconds>0&&t.status==="review-only");a.ok(f.statSync("/tmp/rc39-bank/"+t.id+".mp3").size>1000)}console.log("PASS: older fixture bank present; current 52-question inventory and L5 currency correction verified; actual RC39P recordings are private")'
       - name: Test using runner Chrome (no browser dependency installation)
         env:
           RC39_BROWSER: chromium

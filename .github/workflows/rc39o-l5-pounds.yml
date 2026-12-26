@@ -1,0 +1,61 @@
+name: RC39O L5 pounds correction
+on:
+  push:
+    branches: [rc39-neural-audio]
+    paths: ['.github/workflows/rc39o-l5-pounds.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  correction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/qa/rc39-extract.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile 'spacy>=3.8,<3.9'
+          pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Render corrected male turn with natural sentence and clause pauses
+        run: |
+          python - <<'PY'
+          import json,numpy as np,soundfile as sf
+          from pathlib import Path
+          from kokoro import KPipeline
+          source=json.load(open('pilot/listening-scripts.json'))
+          t=next(x for x in source if x['id']=='L5')
+          line=t['lines'][1]
+          plan=[
+            ("It was, but the teacher is away.",.98,310),
+            ("The workshop will be on Wednesday instead.",1.0,320),
+            ("We normally use room two oh one, but it is being painted, so go to room two oh four.",.97,350),
+            ("Bring a notebook.",.98,260),
+            ("A laptop is optional.",1.0,330),
+            ("The usual fee is fifteen pounds, but if you register today you will pay twelve.",.97,0),
+          ]
+          assert ' '.join(x[0] for x in plan)==line['text'] and 'dinars' not in line['text']
+          pipe=KPipeline(lang_code='a')
+          sr=24000;chunks=[]
+          for phrase,speed,gap in plan:
+              parts=[np.asarray(a,dtype=np.float32) for _,_,a in pipe(phrase,voice='am_michael',speed=speed)]
+              a=np.concatenate(parts)
+              active=np.flatnonzero(np.abs(a)>max(.0001,float(np.max(np.abs(a)))*.005))
+              assert len(active) and np.isfinite(a).all()
+              chunks.append(a[max(0,active[0]-1080):min(len(a),active[-1]+1081)])
+              if gap:chunks.append(np.zeros(round(gap*sr/1000),dtype=np.float32))
+          a=np.concatenate(chunks)
+          out=Path('rc39o');out.mkdir(exist_ok=True)
+          sf.write(out/'L5-1.wav',a,sr)
+          json.dump({'status':'private-review-only','track':t,'voice':'am_michael','phrasing_plan':plan,'seconds':len(a)/sr},open(out/'manifest.json','w'),ensure_ascii=False,indent=2)
+          PY
+          ffmpeg -v error -i rc39o/L5-1.wav -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc39o-l5-pounds-review-only
+          path: rc39o/

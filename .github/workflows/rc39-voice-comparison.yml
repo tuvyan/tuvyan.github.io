@@ -1,0 +1,62 @@
+name: RC39H female voice comparison
+on:
+  push:
+    branches: [rc39-neural-audio]
+    paths: ['.github/workflows/rc39-voice-comparison.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/qa/rc39-extract.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile 'spacy>=3.8,<3.9'
+          pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - run: |
+          mkdir -p comparison
+          python - <<'PY'
+          import json, re, numpy as np, soundfile as sf
+          from html import unescape
+          from kokoro import KPipeline
+          pipes={c:KPipeline(lang_code=c) for c in ('a','b')}
+          track=next(t for t in json.load(open('pilot/listening-scripts.json')) if t['id']=='L1')
+          lines=track['lines']
+          manifest=[]
+          for label,voice,rate,pause in [('baseline','bf_emma',1,0.4),('emma-rhythm','bf_emma',0.97,0.28),('isabella','bf_isabella',1,0.28)]:
+              chunks=[]
+              for line in lines:
+                  female=line['role']=='A'
+                  text=unescape(re.sub(r'<[^>]+>','',line['text']))
+                  speed=float(line['rate'])*(rate if female else 1)
+                  segments=[np.asarray(audio) for _,_,audio in pipes['b' if female else 'a'](text,voice=voice if female else 'am_michael',speed=speed)]
+                  assert segments and all(x.size and np.isfinite(x).all() for x in segments)
+                  chunks.extend(segments)
+                  chunks.append(np.zeros(int(24000*(pause if female else 0.4))))
+              audio=np.concatenate(chunks)
+              assert np.max(np.abs(audio))>0.001
+              sf.write('comparison/'+label+'.wav',audio,24000)
+              manifest.append(dict(label=label,female=voice,male='am_michael',female_speed_factor=rate,female_pause=pause,seconds=len(audio)/24000,status='review-only'))
+          json.dump(manifest,open('comparison/manifest.json','w'),indent=2)
+          json.dump(track,open('comparison/script.json','w'),indent=2)
+          PY
+          for f in comparison/*.wav; do
+            ffmpeg -v error -i "$f" -af loudnorm=I=-18:TP=-2:LRA=7 -ar 24000 -b:a 96k "${f%.wav}.mp3"
+            ffmpeg -v error -i "${f%.wav}.mp3" -f null -
+          done
+          test "$(find comparison -name '*.mp3' | wc -l)" -eq 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc39h-female-voice-comparison-review-only
+          path: |
+            comparison/*.mp3
+            comparison/*.json

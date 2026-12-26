@@ -7,30 +7,63 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: rc39-playback-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  playback:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - uses: actions/download-artifact@v4
         with:
           name: rc39-full-bank-review-only
           run-id: 51906029348
           github-token: ${{ github.token }}
           path: /tmp/rc39-bank
-      - run: |
+      - name: Verify bank matches current original questions and scripts
+        run: |
+          node .github/qa/rc39-extract.cjs
+          node -e 'const a=require("node:assert/strict"),f=require("node:fs"); const read=p=>JSON.parse(f.readFileSync(p));a.deepEqual(read("pilot/listening-scripts.json"),read("/tmp/rc39-bank/listening-scripts.json")); const m=read("/tmp/rc39-bank/manifest.json");a.equal(m.length,10); for(const t of m){a.ok(t.seconds>0&&t.status==="review-only");a.ok(f.statSync("/tmp/rc39-bank/"+t.id+".mp3").size>1000)}console.log("PASS: all ten review tracks present; all 52 source questions unchanged")'
+      - name: Test using runner Chrome (no browser dependency installation)
+        env:
+          RC39_BROWSER: chromium
+          RC39_CHROME_BIN: /usr/bin/google-chrome
+          RC39_SAMPLE: /tmp/rc39-bank/L1.mp3
+        run: |
           npm install --no-save --package-lock=false playwright@1.58.2
-          npx playwright install --with-deps chromium firefox webkit
-          sudo apt-get install -y ffmpeg
-          source=$(find /tmp/rc39-bank -iname '*.mp3' | sort | head -n 1)
-          test -n "$source"
-          ffmpeg -v error -i "$source" -t 8 -c:a libmp3lame -b:a 96k /tmp/rc39-test.mp3
-          ffprobe -v error -show_entries format=duration /tmp/rc39-test.mp3
-      - run: |
+          python3 -m http.server 8765 > /tmp/rc39-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/english-learning/ielts-practice/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node .github/qa/rc39-playback.cjs
+  cross-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+      options: --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc39-full-bank-review-only
+          run-id: 51906029348
+          github-token: ${{ github.token }}
+          path: /tmp/rc39-bank
+      - name: Test in preconfigured Playwright browser container
+        env:
+          RC39_BROWSER: ${{ matrix.browser }}
+          RC39_SAMPLE: /tmp/rc39-bank/L1.mp3
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          test -s "$RC39_SAMPLE"
           python3 -m http.server 8765 > /tmp/rc39-http.log 2>&1 &
           for i in $(seq 1 20); do
             if curl -fsS http://127.0.0.1:8765/english-learning/ielts-practice/index.html >/dev/null; then break; fi

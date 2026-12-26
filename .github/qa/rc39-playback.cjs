@@ -5,12 +5,12 @@ const fs=require('node:fs');
 let failures=0;
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  if(process.env.RC39_BROWSER && process.env.RC39_BROWSER!==name)continue;
- // Headless Linux Firefox needs a functioning audio output even for automated decode checks.
- if(name==='firefox'){fs.writeFileSync(process.env.HOME+'/.asoundrc','pcm.!default { type null }\n');}
- const browser=await engine.launch({headless:true,...(name==='firefox'?{firefoxUserPrefs:{'media.cubeb.backend':'alsa'}}:{}),...(name==='chromium'&&process.env.RC39_CHROME_BIN?{executablePath:process.env.RC39_CHROME_BIN,args:['--no-sandbox']}: {})});
+ const browser=await engine.launch({headless:true,...(name==='chromium'&&process.env.RC39_CHROME_BIN?{executablePath:process.env.RC39_CHROME_BIN,args:['--no-sandbox']}: {})});
  try{
  const page=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{const Orig=window.Audio;window.Audio=function(...args){const a=new Orig(...args);a.addEventListener('error',()=>console.error('Native audio error',a.error?.code,a.error?.message));return a};window.Audio.prototype=Orig.prototype;});
+ page.on('console',m=>{if(m.type()==='error'&&m.text().includes('Native audio error'))console.log(m.text())});
  await page.route('**/english-learning/ielts-practice/index.html',async route=>{
  const html=fs.readFileSync('english-learning/ielts-practice/index.html','utf8');
  assert(html.includes('const RECORDED_TRACKS={}'));

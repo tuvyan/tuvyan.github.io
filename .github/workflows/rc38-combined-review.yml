@@ -1,0 +1,52 @@
+name: RC38 combined IELTS staging QA
+on:
+  push:
+    branches: [rc38-writing-clinic]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/rc38-writing-clinic'
+    strategy:
+      fail-fast: false
+      matrix:
+        rc: [36, 37, 38]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            english-learning/ielts-practice
+            .github
+          filter: blob:none
+      - name: Install free browser test harness
+        run: npm install --prefix /tmp/rc38-browser playwright@1.58.2
+      - name: Validate in Chrome (no deployment)
+        env:
+          NODE_PATH: /tmp/rc38-browser/node_modules
+          RC: ${{ matrix.rc }}
+        run: |
+          mkdir -p /tmp/rc${RC}-review
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/rc38-http.log 2>&1 &
+          if [ "$RC" = "38" ]; then
+            node .github/qa/rc38-writing.cjs
+          else
+            python3 - <<'PY'
+          from pathlib import Path
+          import os
+          rc = os.environ['RC']
+          s = next(Path('.github/workflows').glob(f'rc{rc}-*')).read_text()
+          test = s.split("node <<'JS'\n")[1].split("\n          JS")[0]
+          Path(f'/tmp/rc{rc}-test.cjs').write_text('\n'.join(line[10:] for line in test.splitlines()))
+          PY
+            node /tmp/rc${RC}-test.cjs
+          fi
+      - name: Upload review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RC${{ matrix.rc }}-combined-review
+          path: /tmp/rc${{ matrix.rc }}-review/
+          if-no-files-found: warn

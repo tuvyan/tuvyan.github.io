@@ -70,6 +70,46 @@ const CLINICS = [
         ],
         2,
         "An overview highlights the overall process, with specific stages explained later."
+      ],
+      [
+        "A table lists exports in tonnes: A 120, B 80. Which is correct?",
+        [
+          "A exported 40 tonnes more than B.",
+          "A exported 40% more than B.",
+          "B exported twice as much as A."
+        ],
+        0,
+        "120 − 80 = 40 tonnes; relative difference is 50% of B."
+      ],
+      [
+        "Water use rose from 50 to 75 litres per day. Which phrase matches?",
+        [
+          "It rose by 75 litres.",
+          "It rose by 50%.",
+          "It doubled."
+        ],
+        1,
+        "The increase is 25 litres, or half the initial value."
+      ],
+      [
+        "A map shows a car park replaced by a garden. Which tense fits completed changes between 2000 and 2020?",
+        [
+          "A garden will replace the car park.",
+          "A garden replaces the car park every day.",
+          "The car park was replaced by a garden."
+        ],
+        2,
+        "Use the past passive for a completed change."
+      ],
+      [
+        "A line chart has monthly data for three products. What belongs in the details?",
+        [
+          "Group similar trends and cite representative figures.",
+          "Copy every point in chronological order.",
+          "Describe which product you prefer."
+        ],
+        0,
+        "Grouping and representative evidence make comparisons clear."
       ]
     ],
     "drills": [
@@ -86,6 +126,13 @@ const CLINICS = [
         "Use accurate units and distinguish changes from final levels.",
         "Wind generation tripled to 45 GWh, while solar rose sixfold to 30 GWh. Gas declined slightly to 55 GWh but remained the largest source in 2020.",
         240
+      ],
+      [
+        "Data grouping",
+        "Monthly water use (litres): January A 120, B 90; June A 160, B 88; December A 130, B 85. Write an overview and two supporting comparisons.",
+        "Identify the peak, relative level and B's smaller change; retain units.",
+        "Overall, A used more water throughout, peaking in June, whereas B declined slightly. A rose from 120 litres in January to 160 in June before falling to 130 in December. B decreased steadily from 90 to 85 litres.",
+        300
       ]
     ]
   },
@@ -159,6 +206,46 @@ const CLINICS = [
         ],
         0,
         "The second question needs a reasoned answer."
+      ],
+      [
+        "‘To what extent do you agree?’ Which thesis responds directly?",
+        [
+          "The topic has been debated.",
+          "I agree to a large extent, although exceptions are needed for rural schools.",
+          "There are several opinions."
+        ],
+        1,
+        "State the degree of agreement; exceptions can qualify the position."
+      ],
+      [
+        "Which is a relevant consequence of public libraries offering free internet?",
+        [
+          "Users may access job applications without buying a home connection.",
+          "Libraries were built in many centuries.",
+          "The internet is an interesting invention."
+        ],
+        0,
+        "The consequence directly supports the access argument."
+      ],
+      [
+        "A prompt asks how to reduce traffic. Which solution is sufficiently specific?",
+        [
+          "People should try harder.",
+          "Traffic is a huge problem.",
+          "Increase bus frequency on busy commuter routes."
+        ],
+        2,
+        "Specify an action connected to the problem."
+      ],
+      [
+        "Which conclusion avoids a new argument?",
+        [
+          "To sum up, I favour frequent buses because they can improve access and reduce dependence on cars.",
+          "Finally, schools should change their curriculum.",
+          "We should also build airports, a point not discussed earlier."
+        ],
+        0,
+        "A conclusion synthesises the position already supported."
       ]
     ],
     "drills": [
@@ -166,7 +253,7 @@ const CLINICS = [
         "Two-part task",
         "Many adults now learn new skills online. Why has this become common, and is this a positive development? Write a thesis and two topic sentences.",
         "Address both questions and make an explicit evaluation.",
-        "Online learning has grown because it is flexible and widely accessible, and I regard this as broadly positive if courses are reliable. Firstly, flexible schedules allow adults to study alongside work. Secondly, affordable courses can widen access to professional development.",
+        "Online learning has grown because it is flexible and widely accessible, and I regard this as broadly positive if courses are reliable. Flexible schedules allow adults to study alongside work. Affordable courses can also widen access to professional development.",
         240
       ],
       [
@@ -174,6 +261,13 @@ const CLINICS = [
         "Some believe cities should invest in public transport; others prefer new roads. Discuss both views and give your own opinion. Plan a thesis and two body-paragraph claims.",
         "Mention both perspectives and your position, without inventing statistics.",
         "New roads can improve access where public transport is limited, but I favour investment in reliable buses and rail in densely populated areas. Road expansion may benefit freight and poorly connected districts. Public transport, however, can move more people within limited urban space.",
+        300
+      ],
+      [
+        "Position and support",
+        "Some argue that universities should require community service for graduation. To what extent do you agree? Draft a qualified thesis and one reason with an example.",
+        "Give a clear degree of agreement, a relevant reason and a realistic example.",
+        "I agree to a limited extent: community service can complement academic study, but requirements should accommodate students who already work or provide care. For example, students could contribute to local literacy projects within a flexible schedule, gaining experience while supporting the community.",
         300
       ]
     ]
@@ -248,6 +342,46 @@ const CLINICS = [
         ],
         0,
         "The sentence connects the support back to the paragraph's central point."
+      ],
+      [
+        "Which evidence best develops a claim about digital textbooks being easier to update?",
+        [
+          "Publishers can correct errors and release revised chapters without replacing printed copies.",
+          "Students like colours.",
+          "Textbooks have pages."
+        ],
+        0,
+        "The explanation shows the mechanism behind easier updates."
+      ],
+      [
+        "Which sentence is a qualification rather than a new topic?",
+        [
+          "The school was built in 1992.",
+          "However, online access depends on reliable connectivity.",
+          "Many people play football."
+        ],
+        1,
+        "The limitation directly relates to online access."
+      ],
+      [
+        "Which sentence should follow a claim about affordable childcare increasing workforce participation?",
+        [
+          "There are many jobs.",
+          "Childcare centres have different names.",
+          "Reduced fees may enable parents to accept paid work without spending most of their earnings on care."
+        ],
+        2,
+        "It explains how affordability affects employment decisions."
+      ],
+      [
+        "Which paragraph has one controlling idea?",
+        [
+          "A claim about recycling followed by how accessible bins improve collection and an example.",
+          "A claim about recycling followed by tourism and school exams.",
+          "Three unrelated facts about transport."
+        ],
+        0,
+        "Supporting sentences should develop the same main idea."
       ]
     ],
     "drills": [
@@ -264,6 +398,13 @@ const CLINICS = [
         "Replace repetition with mechanism, example and consequence.",
         "Public libraries make educational resources accessible to people who cannot afford personal subscriptions or books. A job seeker, for example, can use a library computer to prepare applications and access training materials. By offering such services at little or no cost, libraries can reduce barriers to learning and employment.",
         240
+      ],
+      [
+        "Evidence workshop",
+        "Develop a 60–90 word paragraph explaining why schools might teach basic financial literacy. Include a specific example and an appropriate limitation.",
+        "Connect claim, explanation and example; do not invent statistics.",
+        "Basic financial literacy can help students make informed decisions when they begin earning money. For example, learners who practise preparing a monthly budget may be better equipped to compare regular expenses with their income. Such instruction can also explain the cost of borrowing. However, classroom exercises should use realistic scenarios and acknowledge that financial choices depend partly on circumstances beyond an individual's control.",
+        300
       ]
     ]
   },
@@ -337,6 +478,46 @@ const CLINICS = [
         ],
         0,
         "A consistent order makes the relationship easy to follow."
+      ],
+      [
+        "Choose the connector: The trial was small; ___, its findings should be interpreted cautiously.",
+        [
+          "Similarly",
+          "therefore",
+          "for example"
+        ],
+        1,
+        "Therefore introduces a consequence of the small trial."
+      ],
+      [
+        "Which avoids repetition without losing clarity? ‘The programme offers evening classes. The programme offers weekend classes.’",
+        [
+          "The programme offers evening and weekend classes.",
+          "It offers them and these.",
+          "The programme programme offers classes."
+        ],
+        0,
+        "Combine parallel information in a concise sentence."
+      ],
+      [
+        "Choose a logical example marker.",
+        [
+          "Nevertheless",
+          "Consequently",
+          "For instance"
+        ],
+        2,
+        "For instance introduces a specific illustration."
+      ],
+      [
+        "Which transition links a paragraph about benefits to one about limits?",
+        [
+          "Despite these benefits, the scheme has practical limitations.",
+          "In addition, in addition, in addition.",
+          "In conclusion, here is an unrelated subject."
+        ],
+        0,
+        "The transition signals the relationship and connects to the preceding paragraph."
       ]
     ],
     "drills": [
@@ -352,6 +533,13 @@ const CLINICS = [
         "Revise: ‘Students use tablets and printed books. They are easier to carry, but they can be distracting.’ Assume the writer means tablets.",
         "Name the referent and clarify the contrast.",
         "Students use both tablets and printed books. Tablets are easier to carry, but their notifications can distract learners.",
+        180
+      ],
+      [
+        "Reorder and revise",
+        "Put these ideas in a clear order and link them naturally: (a) Some employees cannot work remotely. (b) Remote work can reduce commuting. (c) Therefore, flexible policies need to reflect job requirements.",
+        "Show a benefit, an exception and a balanced implication.",
+        "Remote work can reduce commuting. However, some employees cannot perform their duties remotely. Flexible policies should therefore reflect the requirements of different jobs.",
         180
       ]
     ]
@@ -426,6 +614,46 @@ const CLINICS = [
         ],
         0,
         "The change is a small decrease, not a collapse or increase."
+      ],
+      [
+        "Which word is most suitable for an increase from 10 to 11?",
+        [
+          "Soared",
+          "Rose slightly",
+          "Collapsed"
+        ],
+        1,
+        "A small increase calls for a proportionate description."
+      ],
+      [
+        "Complete: The study provides useful ___ into learning habits.",
+        [
+          "Insights",
+          "Insightful",
+          "Insightly"
+        ],
+        0,
+        "Insights is the plural noun after useful."
+      ],
+      [
+        "Which phrase uses a natural verb–noun collocation?",
+        [
+          "Do a research",
+          "Make an evidence",
+          "Conduct research"
+        ],
+        2,
+        "Conduct research is conventional; research is normally uncountable."
+      ],
+      [
+        "Which sentence uses a suitably formal, precise verb?",
+        [
+          "The survey examined commuting patterns.",
+          "The survey got at transport stuff.",
+          "The survey kind of looked around."
+        ],
+        0,
+        "Examined specifies the study's action without colloquial wording."
       ]
     ],
     "drills": [
@@ -441,6 +669,13 @@ const CLINICS = [
         "Revise: ‘Online courses obviously make every student a genius.’ Write a cautious, plausible claim.",
         "Avoid absolutes and unsupported causal certainty.",
         "Online courses may help some learners develop new skills, particularly when they receive suitable guidance and feedback.",
+        180
+      ],
+      [
+        "Vocabulary precision",
+        "Rewrite: ‘A lot of firms do stuff to cut down on the amount of waste, and this is really good.’ Keep the claim cautious and precise.",
+        "Use appropriate collocations and specify the benefit without adding unsupported facts.",
+        "Many firms take measures to reduce waste, which may help conserve materials and lower disposal costs.",
         180
       ]
     ]
@@ -515,6 +750,46 @@ const CLINICS = [
         ],
         0,
         "A introduces a singular countable network; access is uncountable in this context."
+      ],
+      [
+        "Choose the correct sentence.",
+        [
+          "The results suggests an improvement.",
+          "The results suggest an improvement.",
+          "The results is suggesting an improvement."
+        ],
+        1,
+        "The plural subject results takes suggest."
+      ],
+      [
+        "Which sentence clearly separates two independent clauses?",
+        [
+          "Demand fell; prices remained stable.",
+          "Demand fell prices remained stable.",
+          "Demand fell, prices remained stable."
+        ],
+        0,
+        "A semicolon can connect closely related independent clauses."
+      ],
+      [
+        "Complete: By 2020, the company ___ two new centres. (Both opened before 2020.)",
+        [
+          "opens",
+          "has opened",
+          "had opened"
+        ],
+        2,
+        "Past perfect places the openings before a past reference point."
+      ],
+      [
+        "Which has correct parallel structure?",
+        [
+          "The policy aims to reduce costs and improve access.",
+          "The policy aims reducing costs and improve access.",
+          "The policy aims to reduce costs and improving access."
+        ],
+        0,
+        "The coordinated verbs reduce and improve share to."
       ]
     ],
     "drills": [
@@ -530,6 +805,13 @@ const CLINICS = [
         "Revise: ‘The percentage of students who walk to school have increased, and it is more higher than the percentage who cycle.’",
         "Check singular subject, comparative form and like-for-like comparison.",
         "The percentage of students who walk to school has increased and is higher than the percentage who cycle.",
+        180
+      ],
+      [
+        "Accuracy and variety",
+        "Combine and correct: ‘The prices of tickets has fallen. More people choose buses. The service remains limited in rural areas.’ Do not assert causation.",
+        "Check agreement; use a contrast; distinguish two observations from causal proof.",
+        "Ticket prices have fallen, and more people are choosing buses. However, the service remains limited in rural areas.",
         180
       ]
     ]
@@ -604,6 +886,46 @@ const CLINICS = [
         ],
         0,
         "Meaning and accuracy matter more than replacing every word."
+      ],
+      [
+        "Paraphrase: ‘The scheme was introduced in 2018.’",
+        [
+          "The scheme ended in 2018.",
+          "The scheme began in 2018.",
+          "The scheme will begin in 2018."
+        ],
+        1,
+        "Began preserves the temporal meaning."
+      ],
+      [
+        "Which preserves ‘fewer than 20 participants’?",
+        [
+          "Under 20 participants.",
+          "At least 20 participants.",
+          "Exactly 20 participants."
+        ],
+        0,
+        "Under and fewer than indicate the same upper limit."
+      ],
+      [
+        "Which preserves ‘not all employees benefit’?",
+        [
+          "No employees benefit.",
+          "Every employee benefits.",
+          "Some employees may not benefit."
+        ],
+        2,
+        "Not all allows exceptions; it does not mean none."
+      ],
+      [
+        "Which preserves ‘the rate remained stable throughout’?",
+        [
+          "The rate changed little over the entire period.",
+          "The rate rose steadily.",
+          "The rate was stable only at the end."
+        ],
+        0,
+        "The paraphrase retains both stability and full-period scope."
       ]
     ],
     "drills": [
@@ -620,6 +942,13 @@ const CLINICS = [
         "Keep both views and the distinction between provision and payment.",
         "There is disagreement over whether employers should offer training to every employee or whether workers should fund their own professional development.",
         240
+      ],
+      [
+        "Preserve scope",
+        "Paraphrase: ‘In 2022, slightly more than one-third of surveyed students reported using public transport at least once a week.’",
+        "Keep date, survey population, proportion and minimum frequency.",
+        "In 2022, just over a third of the students surveyed said they used public transport at least weekly.",
+        180
       ]
     ]
   },
@@ -693,6 +1022,46 @@ const CLINICS = [
         ],
         0,
         "A targeted proofreading pass helps catch recurring errors without distorting meaning."
+      ],
+      [
+        "Which edit corrects word form? ‘The new system is efficiency.’",
+        [
+          "The new system is efficiently.",
+          "The new system is efficient.",
+          "The new system efficiency."
+        ],
+        1,
+        "The adjective efficient functions as the complement of is."
+      ],
+      [
+        "Which edit fixes an inaccurate comparison? ‘The cost in A was higher than B.’",
+        [
+          "The cost in A was higher than that in B.",
+          "The cost in A was highest than B.",
+          "The cost in A was more higher than B."
+        ],
+        0,
+        "Compare costs with costs, rather than a cost with a place."
+      ],
+      [
+        "Which revision addresses vague support? ‘Training is useful because it is good.’",
+        [
+          "Training is useful, useful and good.",
+          "Training is very important, of course.",
+          "Training can help workers learn new procedures and carry them out more accurately."
+        ],
+        2,
+        "The revision explains a plausible mechanism."
+      ],
+      [
+        "After checking task coverage, what is a sensible next revision pass?",
+        [
+          "Check that each paragraph develops a relevant idea in logical order.",
+          "Change every word to a synonym.",
+          "Add an unrelated example to reach the word target."
+        ],
+        0,
+        "Organisation and development come before surface proofreading."
       ]
     ],
     "drills": [
@@ -709,6 +1078,13 @@ const CLINICS = [
         "Correct grammar, clarify your position, develop a concrete reason and use a meaningful connector.",
         "Schools should teach practical skills because they help students manage everyday responsibilities. For instance, basic budgeting can prepare young people to make informed spending decisions when they begin working. Such lessons can complement academic subjects rather than replace them.",
         300
+      ],
+      [
+        "Revision pass",
+        "Revise: ‘There is many reasons why commuters uses cars. The bus is cheap, it does not come often. This prove cars are always best.’",
+        "Repair agreement and punctuation; qualify the conclusion and explain the relationship.",
+        "There are several reasons why commuters use cars. Although buses may be inexpensive, infrequent services can make them inconvenient. Cars may therefore be a more practical option for some commuters, particularly where public transport is limited.",
+        240
       ]
     ]
   }

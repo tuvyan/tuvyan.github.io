@@ -1,0 +1,60 @@
+name: RC39 full listening bank
+on:
+  push:
+    branches: [rc39-neural-audio]
+    paths: ['.github/workflows/rc39-full-bank.yml', '.github/qa/rc39-extract.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/qa/rc39-extract.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile 'spacy>=3.8,<3.9'
+          pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - run: |
+          python - <<'PY'
+          import json, re, numpy as np, soundfile as sf
+          from kokoro import KPipeline
+          from html import unescape
+          pipes = {c: KPipeline(lang_code=c) for c in ('a','b')}
+          manifest = []
+          for track in json.load(open('pilot/listening-scripts.json')):
+              assert re.fullmatch(r'L(?:[1-9]|10)',track['id'])
+              chunks = []
+              voices = {}
+              for line in track['lines']:
+                  lang, voice = ('a','am_michael') if line['role']=='B' else ('b','bf_emma')
+                  if len({l['speaker'] for l in track['lines']})==1:
+                      lang, voice = 'b','bm_george'
+                  voices[line['speaker']] = voice
+                  text = unescape(re.sub(r'<[^>]+>','',line['text']))
+                  segments = [np.asarray(audio) for _,_,audio in pipes[lang](text,voice=voice,speed=float(line['rate']))]
+                  assert segments and all(x.size and np.isfinite(x).all() for x in segments)
+                  chunks.extend(segments)
+                  chunks.append(np.zeros(9600))
+              audio = np.concatenate(chunks)
+              assert np.max(np.abs(audio))>0.001
+              sf.write('pilot/'+track['id']+'.wav',audio,24000)
+              manifest.append({'id':track['id'],'voices':voices,'seconds':len(audio)/24000,'status':'review-only'})
+          json.dump(manifest,open('pilot/manifest.json','w'),indent=2)
+          PY
+          for f in pilot/*.wav; do
+            ffmpeg -v error -i "$f" -af loudnorm=I=-18:TP=-2:LRA=7 -ar 24000 -b:a 96k "${f%.wav}.mp3"
+            ffprobe -v error -show_format "${f%.wav}.mp3"
+          done
+          test "$(find pilot -name '*.mp3' | wc -l)" -eq 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc39-full-bank-review-only
+          path: pilot/

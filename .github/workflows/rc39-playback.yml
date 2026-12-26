@@ -1,4 +1,4 @@
-name: RC39 playback compatibility
+name: RC39I playback compatibility
 on:
   push:
     branches: [rc39-neural-audio]
@@ -18,14 +18,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: rc39-full-bank-review-only
-          run-id: 51906029348
+          name: rc39i-isabella-bank-review-only
+          run-id: 51924932878
           github-token: ${{ github.token }}
           path: /tmp/rc39-bank
       - name: Verify bank matches current original questions and scripts
         run: |
           node .github/qa/rc39-extract.cjs
-          node -e 'const a=require("node:assert/strict"),f=require("node:fs"); const read=p=>JSON.parse(f.readFileSync(p));a.deepEqual(read("pilot/listening-scripts.json"),read("/tmp/rc39-bank/listening-scripts.json")); const m=read("/tmp/rc39-bank/manifest.json");a.equal(m.length,10); for(const t of m){a.ok(t.seconds>0&&t.status==="review-only");a.ok(f.statSync("/tmp/rc39-bank/"+t.id+".mp3").size>1000)}console.log("PASS: all ten review tracks present; all 52 source questions unchanged")'
+          node -e 'const a=require("node:assert/strict"),f=require("node:fs"); const read=p=>JSON.parse(f.readFileSync(p));a.deepEqual(read("pilot/listening-scripts.json"),read("/tmp/rc39-bank/listening-scripts.json")); const m=read("/tmp/rc39-bank/manifest.json");a.equal(m.length,10);a.equal(new Set(m.map(t=>t.id)).size,10);a.equal(m.filter(t=>Object.values(t.voices).includes("bf_isabella")).length,5);a.ok(m.every(t=>!Object.values(t.voices).includes("bf_emma"))); for(const t of m){a.ok(t.seconds>0&&t.status==="review-only");a.ok(f.statSync("/tmp/rc39-bank/"+t.id+".mp3").size>1000)}console.log("PASS: all ten review tracks present; all 52 source questions unchanged")'
       - name: Test using runner Chrome (no browser dependency installation)
         env:
           RC39_BROWSER: chromium
@@ -53,8 +53,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: rc39-full-bank-review-only
-          run-id: 51906029348
+          name: rc39i-isabella-bank-review-only
+          run-id: 51924932878
           github-token: ${{ github.token }}
           path: /tmp/rc39-bank
       - name: Test in preconfigured Playwright browser container

@@ -1,0 +1,51 @@
+name: RC39 neural audio pilot
+on:
+  push:
+    branches: [rc39-neural-audio]
+    paths: ['.github/workflows/rc39-audio-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          pip install kokoro==0.9.4 soundfile
+      - run: |
+          mkdir -p pilot
+          python - <<'PY'
+          from kokoro import KPipeline
+          import numpy as np
+          import soundfile as sf
+          lines = [
+              ('b','bf_emma','Good morning. I would like to book a place on the Saturday photography course.'),
+              ('a','am_michael','Certainly. The course starts at nine thirty, and the fee is forty-five pounds.'),
+              ('b','bf_emma','Does that include the equipment, or should I bring my own camera?'),
+              ('a','am_michael','Please bring your own camera. We will provide the other materials.')
+          ]
+          pipelines = {c: KPipeline(lang_code=c) for c in ('a','b')}
+          chunks = []
+          for lang, voice, line in lines:
+              for _, _, audio in pipelines[lang](line, voice=voice, speed=1):
+                  chunks.append(np.asarray(audio))
+              chunks.append(np.zeros(9600))
+          sf.write('pilot/conversation.wav', np.concatenate(chunks), 24000)
+          lecture = 'Today we will examine how urban trees affect local temperatures. Trees provide shade and release water vapour through their leaves. These processes can help reduce heat in built-up areas. However, the benefits depend on the species, the availability of water, and the design of the surrounding streets.'
+          chunks = [np.asarray(audio) for _, _, audio in pipelines['b'](lecture, voice='bm_george', speed=1)]
+          sf.write('pilot/lecture.wav', np.concatenate(chunks), 24000)
+          PY
+          for f in pilot/*.wav; do
+            ffmpeg -v error -i "$f" -af loudnorm=I=-18:TP=-2:LRA=7 -ar 24000 -b:a 96k "${f%.wav}.mp3"
+            ffprobe -v error -show_format "${f%.wav}.mp3"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc39-audio-pilot-not-for-publication
+          path: pilot/

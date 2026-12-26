@@ -1,0 +1,93 @@
+name: RC39J dialogue phrasing pilot
+on:
+  push:
+    branches: [rc39-neural-audio]
+    paths: ['.github/workflows/rc39j-phrasing-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/qa/rc39-extract.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile 'spacy>=3.8,<3.9'
+          pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Render exact-script phrasing candidate
+        run: |
+          python - <<'PY'
+          import json, re, numpy as np, soundfile as sf
+          from kokoro import KPipeline
+          from pathlib import Path
+          source=json.load(open('pilot/listening-scripts.json'))
+          track=next(t for t in source if t['id']=='L1')
+          # (exact spoken phrase, rate multiplier, explicit gap after phrase in ms).
+          # No wording or answer-bearing information may change.
+          plan={
+            0:[("Good morning, Riverside Sports Centre.",.98,220),("How can I help you?",1.03,0)],
+            1:[("Hi.",1.0,190),("I’d like to join the gym, please.",1.0,0)],
+            2:[("Of course.",.96,210),("I just need to take a few details.",1.02,190),("Can I have your surname?",.97,0)],
+            3:[("Yes,",.96,260),("it's Hartley.",.96,280),("That's H. A. R. T. L. E. Y.",.9,0)],
+            4:[("Thank you.",.96,220),("And what’s the best phone number to contact you on?",.99,0)],
+            5:[("It's oh seven seven oh oh,",.94,210),("nine one five,",.94,200),("two three eight.",.94,0)],
+            6:[("Lovely.",.97,200),("Now, which membership would you like?",.99,220),("We have the standard plan at thirty-two pounds a month, or the off-peak plan, which is twenty-four pounds, but you can only use the gym before four p.m.",.98,0)],
+            7:[("I work in the evenings, so the off-peak one is perfect.",1.0,0)],
+            8:[("Great.",.96,200),("And may I ask how you heard about us?",1.02,0)],
+            9:[("Well,",.98,190),("I did see an advert in the newspaper, but it was actually my neighbour who recommended you.",.99,0)],
+            10:[("That’s nice to hear.",.98,220),("Finally, would you like to book a free induction session?",1.01,210),("We have Tuesday at ten or Thursday at eleven.",.96,0)],
+            11:[("Tuesday’s no good, I’ve got a dentist appointment.",1.0,230),("Thursday, please.",.96,0)],
+            12:[("Thursday at eleven it is.",.97,240),("See you then!",1.03,0)],
+          }
+          assert len(track['lines'])==len(plan)==13
+          pipes={c: KPipeline(lang_code=c) for c in ('a','b')}
+          # Trim only low-level leading/trailing model padding, with 45 ms guard.
+          # Keep consonants and natural pauses inside each generated phrase.
+          def trim(a):
+              a=np.asarray(a,dtype=np.float32)
+              assert len(a)>0 and np.isfinite(a).all()
+              audible=np.flatnonzero(np.abs(a)>max(.0001,float(np.max(np.abs(a)))*.005))
+              assert len(audible)
+              guard=1080
+              return a[max(0,audible[0]-guard):min(len(a),audible[-1]+guard+1)]
+          audio=[]
+          metadata=[]
+          cursor=0
+          for i,line in enumerate(track['lines']):
+              phrases=plan[i]
+              assert ' '.join(p[0] for p in phrases)==line['text'], (i,line['text'],phrases)
+              lang,voice=('b','bf_isabella') if line['role']=='A' else ('a','am_michael')
+              for j,(phrase,rate,gap) in enumerate(phrases):
+                  segments=[np.asarray(a) for _,_,a in pipes[lang](phrase,voice=voice,speed=line['rate']*rate)]
+                  assert segments
+                  a=trim(np.concatenate(segments))
+                  start=cursor;audio.append(a);cursor+=len(a)
+                  explicit=int(gap*24)
+                  if explicit:audio.append(np.zeros(explicit,dtype=np.float32));cursor+=explicit
+                  metadata.append({'line':i,'phrase':phrase,'voice':voice,'rate':line['rate']*rate,'start_s':start/24000,'end_s':(start+len(a))/24000,'explicit_pause_ms':gap})
+              # Turn boundaries are deliberately not identical; avoid metronomic pacing.
+              gap=320 if i in (0,2,4,6,8,10) else 260
+              if i!=len(track['lines'])-1:
+                  audio.append(np.zeros(gap*24,dtype=np.float32));cursor+=gap*24
+          result=np.concatenate(audio)
+          assert np.isfinite(result).all() and np.max(np.abs(result))>.001
+          assert next(m for m in metadata if m['phrase']=='Yes,')['explicit_pause_ms']==260
+          Path('rc39j').mkdir(exist_ok=True)
+          sf.write('rc39j/L1.wav',result,24000)
+          json.dump({'release':'RC39J','status':'private-review-only','id':'L1','seconds':len(result)/24000,'phrases':metadata,'script':track},open('rc39j/manifest.json','w'),ensure_ascii=False,indent=2)
+          PY
+          ffmpeg -v error -i rc39j/L1.wav -af loudnorm=I=-18:TP=-2:LRA=7 -ar 24000 -b:a 96k rc39j/L1.mp3
+          ffmpeg -v error -i rc39j/L1.mp3 -f null -
+          ffprobe -v error -show_format rc39j/L1.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc39j-phrasing-pilot-review-only
+          path: rc39j/

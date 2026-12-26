@@ -11,9 +11,18 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.route('**/english-learning/ielts-practice/index.html',async route=>{
  const html=fs.readFileSync('english-learning/ielts-practice/index.html','utf8');
  assert(html.includes('const RECORDED_TRACKS={}'));
- await route.fulfill({contentType:'text/html',body:html.replace('const RECORDED_TRACKS={}','const RECORDED_TRACKS={L1:"rc39-test.wav",L2:"rc39-missing.wav"}')});
+ await route.fulfill({contentType:'text/html',body:html.replace('const RECORDED_TRACKS={}','const RECORDED_TRACKS={L1:"rc39-test.mp3",L2:"rc39-missing.wav"}')});
  });
- await page.route('**/rc39-test.wav',route=>route.fulfill({contentType:'audio/wav',body:fs.readFileSync('/tmp/rc39-test.wav')}));
+ await page.route('**/rc39-test.mp3',async route=>{
+ const body=fs.readFileSync('/tmp/rc39-test.mp3');
+ const range=route.request().headers().range;
+ const m=range&&/^bytes=(\d+)-(\d*)$/.exec(range);
+ const headers={'accept-ranges':'bytes','content-type':'audio/mpeg'};
+ if(m){const start=Number(m[1]),end=Math.min(m[2]?Number(m[2]):body.length-1,body.length-1);
+ if(start>end)return route.fulfill({status:416,headers:{'content-range':'bytes */'+body.length}});
+ return route.fulfill({status:206,headers:{...headers,'content-range':`bytes ${start}-${end}/${body.length}`,'content-length':String(end-start+1)},body:body.subarray(start,end+1)});}
+ return route.fulfill({status:200,headers,body});
+ });
  await page.route('**/rc39-missing.wav',route=>route.fulfill({status:404,body:'missing'}));
  await page.goto('http://127.0.0.1:8765/english-learning/ielts-practice/index.html#listening');
  await page.locator('nav button[data-p="listening"]').click();
@@ -26,7 +35,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Already played'));
  await page.locator('#replayMode').check();
  await page.locator('[data-play="L1"]').click();
- await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Finished'),{},{timeout:15000});
+ await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Playing recorded'));
+ await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Finished'),{},{timeout:30000});
  await page.locator('[data-play="L2"]').click();
  await page.waitForFunction(()=>document.querySelector('#st_L2').textContent.includes('Recording unavailable'));
  console.log(name+': play, stop, replay, finish, missing file passed');

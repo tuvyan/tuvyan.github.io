@@ -1,0 +1,74 @@
+name: RC39N male dialogue turns
+on:
+  push:
+    branches: [rc39-neural-audio]
+    paths: ['.github/workflows/rc39n-male-turns.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/qa/rc39-extract.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile 'spacy>=3.8,<3.9'
+          pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+      - name: Create review-only male turns from exact listening scripts
+        run: |
+          python - <<'PY'
+          import json,re,numpy as np,soundfile as sf
+          from pathlib import Path
+          from kokoro import KPipeline
+          sr=24000
+          pipe=KPipeline(lang_code='a')
+          out=Path('rc39n');out.mkdir(exist_ok=True)
+          source=json.load(open('pilot/listening-scripts.json'))
+          manifest=[]
+          # Short response cues get a conversational gap only where they actually occur.
+          # Exact lexical content and punctuation are reconstructed and asserted.
+          def parts(text):
+              m=re.match(r'^(Yes, please\.|Yes,|Hmm,|Great\.|Good point\.|Absolutely\.|Fine\.|Well,)( .+)$',text)
+              if m:
+                  return [(m.group(1),420 if m.group(1).startswith('Yes') else 320),(m.group(2).strip(),0)]
+              return [(text,0)]
+          def trim(a):
+              a=np.asarray(a,dtype=np.float32)
+              assert len(a) and np.isfinite(a).all()
+              audible=np.flatnonzero(np.abs(a)>max(.0001,float(np.max(np.abs(a)))*.005))
+              assert len(audible)
+              return a[max(0,audible[0]-1080):min(len(a),audible[-1]+1081)]
+          for track in source:
+              if track['id'] not in ('L3','L5','L7','L9'):continue
+              for i,line in enumerate(track['lines']):
+                  if line['role']!='B':continue
+                  phrases=parts(line['text'])
+                  assert ' '.join(p[0] for p in phrases)==line['text']
+                  chunks=[]
+                  for phrase,gap in phrases:
+                      segments=[np.asarray(a) for _,_,a in pipe(phrase,voice='am_michael',speed=line['rate'])]
+                      assert segments
+                      chunks.append(trim(np.concatenate(segments)))
+                      if gap:chunks.append(np.zeros(round(gap*sr/1000),dtype=np.float32))
+                  a=np.concatenate(chunks)
+                  name=f"{track['id']}-{i}.wav"
+                  assert np.isfinite(a).all() and len(a)>sr*.2
+                  sf.write(out/name,a,sr)
+                  manifest.append({'track':track['id'],'index':i,'speaker':line['speaker'],'text':line['text'],'voice':'am_michael','file':name,'seconds':len(a)/sr,'phrases':phrases})
+          assert len(manifest)==14
+          json.dump({'status':'private-review-only','tracks':manifest},open(out/'manifest.json','w'),ensure_ascii=False,indent=2)
+          for t in manifest:print(t['file'],round(t['seconds'],2),t['phrases'])
+          PY
+          for f in rc39n/*.wav; do ffmpeg -v error -i "$f" -f null -; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc39n-male-turns-review-only
+          path: rc39n/

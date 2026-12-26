@@ -1,0 +1,29 @@
+name: RC39 playback compatibility
+on:
+  push:
+    branches: [rc39-neural-audio]
+    paths: ['.github/workflows/rc39-playback.yml', '.github/qa/rc39-playback.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium firefox webkit
+          sudo apt-get install -y ffmpeg
+          ffmpeg -v error -f lavfi -i sine=frequency=440:duration=4 -ar 24000 /tmp/rc39-test.wav
+      - run: |
+          python3 -m http.server 8765 > /tmp/rc39-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/english-learning/ielts-practice/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node .github/qa/rc39-playback.cjs

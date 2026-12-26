@@ -1,0 +1,75 @@
+name: RC37 Speaking Skills Clinic staging QA
+on:
+  push:
+    branches: [rc37-speaking-clinic]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/rc37-speaking-clinic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: english-learning/ielts-practice
+          filter: blob:none
+      - name: Install free browser test harness
+        run: npm install --prefix /tmp/rc37-browser playwright@1.58.2
+      - name: Validate in Chrome (no deployment)
+        env:
+          NODE_PATH: /tmp/rc37-browser/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/rc37-http.log 2>&1 &
+          mkdir -p /tmp/rc37-review
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='http://127.0.0.1:8765/english-learning/ielts-practice/';
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+            const ctx=await browser.newContext({viewport:{width:1280,height:900},permissions:['microphone'],acceptDownloads:true});
+            const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.goto(base+'#speaking');await p.locator('#speaking').waitFor({state:'visible'});
+            for(const id of ['sPart1','sPart2','sPart3','sRecord','sModels','sReview'])assert.equal(await p.locator('#'+id).count(),1);
+            await p.getByRole('link',{name:'Open Guided Speaking Studio'}).click();
+            await p.locator('#begin').click();assert.match(await p.locator('#phase').innerText(),/Part 1/);
+            await p.getByRole('link',{name:'Speaking Skills Clinic',exact:true}).click();
+            assert.ok(p.url().endsWith('/speaking-clinic/'));
+            const bank=await p.evaluate(()=>CLINICS);
+            assert.equal(bank.length,7);assert.equal(bank.reduce((n,c)=>n+c.items.length,0),42);assert.equal(bank.reduce((n,c)=>n+c.drills.length,0),14);
+            assert.equal(new Set(bank.flatMap(c=>c.items.map(i=>i[0]))).size,42);
+            for(let i=0;i<bank.length;i++){
+              const c=bank[i];await p.locator('#menu button').nth(i).click();assert.equal(await p.locator('#clinicTitle').innerText(),c.title);
+              for(let j=0;j<c.drills.length;j++){await p.locator('#drill').selectOption(String(j));assert.equal(await p.locator('#drillPrompt').innerText(),c.drills[j][1]);assert.match(await p.locator('#timer').innerText(),c.drills[j][3]===60?/1:00/:/0:30/)}
+              for(let j=0;j<c.items.length;j++){
+                const [q,opts,answer,why]=c.items[j];assert.equal(opts.length,3);assert.equal(new Set(opts).size,3);assert.ok(answer>=0&&answer<3&&why);assert.equal(await p.locator('#question').innerText(),q);
+                const wrong=i===0&&j===0;const selected=wrong?(answer+1)%3:answer;
+                assert.ok(await p.locator('#check').isDisabled());await p.locator('input[name="answer"]').nth(selected).check();await p.locator('#check').click();
+                assert.match(await p.locator('#feedback').innerText(),wrong?/Not quite/:/Correct\./);assert.ok((await p.locator('#feedback').innerText()).includes(why));assert.equal(await p.locator('.option.correct').count(),1);await p.locator('#next').click();
+              }
+              assert.match(await p.locator('#result').innerText(),i===0?/5 \/ 6/:/6 \/ 6/);
+            }
+            assert.match(await p.locator('#overall').innerText(),/7 of 7/);await p.reload();assert.match(await p.locator('#overall').innerText(),/7 of 7/);assert.match(await p.locator('#menu button').first().innerText(),/Best: 5\/6/);
+            await p.locator('#menu button').first().click();await p.locator('input[name="answer"]').nth(bank[0].items[0][2]).check();await p.locator('#check').click();await p.screenshot({path:'/tmp/rc37-review/desktop-feedback.png',fullPage:true});
+            for(let i=0;i<7;i++){await p.locator('#menu button').nth(i).click();assert.ok(await p.locator('#questionBox').isVisible())}
+            await p.locator('#record').click();await p.waitForFunction(()=>document.querySelector('#recordStatus').textContent==='Recording…');await p.waitForTimeout(700);await p.locator('#stopRecord').click();await p.locator('#clip').waitFor();await p.waitForFunction(()=>document.querySelector('#player').readyState>=1);
+            await p.locator('#player').evaluate(a=>a.play());await p.waitForFunction(()=>document.querySelector('#player').currentTime>0);await p.locator('#player').evaluate(a=>a.pause());
+            const [saved]=await Promise.all([p.waitForEvent('download'),p.locator('#saveClip').click()]);assert.match(saved.suggestedFilename(),/\.(webm|ogg|m4a)$/);await p.locator('#deleteClip').click();assert.ok(await p.locator('#clip').isHidden());
+            await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:'/tmp/rc37-review/mobile-clinic.png',fullPage:true});
+            await p.clock.install();await p.locator('#timerStart').click();await p.clock.fastForward(5000);assert.equal(await p.locator('#timer').innerText(),'0:25');await p.locator('#timerPause').click();await p.clock.fastForward(5000);assert.equal(await p.locator('#timer').innerText(),'0:25');await p.locator('#timerStart').click();await p.clock.fastForward(26000);assert.match(await p.locator('#timerStatus').innerText(),/Time is up/);await p.locator('#timerReset').click();assert.equal(await p.locator('#timer').innerText(),'0:30');
+            p.once('dialog',d=>d.accept());await p.locator('#clearProgress').click();assert.match(await p.locator('#overall').innerText(),/0 of 7/);await p.reload();assert.match(await p.locator('#overall').innerText(),/0 of 7/);
+            const denied=await browser.newContext();await denied.addInitScript(()=>{Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>Promise.reject(new DOMException('Denied','NotAllowedError'))})});const q=await denied.newPage();await q.goto(base+'speaking-clinic/');await q.locator('#record').click();await q.waitForFunction(()=>document.querySelector('#recordStatus').textContent.includes('permission denied'));assert.ok(await q.locator('#timerStart').isEnabled());
+            await p.getByRole('link',{name:'Guided Speaking Studio',exact:true}).click();assert.ok(p.url().endsWith('/speaking-studio/'));
+            assert.deepEqual(errors,[]);await browser.close();
+            console.log('PASS: 7 clinics, 42 scored questions with explanations, 14 drills, correct/incorrect paths, persisted/reset progress, timer pause/reset/expiry, simulated microphone capture/replay/download/delete, permission denial, mobile 390px layout, original and RC36 navigation.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Upload review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RC37-speaking-clinic-staging-review
+          path: /tmp/rc37-review/
+          if-no-files-found: warn

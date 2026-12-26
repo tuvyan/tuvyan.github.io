@@ -1,0 +1,79 @@
+name: RC36 Speaking Studio staging QA
+on:
+  push:
+    branches: [rc36-speaking-studio]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/rc36-speaking-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: english-learning/ielts-practice
+          filter: blob:none
+      - name: Install browser test harness
+        run: npm install --prefix /tmp/rc36-browser playwright@1.58.2
+      - name: Run real Chrome tests (no deployment)
+        env:
+          NODE_PATH: /tmp/rc36-browser/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/rc36-http.log 2>&1 &
+          mkdir -p /tmp/rc36-review
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const base='http://127.0.0.1:8765/english-learning/ielts-practice/';
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+            const ctx=await browser.newContext({viewport:{width:1280,height:900},permissions:['microphone'],acceptDownloads:true});
+            const p=await ctx.newPage(), errors=[];p.on('pageerror',e=>errors.push(e.message));
+            await p.goto(base+'#speaking');await p.locator('#speaking').waitFor({state:'visible'});
+            for(const id of ['sPart1','sPart2','sPart3','sRecord','sModels','sReview']) assert.equal(await p.locator('#'+id).count(),1);
+            await p.getByRole('link',{name:'Open Guided Speaking Studio'}).click();
+            assert.ok(p.url().endsWith('/speaking-studio/'));
+            await p.locator('#begin').click();assert.equal(await p.locator('#phase').innerText(),'Part 1 · Question 1');
+            await p.locator('#record').click();await p.waitForFunction(()=>document.querySelector('#recordStatus').textContent==='Recording…');
+            await p.waitForTimeout(800);await p.locator('#stop').click();await p.locator('audio').waitFor();
+            const file=await p.waitForFunction(()=>{const a=document.querySelector('audio');return a&&a.readyState>=1&&a.error===null});
+            assert.ok(file);assert.ok(await p.locator('audio').evaluate(a=>a.src.startsWith('blob:')));await p.locator('audio').evaluate(a=>a.play());await p.waitForFunction(()=>document.querySelector('audio').currentTime>0);await p.locator('audio').evaluate(a=>a.pause());
+            const [audioDownload]=await Promise.all([p.waitForEvent('download'),p.getByText('Download audio',{exact:true}).click()]);
+            assert.match(audioDownload.suggestedFilename(),/\.(webm|ogg|m4a)$/);
+            await p.getByRole('button',{name:'Delete clip'}).click();assert.equal(await p.locator('audio').count(),0);
+            // Advance across eight questions, preparation and long turn, then four discussion prompts.
+            for(let i=0;i<8;i++)await p.locator('#next').click();
+            assert.equal(await p.locator('#phase').innerText(),'Part 2 · Prepare');assert.equal(await p.locator('#timer').innerText(),'1:00');assert.ok(await p.locator('#record').isDisabled());
+            await p.locator('#cueNotes').fill('key idea');await p.locator('#next').click();assert.equal(await p.locator('#timer').innerText(),'2:00');assert.equal(await p.locator('#cueNotes').inputValue(),'key idea');assert.ok(await p.locator('#cueNotes').evaluate(e=>e.readOnly));
+            await p.locator('#record').click();await p.waitForFunction(()=>document.querySelector('#recordStatus').textContent==='Recording…');await p.waitForTimeout(400);await p.locator('#next').click();await p.locator('audio').waitFor();assert.equal(await p.locator('#phase').innerText(),'Part 3 · Question 1');
+            for(let i=0;i<4;i++)await p.locator('#next').click();
+            await p.locator('#review').waitFor();assert.match(await p.locator('#completion').innerText(),/complete/);
+            for(let i=0;i<4;i++){await p.locator('#rating'+i).selectOption('Developing');await p.locator('#note'+i).fill('Specific example '+i)}
+            await p.locator('#goal').fill('Use more precise examples');
+            const [report]=await Promise.all([p.waitForEvent('download'),p.locator('#downloadReport').click()]);await report.saveAs('/tmp/rc36-review/reflection-test.txt');
+            assert.match(require('fs').readFileSync('/tmp/rc36-review/reflection-test.txt','utf8'),/Use more precise examples/);
+            await p.screenshot({path:'/tmp/rc36-review/desktop-review.png',fullPage:true});
+            p.once('dialog',d=>d.accept());await p.locator('#newPractice').click();assert.equal(await p.locator('audio').count(),0);
+            // Exercise all four sets and each isolated mode.
+            for(let i=0;i<4;i++)for(const mode of ['1','2','3']){
+              await p.locator('#topic').selectOption(String(i));await p.locator('#mode').selectOption(mode);await p.locator('#begin').click();assert.match(await p.locator('#phase').innerText(),new RegExp('Part '+mode));
+              const n=mode==='1'?8:mode==='2'?2:4;for(let j=0;j<n;j++)await p.locator('#next').click();
+              assert.match(await p.locator('#completion').innerText(),/complete/);p.once('dialog',d=>d.accept());await p.locator('#newPractice').click();
+            }
+            assert.deepEqual(errors,[]);
+            await p.setViewportSize({width:390,height:844});await p.locator('#mode').selectOption('all');await p.locator('#begin').click();
+            assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:'/tmp/rc36-review/mobile-interview.png',fullPage:true});
+            await p.clock.install();await p.locator('#startTimer').click();await p.clock.fastForward(5000);assert.equal(await p.locator('#timer').innerText(),'0:25');await p.locator('#pauseTimer').click();await p.clock.fastForward(5000);assert.equal(await p.locator('#timer').innerText(),'0:25');await p.locator('#startTimer').click();await p.clock.fastForward(26000);assert.match(await p.locator('#timerStatus').innerText(),/Time is up/);await p.locator('#resetTimer').click();assert.equal(await p.locator('#timer').innerText(),'0:30');
+            const denied=await browser.newContext();await denied.addInitScript(()=>{Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>Promise.reject(new DOMException('Denied','NotAllowedError'))})});const q=await denied.newPage();await q.goto(base+'speaking-studio/');await q.locator('#begin').click();await q.locator('#record').click();await q.waitForFunction(()=>document.querySelector('#recordStatus').textContent.includes('permission denied'));await q.locator('#next').click();assert.match(await q.locator('#phase').innerText(),/Question 2/);
+            await browser.close();console.log('PASS: original entry, all interview stages, 12 part/set combinations, timers, real browser simulated microphone capture, replay readiness, download/delete, reflection export, permission denial, 390px mobile width.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Upload review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RC36-speaking-staging-review
+          path: /tmp/rc36-review/
+          if-no-files-found: warn

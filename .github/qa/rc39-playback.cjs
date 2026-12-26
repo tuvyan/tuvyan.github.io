@@ -5,7 +5,9 @@ const fs=require('node:fs');
 let failures=0;
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  if(process.env.RC39_BROWSER && process.env.RC39_BROWSER!==name)continue;
- const browser=await engine.launch({headless:true,...(name==='chromium'&&process.env.RC39_CHROME_BIN?{executablePath:process.env.RC39_CHROME_BIN,args:['--no-sandbox']}: {})});
+ // Headless Linux Firefox needs a functioning audio output even for automated decode checks.
+ if(name==='firefox'){fs.writeFileSync(process.env.HOME+'/.asoundrc','pcm.!default { type null }\n');}
+ const browser=await engine.launch({headless:true,...(name==='firefox'?{firefoxUserPrefs:{'media.cubeb.backend':'alsa'}}:{}),...(name==='chromium'&&process.env.RC39_CHROME_BIN?{executablePath:process.env.RC39_CHROME_BIN,args:['--no-sandbox']}: {})});
  try{
  const page=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -29,7 +31,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  await page.locator('nav button[data-p="listening"]').click();
  await page.locator('[data-play="L1"]').click();
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Playing recorded'));
- await page.waitForFunction(()=>activeRecording&&activeRecording.audio.currentTime>0.15);
+ try{await page.waitForFunction(()=>activeRecording&&activeRecording.audio.currentTime>0.15,{},{timeout:10000});}catch(e){console.error('Media diagnostics',await page.evaluate(()=>{const a=activeRecording?.audio;return {status:document.querySelector('#st_L1').textContent,paused:a?.paused,readyState:a?.readyState,networkState:a?.networkState,duration:a?.duration,currentTime:a?.currentTime,error:a?.error?.message,format:new Audio().canPlayType('audio/mpeg')}}));throw e;}
  await page.locator('#set_L1 [data-stop]').click();
  console.log(name+' after stop: '+await page.locator('#st_L1').textContent());
  await page.waitForFunction(()=>document.querySelector('#st_L1').textContent.includes('Playback stopped'));
